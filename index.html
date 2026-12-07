@@ -62,8 +62,10 @@
       --font-heading: "Playfair Display", Georgia, "Times New Roman", serif;
       --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
-      --radius: 14px;
-      --shadow: 0 10px 30px rgba(11, 37, 69, 0.08);
+      --radius: 16px;
+      /* Layered shadows: a tight contact shadow plus a wide, faint ambient one */
+      --shadow: 0 1px 2px rgba(11, 37, 69, .06), 0 12px 32px rgba(11, 37, 69, .08);
+      --shadow-lg: 0 2px 6px rgba(11, 37, 69, .08), 0 30px 60px -12px rgba(11, 37, 69, .28);
       --nav-h: 68px;
       --max-w: 1160px;
     }
@@ -84,13 +86,14 @@
     }
     img, svg { display: block; max-width: 100%; }
     a { color: var(--accent-text); }
-    h1, h2, h3 { font-family: var(--font-heading); line-height: 1.2; color: var(--primary); margin: 0 0 .5em; }
-    h1 { font-size: clamp(2.2rem, 6vw, 3.75rem); }
-    h2 { font-size: clamp(1.8rem, 4.5vw, 2.6rem); }
+    h1, h2, h3 { font-family: var(--font-heading); line-height: 1.15; color: var(--primary); margin: 0 0 .5em; letter-spacing: -.01em; text-wrap: balance; }
+    h1 { font-size: clamp(2.4rem, 6vw, 3.9rem); line-height: 1.08; }
+    h2 { font-size: clamp(1.9rem, 4.5vw, 2.75rem); }
     p { margin: 0 0 1em; }
 
     .container { width: 100%; max-width: var(--max-w); margin: 0 auto; padding: 0 1.25rem; }
     .section { padding: 4.5rem 0; }
+    @media (min-width: 960px) { .section { padding: 6.5rem 0; } }
     .section-head { text-align: center; max-width: 640px; margin: 0 auto 2.75rem; }
     .eyebrow {
       display: inline-block; font-size: .8rem; font-weight: 600; letter-spacing: .12em;
@@ -178,7 +181,9 @@
         content: ""; position: absolute; left: 0; bottom: -2px; height: 2px; width: 100%;
         background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .25s;
       }
-      .nav-menu a:not(.btn):hover::after { transform: scaleX(1); }
+      .nav-menu a:not(.btn):hover::after,
+      .nav-menu a[aria-current="true"]::after { transform: scaleX(1); }
+      .nav-menu a[aria-current="true"] { color: var(--accent-text); }
       .nav-menu .btn { margin: 0; width: auto; min-height: 42px; padding: .6rem 1.2rem; }
     }
 
@@ -195,7 +200,9 @@
     }
     .hero-shapes { position: absolute; inset: 0; pointer-events: none; opacity: .5; }
     .hero .container { position: relative; }
-    .hero-content { max-width: 720px; }
+    .hero-grid { display: grid; gap: 3rem; grid-template-columns: minmax(0, 1fr); align-items: center; margin-bottom: 3.5rem; }
+    @media (min-width: 960px) { .hero-grid { grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: 4rem; } }
+    .hero-content { max-width: 640px; }
     .hero h1 { color: #fff; }
     .hero h1 em { font-style: normal; color: var(--accent); }
     .hero .tagline {
@@ -203,22 +210,61 @@
       color: var(--accent); margin-bottom: 1rem;
     }
     .hero .lead { font-size: clamp(1.05rem, 2.4vw, 1.25rem); color: #D3DCE8; max-width: 600px; margin-bottom: 2rem; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: .85rem; margin-bottom: 3rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: .85rem; }
     .hero-actions .btn { flex: 1 1 220px; }
     @media (min-width: 560px) { .hero-actions .btn { flex: 0 0 auto; } }
 
+    /* Hero illustration: an example plan that is "on track" (pure HTML/SVG) */
+    .plan { position: relative; max-width: 480px; width: 100%; margin: 0 auto; padding: 0 0 2rem; }
+    .plan-card {
+      position: relative; background: #fff; color: var(--text); border-radius: 20px;
+      padding: 1.5rem 1.5rem 3.25rem; box-shadow: var(--shadow-lg);
+    }
+    .plan-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: .25rem; }
+    .plan-title { font-family: var(--font-heading); font-size: 1.2rem; font-weight: 700; color: var(--primary); }
+    .badge {
+      display: inline-flex; align-items: center; gap: .35rem; white-space: nowrap;
+      font-size: .8rem; font-weight: 600; color: var(--accent-text);
+      background: rgba(19,165,121,.12); padding: .3rem .7rem; border-radius: 999px;
+    }
+    .badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+    .plan-sub { font-size: .85rem; color: var(--muted); margin: 0 0 .75rem; }
+    .plan-chart { width: 100%; height: auto; margin-bottom: 1rem; overflow: visible; }
+    .goals { list-style: none; margin: 0; padding: 0; display: grid; gap: .8rem; }
+    .goal-row { display: flex; justify-content: space-between; font-size: .88rem; margin-bottom: .3rem; }
+    .goal-row b { font-weight: 600; color: var(--primary); }
+    .goal-row span { color: var(--muted); font-variant-numeric: tabular-nums; }
+    .bar { height: 8px; border-radius: 999px; background: #E9EEF2; overflow: hidden; }
+    .bar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--accent-text), var(--accent)); }
+    .plan-chip {
+      position: absolute; left: -1rem; bottom: 0; display: flex; align-items: center; gap: .7rem;
+      background: var(--primary); color: #fff; border: 1px solid rgba(255,255,255,.14);
+      padding: .75rem 1rem; border-radius: 14px; box-shadow: var(--shadow-lg); font-size: .85rem;
+    }
+    .plan-chip svg { color: var(--accent); flex-shrink: 0; }
+    .plan-chip small { display: block; color: #C3CEDC; font-size: .78rem; }
+    @media (max-width: 520px) { .plan-chip { left: .5rem; } }
+    /* The one purposeful motion: goal bars fill in when the hero appears */
+    .js .plan .bar i { transform: scaleX(0); transform-origin: left; transition: transform 1.2s cubic-bezier(.2,.7,.2,1) .4s; }
+    .js .plan.visible .bar i { transform: scaleX(1); }
+
+    /* Trust figures: big serif numbers for proof */
     .trust {
-      display: grid; grid-template-columns: 1fr; gap: 1rem;
-      list-style: none; margin: 0; padding: 1.5rem 0 0; border-top: 1px solid rgba(255,255,255,.15);
+      display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem;
+      list-style: none; margin: 0; padding: 2rem 0 0; border-top: 1px solid rgba(255,255,255,.15);
     }
-    .trust li { display: flex; align-items: center; gap: .75rem; }
-    .trust-icon {
-      width: 44px; height: 44px; flex-shrink: 0; border-radius: 12px;
-      display: grid; place-items: center; background: rgba(19,165,121,.15); color: var(--accent);
+    .trust li { display: flex; flex-direction: column; gap: .35rem; }
+    .trust strong {
+      font-family: var(--font-heading); font-weight: 700; color: #fff;
+      font-size: clamp(1.9rem, 4vw, 2.5rem); line-height: 1; white-space: nowrap;
     }
-    .trust strong { display: block; color: #fff; font-size: 1.05rem; }
-    .trust span { font-size: .9rem; color: #C3CEDC; }
-    @media (min-width: 700px) { .trust { grid-template-columns: repeat(3, 1fr); } }
+    .trust strong em { font-style: normal; color: var(--accent); }
+    .trust span { font-size: .95rem; color: #C3CEDC; line-height: 1.45; }
+    @media (min-width: 760px) {
+      .trust { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
+      .trust li { gap: .5rem; padding: 0 2rem; border-left: 1px solid rgba(255,255,255,.15); }
+      .trust li:first-child { padding-left: 0; border-left: 0; }
+    }
 
     /* ===============================================================
        6. HOW WE HELP (services strip — target of "How We Help")
@@ -227,23 +273,44 @@
     @media (min-width: 640px) { .services { grid-template-columns: repeat(2, 1fr); } }
     @media (min-width: 1000px) { .services { grid-template-columns: repeat(4, 1fr); } }
     .service {
+      position: relative; display: flex; flex-direction: column; overflow: hidden;
       background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 1.75rem; transition: transform .25s, box-shadow .25s;
+      padding: 2rem 1.75rem 1.75rem; box-shadow: var(--shadow); transition: transform .25s, box-shadow .25s;
     }
-    .service:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .service::before {
+      content: ""; position: absolute; inset: 0 0 auto; height: 4px;
+      background: linear-gradient(90deg, var(--accent-text), var(--accent));
+      transform: scaleX(0); transform-origin: left; transition: transform .3s ease;
+    }
+    .service:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+    .service:hover::before, .service:focus-within::before { transform: scaleX(1); }
     .service-icon {
-      width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center;
-      background: rgba(19,165,121,.12); color: var(--accent-text); margin-bottom: 1rem;
+      width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center;
+      background: var(--primary); color: var(--accent); margin-bottom: 1.25rem;
+      box-shadow: 0 8px 18px -6px rgba(11,37,69,.45);
     }
-    .service h3 { font-size: 1.25rem; }
-    .service p { color: var(--muted); margin: 0; font-size: .97rem; }
+    .service h3 { font-size: 1.3rem; }
+    .service p { color: var(--muted); margin: 0 0 1.25rem; font-size: .97rem; flex: 1; }
+    .service-link {
+      display: inline-flex; align-items: center; gap: .35rem; min-height: 44px; margin-bottom: -.6rem;
+      font-weight: 600; font-size: .95rem; color: var(--accent-text); text-decoration: none;
+    }
+    .service-link svg { transition: transform .2s; }
+    .service-link:hover svg { transform: translateX(4px); }
+    .service-link:hover { text-decoration: underline; text-underline-offset: 3px; }
 
     /* ===============================================================
        7. TESTIMONIALS
        Mobile: horizontal swipeable carousel (scroll-snap)
        Desktop: 3 cards side by side
        =============================================================== */
-    .testimonials { background: var(--surface); }
+    .testimonials {
+      background:
+        radial-gradient(700px 300px at 50% 0%, rgba(19,165,121,.18), transparent 70%),
+        linear-gradient(180deg, #0B2545 0%, #0F2C52 100%);
+    }
+    .testimonials .section-head h2 { color: #fff; }
+    .testimonials .eyebrow { color: var(--accent); }
     .t-track {
       display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory;
       padding: .5rem 1.25rem 1.25rem; margin: 0 -1.25rem;
@@ -251,11 +318,16 @@
     }
     .t-track::-webkit-scrollbar { display: none; }
     .t-card {
-      flex: 0 0 86%; scroll-snap-align: center;
+      position: relative; flex: 0 0 86%; scroll-snap-align: center;
       display: flex; flex-direction: column;
-      background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 1.75rem; margin: 0;
+      background: var(--surface); border-radius: var(--radius);
+      padding: 2rem 1.75rem 1.75rem; margin: 0; box-shadow: var(--shadow-lg);
     }
+    .t-card::after {
+      content: "\201D"; position: absolute; top: .4rem; right: 1.25rem;
+      font: 700 5rem/1 var(--font-heading); color: rgba(19,165,121,.18); pointer-events: none;
+    }
+    .t-person { padding-top: 1.25rem; border-top: 1px solid var(--border); }
     .stars { display: flex; gap: 2px; color: var(--star); margin-bottom: 1rem; }
     .t-card blockquote { margin: 0 0 1.5rem; font-size: 1.05rem; color: var(--text); flex: 1; }
     .t-card blockquote p::before { content: "\201C"; }
@@ -273,15 +345,15 @@
       display: grid; place-items: center;
     }
     .t-dots button::before {
-      content: ""; width: 10px; height: 10px; border-radius: 50%; background: #B9C2CE; transition: background .2s, transform .2s;
+      content: ""; width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,.4); transition: background .2s, transform .2s;
     }
-    .t-dots button[aria-current="true"]::before { background: var(--accent-text); transform: scale(1.25); }
-    .placeholder-note { text-align: center; font-size: .85rem; color: var(--muted); margin-top: 1.5rem; }
+    .t-dots button[aria-current="true"]::before { background: var(--accent); transform: scale(1.25); }
+    .placeholder-note { text-align: center; font-size: .85rem; color: #C3CEDC; margin-top: 1.75rem; }
 
     @media (min-width: 900px) {
       .t-track { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; overflow: visible; margin: 0; padding: 0; }
       .t-card { transition: transform .25s, box-shadow .25s; }
-      .t-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+      .t-card:hover { transform: translateY(-4px); }
       .t-dots { display: none; }
     }
 
@@ -292,12 +364,31 @@
     @media (min-width: 960px) { .contact-wrap { grid-template-columns: 5fr 7fr; gap: 4rem; } }
     .contact-intro .section-head { text-align: left; margin: 0 0 1.5rem; }
     .checklist { list-style: none; padding: 0; margin: 0 0 1.5rem; }
-    .checklist li { display: flex; gap: .7rem; margin-bottom: .85rem; color: var(--muted); }
-    .checklist svg { flex-shrink: 0; color: var(--accent-text); margin-top: 3px; }
+    .checklist li { display: flex; align-items: center; gap: .85rem; margin-bottom: 1rem; color: var(--text); font-weight: 500; }
+    .checklist svg {
+      flex-shrink: 0; width: 32px; height: 32px; padding: 7px; border-radius: 50%;
+      color: var(--accent-text); background: rgba(19,165,121,.12);
+    }
+    .call-card {
+      display: flex; align-items: center; gap: 1rem; margin-top: 2rem; padding: 1.25rem 1.4rem;
+      background: var(--primary); color: #C3CEDC; border-radius: var(--radius); box-shadow: var(--shadow);
+    }
+    .call-card .call-icon {
+      width: 46px; height: 46px; border-radius: 50%; flex-shrink: 0; display: grid; place-items: center;
+      background: rgba(19,165,121,.18); color: var(--accent);
+    }
+    .call-card p { margin: 0; font-size: .9rem; line-height: 1.4; }
+    .call-card a { color: #fff; font-weight: 600; font-size: 1.1rem; text-decoration: none; white-space: nowrap; }
+    .call-card a:hover { color: var(--accent); text-decoration: underline; }
 
     .form-card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: calc(var(--radius) + 4px);
-      padding: 1.5rem; box-shadow: var(--shadow);
+      position: relative; overflow: hidden;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+      padding: 1.5rem; box-shadow: var(--shadow-lg);
+    }
+    .form-card::before {
+      content: ""; position: absolute; inset: 0 0 auto; height: 5px;
+      background: linear-gradient(90deg, var(--primary), var(--accent-text), var(--accent));
     }
     @media (min-width: 600px) { .form-card { padding: 2.25rem; } }
     .form-grid { display: grid; gap: 1.15rem; grid-template-columns: 1fr; }
@@ -398,7 +489,8 @@
       html { scroll-behavior: auto; }
       *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
       .js .reveal { opacity: 1; transform: none; }
-      .btn:hover, .service:hover, .t-card:hover, .socials a:hover { transform: none; }
+      .btn:hover, .service:hover, .t-card:hover, .socials a:hover, .service-link:hover svg { transform: none; }
+      .js .plan .bar i { transform: none; }
     }
   </style>
 </head>
@@ -448,6 +540,7 @@
            background: linear-gradient(rgba(11,37,69,.85), rgba(11,37,69,.85)), url('hero.jpg') center/cover; -->
 
       <div class="container">
+        <div class="hero-grid">
         <div class="hero-content">
           <span class="tagline reveal" data-config="tagline">Plan today. Prosper tomorrow.</span>
           <h1 id="hero-title" class="reveal reveal-delay-1">Take control of your <em>financial future.</em></h1>
@@ -463,19 +556,44 @@
           </div>
         </div>
 
+        <!-- Hero illustration: an EXAMPLE plan (illustrative figures, not client data) -->
+        <figure class="plan reveal reveal-delay-2" role="img" aria-label="Illustration of an example financial plan, with retirement, education and emergency fund goals on track">
+          <div class="plan-card" aria-hidden="true">
+            <div class="plan-head">
+              <span class="plan-title">Your financial plan</span>
+              <span class="badge">On track</span>
+            </div>
+            <p class="plan-sub">Example plan · projected growth</p>
+            <svg class="plan-chart" viewBox="0 0 400 150" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="growth" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#13A579" stop-opacity=".35"/>
+                  <stop offset="1" stop-color="#13A579" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <g stroke="#E9EEF2" stroke-width="1"><path d="M0 37h400M0 75h400M0 112h400"/></g>
+              <path d="M0 132 C 60 126, 100 118, 150 104 S 240 70, 290 52 S 352 24, 390 14 V150 H0 Z" fill="url(#growth)"/>
+              <path d="M0 132 C 60 126, 100 118, 150 104 S 240 70, 290 52 S 352 24, 390 14" fill="none" stroke="#0D7A59" stroke-width="3" stroke-linecap="round"/>
+              <path d="M0 30 H400" stroke="#0B2545" stroke-width="1.5" stroke-dasharray="6 6" opacity=".45"/>
+              <circle cx="390" cy="14" r="6" fill="#13A579" stroke="#fff" stroke-width="3"/>
+            </svg>
+            <ul class="goals">
+              <li><div class="goal-row"><b>Retirement</b><span>72%</span></div><div class="bar"><i style="width:72%"></i></div></li>
+              <li><div class="goal-row"><b>Children's education</b><span>45%</span></div><div class="bar"><i style="width:45%"></i></div></li>
+              <li><div class="goal-row"><b>Emergency fund</b><span>100%</span></div><div class="bar"><i style="width:100%"></i></div></li>
+            </ul>
+          </div>
+          <div class="plan-chip" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            <div>Family protected<small>Insurance review complete</small></div>
+          </div>
+        </figure>
+        </div>
+
         <ul class="trust reveal" aria-label="Why clients trust us">
-          <li>
-            <span class="trust-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
-            <div><strong>500+ families</strong><span>helped plan with confidence</span></div>
-          </li>
-          <li>
-            <span class="trust-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.5 13.5 17 22l-5-3-5 3 1.5-8.5"/></svg></span>
-            <div><strong>15 years' experience</strong><span>guiding clients through every market</span></div>
-          </li>
-          <li>
-            <span class="trust-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
-            <div><strong>Independent advice</strong><span>no products to push, ever</span></div>
-          </li>
+          <li><strong>500<em>+</em></strong><span>families helped to plan with confidence</span></li>
+          <li><strong>15 <em>yrs</em></strong><span>of experience guiding clients through every market</span></li>
+          <li><strong>Independent</strong><span>advice, with no products to push, ever</span></li>
         </ul>
       </div>
     </section>
@@ -493,21 +611,25 @@
             <div class="service-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
             <h3>Retirement planning</h3>
             <p>Know when you can retire and how much you'll need to live comfortably.</p>
+            <a href="#enquiry" class="service-link" data-goal="Retirement planning">Talk to us<span class="sr-only"> about retirement planning</span> <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </article>
           <article class="service reveal reveal-delay-1">
             <div class="service-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></div>
             <h3>Investments</h3>
             <p>A diversified portfolio matched to your goals and comfort with risk.</p>
+            <a href="#enquiry" class="service-link" data-goal="Investment">Talk to us<span class="sr-only"> about investments</span> <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </article>
           <article class="service reveal reveal-delay-2">
             <div class="service-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
             <h3>Insurance</h3>
             <p>The right cover for your family — without paying for what you don't need.</p>
+            <a href="#enquiry" class="service-link" data-goal="Insurance">Talk to us<span class="sr-only"> about insurance</span> <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </article>
           <article class="service reveal reveal-delay-3">
             <div class="service-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
             <h3>Wealth protection</h3>
             <p>Protect what you've built and pass it on smoothly to the people you love.</p>
+            <a href="#enquiry" class="service-link" data-goal="Wealth protection">Talk to us<span class="sr-only"> about wealth protection</span> <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </article>
         </div>
       </div>
@@ -591,6 +713,10 @@
             <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Meet in person, by phone or video call</li>
             <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Your details are kept private and secure</li>
           </ul>
+          <div class="call-card">
+            <span class="call-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+            <p>Prefer to talk it through?<br><a href="tel:+10000000000" data-config="phone" data-config-href="phoneHref">+1 (000) 000-0000</a></p>
+          </div>
         </div>
 
         <div class="form-card reveal reveal-delay-1">
@@ -839,6 +965,28 @@
       toggle.addEventListener("click", () => setMenu(!menu.classList.contains("open")));
       menu.addEventListener("click", e => { if (e.target.closest("a")) setMenu(false); });
       document.addEventListener("keydown", e => { if (e.key === "Escape" && menu.classList.contains("open")) { setMenu(false); toggle.focus(); } });
+
+      /* ---- "Talk to us" service links pre-select the matching goal ---- */
+      document.querySelectorAll(".service-link[data-goal]").forEach(link => {
+        link.addEventListener("click", () => {
+          const goal = document.getElementById("goal");
+          goal.value = link.dataset.goal;
+          goal.dispatchEvent(new Event("change"));
+        });
+      });
+
+      /* ---- Highlight the nav link for the section in view ---- */
+      const navLinks = Array.from(document.querySelectorAll('.nav-menu a:not(.btn)'));
+      const sections = navLinks.map(a => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+      if ("IntersectionObserver" in window) {
+        const navObserver = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            navLinks.forEach(a => a.setAttribute("aria-current", a.getAttribute("href") === "#" + entry.target.id ? "true" : "false"));
+          });
+        }, { rootMargin: "-45% 0px -50% 0px" });
+        sections.forEach(s => navObserver.observe(s));
+      }
 
       /* ---- Scroll-reveal (skipped if reduced motion is preferred) ---- */
       const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
