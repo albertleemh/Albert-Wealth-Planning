@@ -1,496 +1,661 @@
 <!DOCTYPE html>
 <!--
 =====================================================================
-  Albert Wealth Planning — One-page website
+  Albert Lee Wealth Planning — Website v2
   ---------------------------------------------------------------
-  QUICK-EDIT GUIDE (everything you are likely to change is grouped):
-   1. <head> below      → page title, meta description, Open Graph tags,
-                           favicon (search for "EDIT:")
-   2. :root in <style>  → brand colours and fonts
-   3. CONFIG in <script> (bottom of file) → firm name, contact details,
-                           social links, FORM_ACTION (form endpoint)
-   4. Testimonials       → search for "PLACEHOLDER TESTIMONIAL"
+  QUICK-EDIT GUIDE (search for "EDIT:" to find every placeholder)
+   1. <head>              → SEO title, description, canonical URL,
+                            Open Graph image, structured data (JSON-LD)
+   2. :root in <style>    → brand colours and fonts
+   3. CONFIG in <script>  → phone, WhatsApp, email, socials,
+                            FORM_ACTION (form endpoint), checklist PDF link
+   4. Testimonials        → search for "PLACEHOLDER TESTIMONIAL"
+   5. About section       → search for "EDIT: credentials"
 =====================================================================
 -->
-<html lang="en">
+<html lang="en-SG">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 
-  <!-- EDIT: SEO basics -->
-  <title>Albert Wealth Planning | Financial Planning for Professionals &amp; Families</title>
-  <meta name="description" content="Personalised, independent financial planning for working professionals and families. Retirement, investments, insurance and wealth protection — explained simply. Book a free consultation." />
-  <meta name="theme-color" content="#0B2545" />
-  <link rel="canonical" href="https://www.example.com/" />
+  <!-- ============ SEO ESSENTIALS (EDIT: replace domain) ============ -->
+  <title>Albert Lee Wealth Planning | Friendly Financial Planner in Singapore for Families</title>
+  <meta name="description" content="Friendly, family-first financial planning in Singapore. Retirement & CPF planning, children's education savings, insurance reviews and investments — explained simply. Book a free 30-minute chat with Albert Lee." />
+  <meta name="keywords" content="financial planner Singapore, financial planning Singapore, family financial planning, retirement planning Singapore, CPF planning, children's education savings, insurance review Singapore, wealth planning, Albert Lee" />
+  <meta name="author" content="Albert Lee" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://www.albertleewealthplanning.com/" />
+  <link rel="alternate" hreflang="en-sg" href="https://www.albertleewealthplanning.com/" />
+  <meta name="theme-color" content="#FF6F61" />
 
-  <!-- EDIT: Open Graph / social sharing -->
+  <!-- Local SEO -->
+  <meta name="geo.region" content="SG" />
+  <meta name="geo.placename" content="Singapore" />
+
+  <!-- Open Graph / social sharing (EDIT: upload a 1200×630 og-image.jpg) -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Albert Wealth Planning — Plan today. Prosper tomorrow." />
-  <meta property="og:description" content="Personalised financial planning for professionals and families. Book your free consultation." />
-  <meta property="og:url" content="https://www.example.com/" />
-  <meta property="og:image" content="https://www.example.com/og-image.jpg" />
+  <meta property="og:locale" content="en_SG" />
+  <meta property="og:site_name" content="Albert Lee Wealth Planning" />
+  <meta property="og:title" content="Albert Lee Wealth Planning — Happy plans for happy families" />
+  <meta property="og:description" content="Family-first financial planning in Singapore. Try the free savings calculator, grab the Family Money Checklist, or book a free 30-minute chat." />
+  <meta property="og:url" content="https://www.albertleewealthplanning.com/" />
+  <meta property="og:image" content="https://www.albertleewealthplanning.com/og-image.jpg" />
+  <meta property="og:image:alt" content="Albert Lee Wealth Planning — friendly financial planning for Singapore families" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Albert Lee Wealth Planning — Happy plans for happy families" />
+  <meta name="twitter:description" content="Family-first financial planning in Singapore. Free savings calculator, free checklist and free 30-minute chat." />
+  <meta name="twitter:image" content="https://www.albertleewealthplanning.com/og-image.jpg" />
 
-  <!-- EDIT: Favicon placeholder (inline SVG; replace with /favicon.ico or your own file) -->
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B2545'/%3E%3Cpath d='M16 44 L28 32 L36 38 L48 22' stroke='%2313A579' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <!-- Favicon (inline SVG: house + heart) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23FF6F61'/%3E%3Cpath d='M14 32 32 16l18 16v16a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4z' fill='%23fff'/%3E%3Cpath d='M32 46s-9-5.4-9-11.2A4.8 4.8 0 0 1 32 32a4.8 4.8 0 0 1 9 2.8C41 40.6 32 46 32 46z' fill='%23FF6F61'/%3E%3C/svg%3E" />
 
-  <!-- Google Fonts (preconnect for speed) -->
+  <!-- Fonts: rounded & friendly (preconnect for speed) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- ============ STRUCTURED DATA (helps Google show rich results) ============
+       EDIT: update url, telephone, sameAs links and add your logo/photo URLs. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "FinancialService",
+        "@id": "https://www.albertleewealthplanning.com/#business",
+        "name": "Albert Lee Wealth Planning",
+        "description": "Family-first financial planning in Singapore: retirement and CPF planning, children's education savings, insurance reviews, investments and legacy planning.",
+        "url": "https://www.albertleewealthplanning.com/",
+        "image": "https://www.albertleewealthplanning.com/og-image.jpg",
+        "email": "albertleeminghwee@gmail.com",
+        "telephone": "+65 0000 0000",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "337C Tah Ching Road #07-11",
+          "addressLocality": "Singapore",
+          "postalCode": "613337",
+          "addressCountry": "SG"
+        },
+        "areaServed": { "@type": "Country", "name": "Singapore" },
+        "openingHoursSpecification": [
+          { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "09:00", "closes": "18:00" }
+        ],
+        "founder": { "@id": "https://www.albertleewealthplanning.com/#albert" },
+        "knowsAbout": ["Financial planning", "Retirement planning", "CPF", "Education savings", "Insurance planning", "Investment planning", "Estate and legacy planning"],
+        "sameAs": [
+          "https://www.linkedin.com/company/your-firm",
+          "https://www.facebook.com/yourfirm",
+          "https://www.instagram.com/yourfirm"
+        ]
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.albertleewealthplanning.com/#albert",
+        "name": "Albert Lee",
+        "jobTitle": "Financial Planner",
+        "worksFor": { "@id": "https://www.albertleewealthplanning.com/#business" }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://www.albertleewealthplanning.com/#website",
+        "url": "https://www.albertleewealthplanning.com/",
+        "name": "Albert Lee Wealth Planning",
+        "inLanguage": "en-SG",
+        "publisher": { "@id": "https://www.albertleewealthplanning.com/#business" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "What happens in the free 30-minute chat?",
+            "acceptedAnswer": { "@type": "Answer", "text": "We get to know your family, your goals and what's worrying you. You'll leave with two or three clear next steps, even if we never work together. There's no cost and no obligation." } },
+          { "@type": "Question", "name": "Do I need a lot of money to start financial planning?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Not at all. Many families start with a simple budget, an emergency fund and the right insurance. Small, regular steps started early often matter more than big amounts later." } },
+          { "@type": "Question", "name": "Can you help with CPF, retirement and my children's education?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. We look at your CPF, savings, insurance and investments together, so your retirement, your children's education and your protection needs fit into one simple plan." } },
+          { "@type": "Question", "name": "How are you paid?",
+            "acceptedAnswer": { "@type": "Answer", "text": "We explain clearly and upfront how we are paid before you commit to anything, so there are never any surprises." } },
+          { "@type": "Question", "name": "Do we meet in person or online?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Whichever suits your family best: at our office in Singapore, at a café near you, by phone or by video call." } },
+          { "@type": "Question", "name": "Is my personal information kept private?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Your details are handled in line with Singapore's Personal Data Protection Act (PDPA) and are never sold or shared for marketing." } }
+        ]
+      }
+    ]
+  }
+  </script>
 
   <style>
     /* ===============================================================
        1. DESIGN TOKENS — EDIT colours & fonts here
-       Note: #13A579 is used for buttons/accents on navy and as a button
-       fill with navy text (passes WCAG AA). For green TEXT on light
-       backgrounds we use the darker --accent-text for AA contrast.
+       Cute, warm, family-friendly palette. Button text is dark ink on
+       coral/yellow for WCAG AA contrast.
        =============================================================== */
     :root {
-      --primary: #0B2545;        /* deep navy */
-      --primary-700: #13315C;
-      --accent: #13A579;         /* emerald */
-      --accent-text: #0D7A59;    /* AA-safe emerald for text on light bg */
-      --bg: #F8F7F3;             /* soft off-white */
+      --coral: #FF6F61;
+      --coral-soft: #FFE3DE;
+      --coral-text: #B8352A;     /* AA-safe coral for text on light bg */
+      --sun: #FFC94D;
+      --sun-soft: #FFF3D1;
+      --mint: #3CC9A3;
+      --mint-soft: #D9F6EC;
+      --mint-text: #17765C;
+      --sky: #7CC6FE;
+      --sky-soft: #E2F2FF;
+      --lilac: #B79CFF;
+      --lilac-soft: #EFE8FF;
+      --pink: #FFB3C1;
+
+      --ink: #23263F;            /* headings + button text */
+      --text: #33364F;
+      --muted: #5B6078;
+      --bg: #FFF9F2;             /* warm cream */
       --surface: #FFFFFF;
-      --text: #1C2633;
-      --muted: #4F5B6B;
-      --border: #E3E1DA;
-      --error: #B42318;
-      --star: #E0A800;
+      --border: #F0E4D6;
+      --error: #C0262D;
 
-      --font-heading: "Playfair Display", Georgia, "Times New Roman", serif;
-      --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --font-heading: "Fredoka", "Trebuchet MS", system-ui, sans-serif;
+      --font-body: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
-      --radius: 16px;
-      /* Layered shadows: a tight contact shadow plus a wide, faint ambient one */
-      --shadow: 0 1px 2px rgba(11, 37, 69, .06), 0 12px 32px rgba(11, 37, 69, .08);
-      --shadow-lg: 0 2px 6px rgba(11, 37, 69, .08), 0 30px 60px -12px rgba(11, 37, 69, .28);
-      --nav-h: 68px;
-      --max-w: 1160px;
+      --radius: 24px;
+      --radius-sm: 14px;
+      --shadow: 0 2px 0 rgba(35,38,63,.04), 0 14px 30px -10px rgba(35,38,63,.16);
+      --shadow-lg: 0 4px 0 rgba(35,38,63,.05), 0 30px 60px -18px rgba(35,38,63,.3);
+      --bounce: cubic-bezier(.34, 1.56, .64, 1);
+      --nav-h: 70px;
+      --max-w: 1180px;
     }
 
     /* ===============================================================
-       2. BASE / RESET
+       2. BASE
        =============================================================== */
     *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: var(--nav-h); }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 12px); -webkit-text-size-adjust: 100%; }
     body {
-      margin: 0;
-      font-family: var(--font-body);
-      font-size: 1rem;
-      line-height: 1.65;
-      color: var(--text);
-      background: var(--bg);
-      -webkit-font-smoothing: antialiased;
+      margin: 0; font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.65;
+      color: var(--text); background: var(--bg); -webkit-font-smoothing: antialiased; overflow-x: clip;
     }
     img, svg { display: block; max-width: 100%; }
-    a { color: var(--accent-text); }
-    h1, h2, h3 { font-family: var(--font-heading); line-height: 1.15; color: var(--primary); margin: 0 0 .5em; letter-spacing: -.01em; text-wrap: balance; }
-    h1 { font-size: clamp(2.4rem, 6vw, 3.9rem); line-height: 1.08; }
-    h2 { font-size: clamp(1.9rem, 4.5vw, 2.75rem); }
+    a { color: var(--coral-text); }
+    h1, h2, h3 { font-family: var(--font-heading); font-weight: 600; line-height: 1.12; color: var(--ink); margin: 0 0 .5em; text-wrap: balance; }
+    h1 { font-size: clamp(2.3rem, 6.4vw, 4rem); font-weight: 700; }
+    h2 { font-size: clamp(1.9rem, 4.6vw, 2.8rem); }
+    h3 { font-size: 1.3rem; }
     p { margin: 0 0 1em; }
-
     .container { width: 100%; max-width: var(--max-w); margin: 0 auto; padding: 0 1.25rem; }
-    .section { padding: 4.5rem 0; }
+    .section { position: relative; padding: 4.5rem 0; }
     @media (min-width: 960px) { .section { padding: 6.5rem 0; } }
-    .section-head { text-align: center; max-width: 640px; margin: 0 auto 2.75rem; }
+    .section-head { text-align: center; max-width: 660px; margin: 0 auto 2.75rem; }
+    .section-head p { color: var(--muted); font-size: 1.1rem; }
     .eyebrow {
-      display: inline-block; font-size: .8rem; font-weight: 600; letter-spacing: .12em;
-      text-transform: uppercase; color: var(--accent-text); margin-bottom: .75rem;
+      display: inline-flex; align-items: center; gap: .4rem; font-weight: 800; font-size: .85rem;
+      letter-spacing: .06em; text-transform: uppercase; color: var(--coral-text);
+      background: var(--coral-soft); padding: .35rem .9rem; border-radius: 999px; margin-bottom: 1rem;
     }
-    .section-head p { color: var(--muted); }
+    .squiggle { position: relative; white-space: nowrap; color: var(--coral); }
+    .squiggle svg { position: absolute; left: 0; bottom: -.28em; width: 100%; height: .4em; }
+    .squiggle path { stroke-dasharray: 400; stroke-dashoffset: 400; animation: draw 1.4s .9s ease forwards; }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
 
-    /* Visible focus for keyboard users */
-    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
-
-    .skip-link {
-      position: absolute; left: 1rem; top: -100px; z-index: 200;
-      background: var(--primary); color: #fff; padding: .75rem 1rem; border-radius: 8px;
-    }
+    :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 8px; }
+    .skip-link { position: absolute; left: 1rem; top: -100px; z-index: 300; background: var(--ink); color: #fff; padding: .75rem 1rem; border-radius: 10px; }
     .skip-link:focus { top: 1rem; }
-
-    .sr-only {
-      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
-      overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
-    }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
     /* ===============================================================
-       3. BUTTONS
+       3. BUTTONS (chunky, bouncy, tap-friendly ≥48px)
        =============================================================== */
     .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
-      min-height: 48px; padding: .8rem 1.5rem; border-radius: 999px;
-      font: 600 1rem/1 var(--font-body); text-decoration: none; cursor: pointer;
-      border: 2px solid transparent;
-      transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease, color .2s ease;
+      position: relative; display: inline-flex; align-items: center; justify-content: center; gap: .55rem;
+      min-height: 52px; padding: .85rem 1.6rem; border-radius: 999px; overflow: hidden;
+      font: 800 1.02rem/1.1 var(--font-body); text-decoration: none; cursor: pointer; text-align: center;
+      border: 2.5px solid var(--ink); color: var(--ink);
+      transition: transform .25s var(--bounce), box-shadow .25s ease, background-color .2s;
     }
-    .btn:hover { transform: translateY(-2px); }
-    .btn-primary { background: var(--accent); color: var(--primary); box-shadow: 0 8px 20px rgba(19,165,121,.3); }
-    .btn-primary:hover { background: #17B886; box-shadow: 0 12px 26px rgba(19,165,121,.38); }
-    .btn-secondary { background: transparent; color: #fff; border-color: rgba(255,255,255,.6); }
-    .btn-secondary:hover { background: #fff; color: var(--primary); }
-    .btn[disabled] { opacity: .75; cursor: progress; transform: none; }
+    .btn-primary { background: var(--coral); box-shadow: 0 5px 0 var(--ink); }
+    .btn-primary:hover { transform: translateY(-3px) rotate(-1deg); box-shadow: 0 8px 0 var(--ink); }
+    .btn-primary:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--ink); }
+    .btn-sun { background: var(--sun); box-shadow: 0 5px 0 var(--ink); }
+    .btn-sun:hover { transform: translateY(-3px) rotate(1deg); box-shadow: 0 8px 0 var(--ink); }
+    .btn-ghost { background: #fff; box-shadow: 0 5px 0 var(--ink); }
+    .btn-ghost:hover { transform: translateY(-3px); box-shadow: 0 8px 0 var(--ink); background: var(--sky-soft); }
+    /* Shine sweep on primary CTAs */
+    .btn-shine::after {
+      content: ""; position: absolute; top: 0; left: -60%; width: 40%; height: 100%;
+      background: linear-gradient(100deg, transparent, rgba(255,255,255,.55), transparent);
+      transform: skewX(-20deg); animation: shine 4.5s ease-in-out infinite;
+    }
+    @keyframes shine { 0%, 70% { left: -60%; } 100% { left: 130%; } }
+    .btn[disabled] { opacity: .7; cursor: progress; transform: none; }
+    .btn-block { width: 100%; }
 
     /* ===============================================================
-       4. NAVIGATION (sticky)
+       4. TOP BAR + NAVIGATION
        =============================================================== */
+    .topbar {
+      background: var(--ink); color: #fff; text-align: center; font-size: .92rem; font-weight: 700;
+      padding: .55rem 1rem;
+    }
+    @media (max-width: 640px) { .hide-sm { display: none; } }
+    .topbar a { color: var(--sun); text-underline-offset: 3px; }
+    .topbar .wiggle { display: inline-block; animation: wiggle 2.4s ease-in-out infinite; }
+    @keyframes wiggle { 0%, 80%, 100% { transform: rotate(0); } 85% { transform: rotate(-14deg); } 90% { transform: rotate(12deg); } 95% { transform: rotate(-6deg); } }
+
     .site-header {
       position: sticky; top: 0; z-index: 100; height: var(--nav-h);
-      background: rgba(248, 247, 243, .92);
-      backdrop-filter: saturate(160%) blur(10px);
-      -webkit-backdrop-filter: saturate(160%) blur(10px);
-      border-bottom: 1px solid transparent;
-      transition: border-color .2s, box-shadow .2s;
+      background: rgba(255, 249, 242, .9); backdrop-filter: saturate(160%) blur(12px); -webkit-backdrop-filter: saturate(160%) blur(12px);
+      border-bottom: 2px solid transparent; transition: border-color .2s, box-shadow .2s;
     }
-    .site-header.scrolled { border-color: var(--border); box-shadow: 0 4px 18px rgba(11,37,69,.06); }
-    .nav { display: flex; align-items: center; justify-content: space-between; height: 100%; }
-    .brand {
-      display: flex; align-items: center; gap: .6rem; text-decoration: none;
-      font-family: var(--font-heading); font-weight: 700; font-size: 1.2rem; color: var(--primary);
-    }
-    .brand-logo { width: 36px; height: 36px; flex-shrink: 0; }
+    .site-header.scrolled { border-color: var(--border); box-shadow: 0 6px 20px rgba(35,38,63,.06); }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 100%; gap: 1rem; }
+    .brand { display: flex; align-items: center; gap: .6rem; text-decoration: none; color: var(--ink); font-family: var(--font-heading); font-weight: 700; font-size: 1.15rem; line-height: 1.05; }
+    .brand small { display: block; font-family: var(--font-body); font-weight: 700; font-size: .72rem; color: var(--muted); letter-spacing: .04em; }
+    .brand-logo { width: 42px; height: 42px; flex-shrink: 0; transition: transform .4s var(--bounce); }
+    .brand:hover .brand-logo { transform: rotate(-10deg) scale(1.08); }
 
-    .nav-toggle {
-      display: inline-flex; align-items: center; justify-content: center;
-      width: 44px; height: 44px; border: 0; background: transparent; color: var(--primary);
-      border-radius: 10px; cursor: pointer;
-    }
+    .nav-toggle { display: inline-grid; place-items: center; width: 48px; height: 48px; border: 2.5px solid var(--ink); background: #fff; color: var(--ink); border-radius: 14px; cursor: pointer; box-shadow: 0 3px 0 var(--ink); }
     .nav-menu {
-      position: absolute; top: var(--nav-h); left: 0; right: 0;
-      display: none; flex-direction: column; gap: .25rem;
-      list-style: none; margin: 0; padding: 1rem 1.25rem 1.5rem;
-      background: var(--bg); border-bottom: 1px solid var(--border); box-shadow: var(--shadow);
+      position: absolute; top: var(--nav-h); left: 0; right: 0; display: none; flex-direction: column; gap: .15rem;
+      list-style: none; margin: 0; padding: 1rem 1.25rem 1.5rem; background: var(--bg);
+      border-bottom: 2px solid var(--border); box-shadow: var(--shadow-lg);
     }
-    .nav-menu.open { display: flex; }
-    .nav-menu a:not(.btn) {
-      display: block; padding: .75rem .25rem; color: var(--primary);
-      text-decoration: none; font-weight: 500;
-    }
-    .nav-menu a:not(.btn):hover { color: var(--accent-text); }
+    .nav-menu.open { display: flex; animation: drop .35s var(--bounce); }
+    @keyframes drop { from { opacity: 0; transform: translateY(-10px); } }
+    .nav-menu a:not(.btn) { display: block; padding: .8rem .5rem; color: var(--ink); text-decoration: none; font-weight: 700; border-radius: 12px; }
+    .nav-menu a:not(.btn):hover { background: var(--coral-soft); }
     .nav-menu .btn { margin-top: .5rem; width: 100%; }
-
-    @media (min-width: 860px) {
+    @media (min-width: 980px) {
       .nav-toggle { display: none; }
-      .nav-menu {
-        position: static; display: flex; flex-direction: row; align-items: center; gap: 1.75rem;
-        padding: 0; background: none; border: 0; box-shadow: none;
-      }
-      .nav-menu a:not(.btn) { padding: .25rem 0; position: relative; }
-      .nav-menu a:not(.btn)::after {
-        content: ""; position: absolute; left: 0; bottom: -2px; height: 2px; width: 100%;
-        background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .25s;
-      }
-      .nav-menu a:not(.btn):hover::after,
-      .nav-menu a[aria-current="true"]::after { transform: scaleX(1); }
-      .nav-menu a[aria-current="true"] { color: var(--accent-text); }
-      .nav-menu .btn { margin: 0; width: auto; min-height: 42px; padding: .6rem 1.2rem; }
+      .nav-menu { position: static; display: flex; flex-direction: row; align-items: center; gap: .25rem; padding: 0; background: none; border: 0; box-shadow: none; }
+      .nav-menu a:not(.btn) { padding: .5rem .8rem; font-size: .98rem; }
+      .nav-menu a[aria-current="true"] { background: var(--sun-soft); }
+      .nav-menu .btn { margin: 0 0 0 .5rem; width: auto; min-height: 46px; padding: .6rem 1.2rem; }
     }
 
     /* ===============================================================
        5. HERO
        =============================================================== */
-    .hero {
-      position: relative; overflow: hidden; color: #E6ECF4;
-      background:
-        radial-gradient(1200px 500px at 85% -10%, rgba(19,165,121,.28), transparent 60%),
-        radial-gradient(800px 400px at -10% 110%, rgba(19,165,121,.18), transparent 60%),
-        linear-gradient(160deg, #0B2545 0%, #13315C 100%);
-      padding: 5rem 0 4.5rem;
+    .hero { position: relative; overflow: hidden; padding: 3.25rem 0 4.5rem; }
+    @media (min-width: 960px) { .hero { padding: 4.5rem 0 6rem; } }
+    .blob { position: absolute; border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%; filter: blur(2px); opacity: .7; animation: morph 14s ease-in-out infinite; pointer-events: none; }
+    .blob-1 { width: 420px; height: 420px; background: var(--sun-soft); top: -120px; right: -80px; }
+    .blob-2 { width: 320px; height: 320px; background: var(--mint-soft); bottom: -100px; left: -90px; animation-delay: -5s; }
+    .blob-3 { width: 200px; height: 200px; background: var(--lilac-soft); top: 40%; left: 45%; animation-delay: -9s; }
+    @keyframes morph {
+      0%, 100% { border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%; transform: translate(0,0) rotate(0); }
+      33% { border-radius: 63% 37% 45% 55% / 55% 62% 38% 45%; transform: translate(20px,-15px) rotate(20deg); }
+      66% { border-radius: 38% 62% 52% 48% / 35% 47% 53% 65%; transform: translate(-15px,15px) rotate(-12deg); }
     }
-    .hero-shapes { position: absolute; inset: 0; pointer-events: none; opacity: .5; }
-    .hero .container { position: relative; }
-    .hero-grid { display: grid; gap: 3rem; grid-template-columns: minmax(0, 1fr); align-items: center; margin-bottom: 3.5rem; }
-    @media (min-width: 960px) { .hero-grid { grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: 4rem; } }
-    .hero-content { max-width: 640px; }
-    .hero h1 { color: #fff; }
-    .hero h1 em { font-style: normal; color: var(--accent); }
-    .hero .tagline {
-      display: inline-block; font-size: .85rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
-      color: var(--accent); margin-bottom: 1rem;
-    }
-    .hero .lead { font-size: clamp(1.05rem, 2.4vw, 1.25rem); color: #D3DCE8; max-width: 600px; margin-bottom: 2rem; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: .85rem; }
-    .hero-actions .btn { flex: 1 1 220px; }
+    .hero .container { position: relative; z-index: 1; }
+    .hero-grid { display: grid; gap: 2.5rem; align-items: center; }
+    @media (min-width: 960px) { .hero-grid { grid-template-columns: 1.05fr .95fr; gap: 3rem; } }
+    .hero .lead { font-size: clamp(1.1rem, 2.4vw, 1.28rem); color: var(--muted); max-width: 560px; margin-bottom: 1.75rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.75rem; }
+    .hero-actions .btn { flex: 1 1 230px; }
     @media (min-width: 560px) { .hero-actions .btn { flex: 0 0 auto; } }
+    .hero-perks { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; list-style: none; padding: 0; margin: 0; font-weight: 700; font-size: .95rem; color: var(--ink); }
+    .hero-perks li { display: flex; align-items: center; gap: .4rem; }
+    .hero-perks svg { color: var(--mint-text); }
 
-    /* Hero illustration: an example plan that is "on track" (pure HTML/SVG) */
-    .plan { position: relative; max-width: 480px; width: 100%; margin: 0 auto; padding: 0 0 2rem; }
-    .plan-card {
-      position: relative; background: #fff; color: var(--text); border-radius: 20px;
-      padding: 1.5rem 1.5rem 3.25rem; box-shadow: var(--shadow-lg);
-    }
-    .plan-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: .25rem; }
-    .plan-title { font-family: var(--font-heading); font-size: 1.2rem; font-weight: 700; color: var(--primary); }
-    .badge {
-      display: inline-flex; align-items: center; gap: .35rem; white-space: nowrap;
-      font-size: .8rem; font-weight: 600; color: var(--accent-text);
-      background: rgba(19,165,121,.12); padding: .3rem .7rem; border-radius: 999px;
-    }
-    .badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
-    .plan-sub { font-size: .85rem; color: var(--muted); margin: 0 0 .75rem; }
-    .plan-chart { width: 100%; height: auto; margin-bottom: 1rem; overflow: visible; }
-    .goals { list-style: none; margin: 0; padding: 0; display: grid; gap: .8rem; }
-    .goal-row { display: flex; justify-content: space-between; font-size: .88rem; margin-bottom: .3rem; }
-    .goal-row b { font-weight: 600; color: var(--primary); }
-    .goal-row span { color: var(--muted); font-variant-numeric: tabular-nums; }
-    .bar { height: 8px; border-radius: 999px; background: #E9EEF2; overflow: hidden; }
-    .bar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--accent-text), var(--accent)); }
-    .plan-chip {
-      position: absolute; left: -1rem; bottom: 0; display: flex; align-items: center; gap: .7rem;
-      background: var(--primary); color: #fff; border: 1px solid rgba(255,255,255,.14);
-      padding: .75rem 1rem; border-radius: 14px; box-shadow: var(--shadow-lg); font-size: .85rem;
-    }
-    .plan-chip svg { color: var(--accent); flex-shrink: 0; }
-    .plan-chip small { display: block; color: #C3CEDC; font-size: .78rem; }
-    @media (max-width: 520px) { .plan-chip { left: .5rem; } }
-    /* The one purposeful motion: goal bars fill in when the hero appears */
-    .js .plan .bar i { transform: scaleX(0); transform-origin: left; transition: transform 1.2s cubic-bezier(.2,.7,.2,1) .4s; }
-    .js .plan.visible .bar i { transform: scaleX(1); }
+    /* Hero illustration */
+    .scene { position: relative; max-width: 500px; width: 100%; margin: 0 auto; aspect-ratio: 1 / .92; }
+    .scene-svg { width: 100%; height: 100%; overflow: visible; }
+    .piggy { transform-origin: 210px 330px; animation: bob 3.2s ease-in-out infinite; }
+    @keyframes bob { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-8px) rotate(-1.5deg); } }
+    .eye { transform-box: fill-box; transform-origin: center; animation: blink 5s infinite; }
+    @keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+    .coin-drop { animation: coinDrop 2.6s cubic-bezier(.5,0,.75,0) infinite; }
+    @keyframes coinDrop { 0% { transform: translateY(-90px); opacity: 0; } 15% { opacity: 1; } 70% { transform: translateY(0); opacity: 1; } 78%, 100% { transform: translateY(14px); opacity: 0; } }
+    .float-coin { animation: floaty 4s ease-in-out infinite; }
+    .float-coin.d1 { animation-delay: -1s; } .float-coin.d2 { animation-delay: -2.2s; } .float-coin.d3 { animation-delay: -3s; }
+    @keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+    .sun-rays { transform-origin: 360px 60px; animation: spin 18s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .sparkle { transform-box: fill-box; transform-origin: center; animation: twinkle 2.2s ease-in-out infinite; }
+    .sparkle.d1 { animation-delay: -.7s; } .sparkle.d2 { animation-delay: -1.4s; }
+    @keyframes twinkle { 0%, 100% { transform: scale(.4); opacity: .3; } 50% { transform: scale(1); opacity: 1; } }
+    .leaf { transform-box: fill-box; transform-origin: bottom center; animation: sway 3.5s ease-in-out infinite; }
+    @keyframes sway { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
 
-    /* Trust figures: big serif numbers for proof */
-    .trust {
-      display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem;
-      list-style: none; margin: 0; padding: 2rem 0 0; border-top: 1px solid rgba(255,255,255,.15);
+    .chip {
+      position: absolute; display: flex; align-items: center; gap: .6rem; background: #fff;
+      border: 2.5px solid var(--ink); border-radius: 18px; padding: .55rem .8rem; box-shadow: 0 4px 0 var(--ink);
+      font-size: .82rem; font-weight: 800; color: var(--ink); line-height: 1.25; animation: floaty 4.5s ease-in-out infinite;
     }
-    .trust li { display: flex; flex-direction: column; gap: .35rem; }
-    .trust strong {
-      font-family: var(--font-heading); font-weight: 700; color: #fff;
-      font-size: clamp(1.9rem, 4vw, 2.5rem); line-height: 1; white-space: nowrap;
-    }
-    .trust strong em { font-style: normal; color: var(--accent); }
-    .trust span { font-size: .95rem; color: #C3CEDC; line-height: 1.45; }
-    @media (min-width: 760px) {
-      .trust { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
-      .trust li { gap: .5rem; padding: 0 2rem; border-left: 1px solid rgba(255,255,255,.15); }
-      .trust li:first-child { padding-left: 0; border-left: 0; }
-    }
+    .chip small { display: block; font-weight: 700; color: var(--muted); font-size: .74rem; }
+    .chip .chip-ico { font-size: 1.35rem; line-height: 1; }
+    .chip-1 { top: 4%; left: 0; animation-delay: -1s; }
+    .chip-2 { bottom: 8%; right: 0; animation-delay: -2.5s; }
+    .chip-3 { bottom: 30%; left: -2%; animation-delay: -3.6s; }
+    .mini-bar { width: 96px; height: 8px; border-radius: 99px; background: var(--mint-soft); margin-top: 4px; overflow: hidden; }
+    .mini-bar i { display: block; height: 100%; width: 68%; border-radius: inherit; background: var(--mint); transform-origin: left; animation: grow 1.6s 1s var(--bounce) both; }
+    @keyframes grow { from { transform: scaleX(0); } }
+    @media (max-width: 420px) { .chip { font-size: .74rem; padding: .45rem .6rem; } .chip-3 { display: none; } }
+
+    /* Stats */
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; list-style: none; padding: 0; margin: 3rem 0 0; }
+    .stats li { background: #fff; border: 2.5px solid var(--ink); border-radius: 20px; padding: 1rem .5rem; text-align: center; box-shadow: 0 4px 0 var(--ink); }
+    .stats li:nth-child(1) { background: var(--sun-soft); } .stats li:nth-child(2) { background: var(--mint-soft); } .stats li:nth-child(3) { background: var(--sky-soft); }
+    .stats strong { display: block; font-family: var(--font-heading); font-size: clamp(1.6rem, 5vw, 2.4rem); color: var(--ink); line-height: 1.1; font-variant-numeric: tabular-nums; }
+    .stats li > span { font-size: clamp(.78rem, 2.2vw, .95rem); font-weight: 700; color: var(--muted); line-height: 1.3; display: block; }
 
     /* ===============================================================
-       6. HOW WE HELP (services strip — target of "How We Help")
+       6. GOALS RIBBON (infinite marquee)
+       =============================================================== */
+    .ribbon-wrap { overflow: hidden; padding: 14px 0; }
+    .ribbon { background: var(--coral); border-block: 3px solid var(--ink); overflow: hidden; transform: rotate(-1.2deg); margin: 0 -10px; }
+    .ribbon-track { display: flex; width: max-content; animation: marquee 32s linear infinite; }
+    .ribbon ul { display: flex; gap: 2.5rem; list-style: none; margin: 0; padding: .9rem 1.25rem; font-family: var(--font-heading); font-weight: 600; font-size: 1.15rem; color: var(--ink); white-space: nowrap; }
+    @keyframes marquee { to { transform: translateX(-50%); } }
+
+    /* ===============================================================
+       7. SERVICES
        =============================================================== */
     .services { display: grid; gap: 1.25rem; grid-template-columns: 1fr; }
     @media (min-width: 640px) { .services { grid-template-columns: repeat(2, 1fr); } }
-    @media (min-width: 1000px) { .services { grid-template-columns: repeat(4, 1fr); } }
+    @media (min-width: 1000px) { .services { grid-template-columns: repeat(3, 1fr); gap: 1.5rem; } }
     .service {
-      position: relative; display: flex; flex-direction: column; overflow: hidden;
-      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 2rem 1.75rem 1.75rem; box-shadow: var(--shadow); transition: transform .25s, box-shadow .25s;
+      position: relative; display: flex; flex-direction: column; background: var(--surface);
+      border: 2.5px solid var(--ink); border-radius: var(--radius); padding: 1.75rem; box-shadow: 0 6px 0 var(--ink);
+      transition: transform .3s var(--bounce), box-shadow .3s;
     }
-    .service::before {
-      content: ""; position: absolute; inset: 0 0 auto; height: 4px;
-      background: linear-gradient(90deg, var(--accent-text), var(--accent));
-      transform: scaleX(0); transform-origin: left; transition: transform .3s ease;
-    }
-    .service:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
-    .service:hover::before, .service:focus-within::before { transform: scaleX(1); }
+    .service:hover { transform: translateY(-6px) rotate(-.6deg); box-shadow: 0 12px 0 var(--ink); }
     .service-icon {
-      width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center;
-      background: var(--primary); color: var(--accent); margin-bottom: 1.25rem;
-      box-shadow: 0 8px 18px -6px rgba(11,37,69,.45);
+      width: 64px; height: 64px; display: grid; place-items: center; margin-bottom: 1.1rem; color: var(--ink);
+      border-radius: 42% 58% 55% 45% / 48% 42% 58% 52%; border: 2.5px solid var(--ink);
+      transition: transform .5s var(--bounce);
     }
-    .service h3 { font-size: 1.3rem; }
-    .service p { color: var(--muted); margin: 0 0 1.25rem; font-size: .97rem; flex: 1; }
-    .service-link {
-      display: inline-flex; align-items: center; gap: .35rem; min-height: 44px; margin-bottom: -.6rem;
-      font-weight: 600; font-size: .95rem; color: var(--accent-text); text-decoration: none;
-    }
-    .service-link svg { transition: transform .2s; }
-    .service-link:hover svg { transform: translateX(4px); }
-    .service-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .service:hover .service-icon { transform: rotate(-12deg) scale(1.1); }
+    .bg-sun { background: var(--sun); } .bg-mint { background: var(--mint); } .bg-sky { background: var(--sky); }
+    .bg-coral { background: var(--coral); } .bg-lilac { background: var(--lilac); } .bg-pink { background: var(--pink); }
+    .service p { color: var(--muted); flex: 1; }
+    .service-link { display: inline-flex; align-items: center; gap: .35rem; min-height: 44px; font-weight: 800; color: var(--coral-text); text-decoration: none; }
+    .service-link svg { transition: transform .25s var(--bounce); }
+    .service-link:hover svg { transform: translateX(5px); }
 
     /* ===============================================================
-       7. TESTIMONIALS
-       Mobile: horizontal swipeable carousel (scroll-snap)
-       Desktop: 3 cards side by side
+       8. HOW IT WORKS
        =============================================================== */
-    .testimonials {
-      background:
-        radial-gradient(700px 300px at 50% 0%, rgba(19,165,121,.18), transparent 70%),
-        linear-gradient(180deg, #0B2545 0%, #0F2C52 100%);
+    .how { background: var(--sky-soft); }
+    .steps { position: relative; display: grid; gap: 2rem; list-style: none; padding: 0; margin: 0; counter-reset: step; }
+    @media (min-width: 860px) { .steps { grid-template-columns: repeat(3, 1fr); gap: 2.5rem; } }
+    .steps-path { display: none; }
+    @media (min-width: 860px) {
+      .steps-path { display: block; position: absolute; top: 34px; left: 16%; width: 68%; height: 40px; }
+      .steps-path path { stroke-dasharray: 10 12; animation: dash 1.5s linear infinite; }
     }
-    .testimonials .section-head h2 { color: #fff; }
-    .testimonials .eyebrow { color: var(--accent); }
-    .t-track {
-      display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory;
-      padding: .5rem 1.25rem 1.25rem; margin: 0 -1.25rem;
-      list-style: none; scrollbar-width: none;
+    @keyframes dash { to { stroke-dashoffset: -44; } }
+    .step { position: relative; text-align: center; }
+    .step-num {
+      position: relative; z-index: 1; width: 72px; height: 72px; margin: 0 auto 1rem; display: grid; place-items: center;
+      font-family: var(--font-heading); font-size: 2rem; font-weight: 700; color: var(--ink);
+      background: #fff; border: 3px solid var(--ink); border-radius: 50%; box-shadow: 0 5px 0 var(--ink);
     }
+    .step:nth-child(2) .step-num { background: var(--sun); } .step:nth-child(3) .step-num { background: var(--mint); } .step:nth-child(4) .step-num { background: var(--coral); }
+    .step p { color: var(--muted); max-width: 320px; margin: 0 auto; }
+
+    /* ===============================================================
+       9. CARDS shared by calculator / freebie / form
+       =============================================================== */
+    .card {
+      position: relative; background: var(--surface); border: 2.5px solid var(--ink); border-radius: 28px;
+      padding: 1.5rem; box-shadow: 0 8px 0 var(--ink);
+    }
+    @media (min-width: 600px) { .card { padding: 2.25rem; } }
+
+    /* ===============================================================
+       10. CALCULATOR (lead magnet #1)
+       =============================================================== */
+    .calc-wrap { display: grid; gap: 1.75rem; }
+    @media (min-width: 960px) { .calc-wrap { grid-template-columns: 1.1fr .9fr; gap: 2rem; align-items: stretch; } }
+    .goal-tabs { display: flex; flex-wrap: wrap; gap: .5rem; border: 0; padding: 0; margin: 0 0 1.5rem; }
+    .goal-tabs legend { font-weight: 800; color: var(--ink); margin-bottom: .6rem; }
+    .pill { position: relative; }
+    .pill input { position: absolute; opacity: 0; inset: 0; cursor: pointer; margin: 0; }
+    .pill span {
+      display: inline-flex; align-items: center; gap: .35rem; min-height: 46px; padding: .55rem 1rem;
+      border: 2.5px solid var(--ink); border-radius: 999px; background: #fff; font-weight: 800; font-size: .95rem; color: var(--ink);
+      transition: background .2s, transform .25s var(--bounce), box-shadow .2s;
+    }
+    .pill input:checked + span { background: var(--sun); box-shadow: 0 4px 0 var(--ink); transform: translateY(-2px); }
+    .pill input:focus-visible + span { outline: 3px solid var(--coral); outline-offset: 3px; }
+    .pill:hover span { transform: translateY(-2px); }
+    .range-field { margin-bottom: 1.35rem; }
+    .range-top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: .35rem; }
+    .range-top label { font-weight: 800; color: var(--ink); }
+    .range-top output { font-family: var(--font-heading); font-weight: 600; font-size: 1.2rem; color: var(--coral-text); font-variant-numeric: tabular-nums; }
+    input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 14px; border-radius: 99px; background: linear-gradient(90deg, var(--coral) var(--fill, 50%), var(--coral-soft) var(--fill, 50%)); border: 2px solid var(--ink); cursor: pointer; }
+    input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 30px; height: 30px; border-radius: 50%; background: #fff; border: 3px solid var(--ink); box-shadow: 0 3px 0 var(--ink); transition: transform .2s var(--bounce); }
+    input[type="range"]::-webkit-slider-thumb:active { transform: scale(1.2); }
+    input[type="range"]::-moz-range-thumb { width: 26px; height: 26px; border-radius: 50%; background: #fff; border: 3px solid var(--ink); }
+    .calc-result { display: flex; flex-direction: column; background: var(--mint-soft); }
+    .result-top { display: flex; gap: 1.25rem; align-items: center; margin-bottom: 1.25rem; }
+    .jar { width: 120px; flex-shrink: 0; }
+    .jar .fill-in, .jar .fill-grow { transition: y .9s var(--bounce), height .9s var(--bounce); }
+    .result-label { font-weight: 800; color: var(--mint-text); font-size: .95rem; margin: 0; }
+    .result-big { font-family: var(--font-heading); font-weight: 700; font-size: clamp(2rem, 6vw, 2.8rem); color: var(--ink); line-height: 1.05; margin: .15rem 0; font-variant-numeric: tabular-nums; }
+    .result-sub { color: var(--muted); font-size: .95rem; margin: 0; }
+    .legend { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; list-style: none; padding: 0; margin: 0 0 1.25rem; font-size: .9rem; font-weight: 700; }
+    .legend i { display: inline-block; width: 14px; height: 14px; border-radius: 4px; border: 2px solid var(--ink); margin-right: .35rem; vertical-align: -2px; }
+    .calc-gate { margin-top: auto; padding-top: 1.25rem; border-top: 2.5px dashed rgba(35,38,63,.25); }
+    .calc-gate h3 { font-size: 1.15rem; margin-bottom: .75rem; }
+    .fine { font-size: .82rem; color: var(--muted); margin: .75rem 0 0; }
+
+    /* ===============================================================
+       11. FREEBIE (lead magnet #2)
+       =============================================================== */
+    .freebie { background: var(--sun-soft); overflow: hidden; }
+    .freebie-grid { display: grid; gap: 2.5rem; align-items: center; }
+    @media (min-width: 960px) { .freebie-grid { grid-template-columns: .85fr 1.15fr; gap: 3.5rem; } }
+    .book-wrap { perspective: 1000px; display: grid; place-items: center; padding: 1rem 0; }
+    .book {
+      position: relative; width: min(260px, 70vw); aspect-ratio: 3 / 4; border-radius: 6px 20px 20px 6px;
+      background: linear-gradient(160deg, var(--coral) 0%, #FF8E7F 100%); border: 3px solid var(--ink);
+      box-shadow: 14px 14px 0 var(--ink); transform: rotateY(-16deg) rotateZ(-3deg); transition: transform .6s var(--bounce);
+      padding: 1.5rem 1.25rem; display: flex; flex-direction: column; color: var(--ink); animation: floaty 5s ease-in-out infinite;
+    }
+    .book:hover { transform: rotateY(0) rotateZ(0) scale(1.03); }
+    .book::before { content: ""; position: absolute; left: 14px; top: 0; bottom: 0; width: 3px; background: rgba(35,38,63,.25); }
+    .book-tag { align-self: flex-start; background: var(--sun); border: 2px solid var(--ink); border-radius: 99px; font-weight: 800; font-size: .72rem; padding: .2rem .6rem; margin-left: 10px; }
+    .book-title { font-family: var(--font-heading); font-weight: 700; font-size: 1.65rem; line-height: 1.05; margin: 1rem 0 .5rem 10px; }
+    .book-sub { font-size: .85rem; font-weight: 700; margin-left: 10px; }
+    .book-art { margin-top: auto; align-self: center; width: 70%; }
+    .free-sticker {
+      position: absolute; top: -18px; right: -22px; width: 82px; height: 82px; border-radius: 50%; display: grid; place-items: center;
+      background: var(--sun); border: 3px solid var(--ink); font-family: var(--font-heading); font-weight: 700; font-size: 1.3rem; transform: rotate(14deg);
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse { 0%, 100% { transform: rotate(14deg) scale(1); } 50% { transform: rotate(14deg) scale(1.1); } }
+    .ticks { list-style: none; padding: 0; margin: 0 0 1.5rem; display: grid; gap: .6rem; }
+    .ticks li { display: flex; gap: .7rem; align-items: flex-start; font-weight: 700; color: var(--ink); }
+    .ticks .tick { flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--mint); border: 2px solid var(--ink); }
+
+    /* ===============================================================
+       12. ABOUT
+       =============================================================== */
+    .about-grid { display: grid; gap: 2.5rem; align-items: center; }
+    @media (min-width: 900px) { .about-grid { grid-template-columns: .8fr 1.2fr; gap: 4rem; } }
+    .portrait { position: relative; max-width: 340px; margin: 0 auto; }
+    .portrait-frame {
+      aspect-ratio: 1; border-radius: 46% 54% 50% 50% / 52% 46% 54% 48%; background: var(--lilac-soft);
+      border: 3px solid var(--ink); box-shadow: 10px 10px 0 var(--ink); overflow: hidden; display: grid; place-items: center;
+      animation: morph 16s ease-in-out infinite;
+    }
+    .portrait-frame img { width: 100%; height: 100%; object-fit: cover; }
+    .wave-hand { position: absolute; bottom: 6%; right: 2%; font-size: 3rem; transform-origin: 70% 80%; animation: wave 2.4s ease-in-out infinite; }
+    @keyframes wave { 0%, 60%, 100% { transform: rotate(0); } 10%, 30% { transform: rotate(16deg); } 20%, 40% { transform: rotate(-10deg); } }
+    .values { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .75rem; list-style: none; padding: 0; margin: 1.5rem 0 0; }
+    .values li { background: #fff; border: 2.5px solid var(--ink); border-radius: 18px; padding: .9rem 1rem; font-weight: 800; color: var(--ink); box-shadow: 0 4px 0 var(--ink); }
+    .values li span { display: block; font-size: 1.5rem; }
+    .credentials { font-size: .92rem; color: var(--muted); background: var(--sun-soft); border: 2px dashed var(--ink); border-radius: 14px; padding: .75rem 1rem; margin-top: 1.25rem; }
+
+    /* ===============================================================
+       13. TESTIMONIALS
+       =============================================================== */
+    .reviews { background: var(--lilac-soft); }
+    .t-track { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; padding: .5rem 1.25rem 1.5rem; margin: 0 -1.25rem; list-style: none; scrollbar-width: none; }
     .t-track::-webkit-scrollbar { display: none; }
     .t-card {
-      position: relative; flex: 0 0 86%; scroll-snap-align: center;
-      display: flex; flex-direction: column;
-      background: var(--surface); border-radius: var(--radius);
-      padding: 2rem 1.75rem 1.75rem; margin: 0; box-shadow: var(--shadow-lg);
+      flex: 0 0 86%; scroll-snap-align: center; display: flex; flex-direction: column; background: #fff;
+      border: 2.5px solid var(--ink); border-radius: var(--radius); padding: 1.75rem; box-shadow: 0 6px 0 var(--ink);
     }
-    .t-card::after {
-      content: "\201D"; position: absolute; top: .4rem; right: 1.25rem;
-      font: 700 5rem/1 var(--font-heading); color: rgba(19,165,121,.18); pointer-events: none;
-    }
-    .t-person { padding-top: 1.25rem; border-top: 1px solid var(--border); }
-    .stars { display: flex; gap: 2px; color: var(--star); margin-bottom: 1rem; }
-    .t-card blockquote { margin: 0 0 1.5rem; font-size: 1.05rem; color: var(--text); flex: 1; }
-    .t-card blockquote p::before { content: "\201C"; }
-    .t-card blockquote p::after { content: "\201D"; }
-    .t-person { display: flex; align-items: center; gap: .85rem; }
-    .avatar {
-      width: 48px; height: 48px; border-radius: 50%; flex-shrink: 0;
-      display: grid; place-items: center; font-weight: 700; color: #fff; background: var(--primary);
-    }
-    .t-person cite { font-style: normal; font-weight: 600; color: var(--primary); display: block; }
+    .stars { display: flex; gap: 2px; color: #F5A300; margin-bottom: .9rem; }
+    .t-card blockquote { margin: 0 0 1.25rem; flex: 1; font-size: 1.04rem; color: var(--text); }
+    .t-person { display: flex; align-items: center; gap: .8rem; padding-top: 1rem; border-top: 2px dashed var(--border); }
+    .avatar { width: 50px; height: 50px; border-radius: 50%; display: grid; place-items: center; border: 2.5px solid var(--ink); font-weight: 800; color: var(--ink); flex-shrink: 0; }
+    .t-person cite { font-style: normal; font-weight: 800; color: var(--ink); display: block; }
     .t-person div span { font-size: .9rem; color: var(--muted); }
-    .t-dots { display: flex; justify-content: center; gap: .5rem; margin-top: .5rem; }
-    .t-dots button {
-      width: 28px; height: 28px; padding: 0; border: 0; background: transparent; cursor: pointer;
-      display: grid; place-items: center;
-    }
-    .t-dots button::before {
-      content: ""; width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,.4); transition: background .2s, transform .2s;
-    }
-    .t-dots button[aria-current="true"]::before { background: var(--accent); transform: scale(1.25); }
-    .placeholder-note { text-align: center; font-size: .85rem; color: #C3CEDC; margin-top: 1.75rem; }
-
+    .t-dots { display: flex; justify-content: center; gap: .25rem; }
+    .t-dots button { width: 32px; height: 32px; padding: 0; border: 0; background: transparent; cursor: pointer; display: grid; place-items: center; }
+    .t-dots button::before { content: ""; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--ink); background: #fff; transition: transform .25s var(--bounce), background .2s; }
+    .t-dots button[aria-current="true"]::before { background: var(--coral); transform: scale(1.3); }
+    .placeholder-note { text-align: center; font-size: .85rem; color: var(--muted); margin-top: 1.25rem; }
     @media (min-width: 900px) {
       .t-track { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; overflow: visible; margin: 0; padding: 0; }
-      .t-card { transition: transform .25s, box-shadow .25s; }
-      .t-card:hover { transform: translateY(-4px); }
+      .t-card { transition: transform .3s var(--bounce); }
+      .t-card:nth-child(2) { transform: translateY(18px); }
+      .t-card:hover { transform: translateY(-6px) rotate(-1deg); }
       .t-dots { display: none; }
     }
 
     /* ===============================================================
-       8. ENQUIRY FORM
+       14. FAQ
        =============================================================== */
-    .contact-wrap { display: grid; gap: 2.5rem; align-items: start; }
-    @media (min-width: 960px) { .contact-wrap { grid-template-columns: 5fr 7fr; gap: 4rem; } }
-    .contact-intro .section-head { text-align: left; margin: 0 0 1.5rem; }
-    .checklist { list-style: none; padding: 0; margin: 0 0 1.5rem; }
-    .checklist li { display: flex; align-items: center; gap: .85rem; margin-bottom: 1rem; color: var(--text); font-weight: 500; }
-    .checklist svg {
-      flex-shrink: 0; width: 32px; height: 32px; padding: 7px; border-radius: 50%;
-      color: var(--accent-text); background: rgba(19,165,121,.12);
+    .faq-list { max-width: 820px; margin: 0 auto; display: grid; gap: .9rem; }
+    .faq-list details { background: #fff; border: 2.5px solid var(--ink); border-radius: 20px; box-shadow: 0 4px 0 var(--ink); transition: box-shadow .2s; }
+    .faq-list details[open] { background: var(--sun-soft); }
+    .faq-list summary {
+      list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+      padding: 1.1rem 1.25rem; font-family: var(--font-heading); font-weight: 600; font-size: 1.12rem; color: var(--ink); min-height: 56px;
     }
-    .call-card {
-      display: flex; align-items: center; gap: 1rem; margin-top: 2rem; padding: 1.25rem 1.4rem;
-      background: var(--primary); color: #C3CEDC; border-radius: var(--radius); box-shadow: var(--shadow);
-    }
-    .call-card .call-icon {
-      width: 46px; height: 46px; border-radius: 50%; flex-shrink: 0; display: grid; place-items: center;
-      background: rgba(19,165,121,.18); color: var(--accent);
-    }
-    .call-card p { margin: 0; font-size: .9rem; line-height: 1.4; }
-    .call-card a { color: #fff; font-weight: 600; font-size: 1.1rem; text-decoration: none; white-space: nowrap; }
-    .call-card a:hover { color: var(--accent); text-decoration: underline; }
-
-    .form-card {
-      position: relative; overflow: hidden;
-      background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
-      padding: 1.5rem; box-shadow: var(--shadow-lg);
-    }
-    .form-card::before {
-      content: ""; position: absolute; inset: 0 0 auto; height: 5px;
-      background: linear-gradient(90deg, var(--primary), var(--accent-text), var(--accent));
-    }
-    @media (min-width: 600px) { .form-card { padding: 2.25rem; } }
-    .form-grid { display: grid; gap: 1.15rem; grid-template-columns: 1fr; }
-    @media (min-width: 600px) { .form-grid { grid-template-columns: 1fr 1fr; } .full { grid-column: 1 / -1; } }
-
-    .field label { display: block; font-weight: 600; font-size: .95rem; color: var(--primary); margin-bottom: .35rem; }
-    .field .req { color: var(--error); }
-    .field .optional { font-weight: 400; color: var(--muted); font-size: .85rem; }
-    .field input, .field select, .field textarea {
-      width: 100%; min-height: 48px; padding: .75rem .9rem;
-      font: inherit; color: var(--text); background: #fff;
-      border: 1.5px solid #C9CED6; border-radius: 10px;
-      transition: border-color .2s, box-shadow .2s;
-    }
-    .field textarea { min-height: 120px; resize: vertical; }
-    .field select {
-      appearance: none; -webkit-appearance: none; padding-right: 2.5rem;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%230B2545' stroke-width='2' fill='none'/%3E%3C/svg%3E");
-      background-repeat: no-repeat; background-position: right 1rem center;
-    }
-    .field input:focus, .field select:focus, .field textarea:focus {
-      outline: none; border-color: var(--accent-text); box-shadow: 0 0 0 4px rgba(19,165,121,.2);
-    }
-    .field.invalid input, .field.invalid select, .field.invalid textarea { border-color: var(--error); }
-    .error-msg { display: none; color: var(--error); font-size: .875rem; margin-top: .35rem; }
-    .field.invalid .error-msg { display: flex; gap: .35rem; align-items: center; }
-
-    .consent { display: flex; gap: .75rem; align-items: flex-start; }
-    .consent input { width: 22px; height: 22px; min-height: 0; margin-top: 2px; flex-shrink: 0; accent-color: var(--accent-text); }
-    .consent label { font-weight: 400; color: var(--muted); font-size: .92rem; margin: 0; }
-
-    /* Honeypot: hidden from humans, visible to bots */
-    .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-
-    .form-actions { margin-top: 1.5rem; }
-    .form-actions .btn { width: 100%; }
-    .form-note { font-size: .85rem; color: var(--muted); margin: .85rem 0 0; text-align: center; }
-    .spinner {
-      width: 18px; height: 18px; border-radius: 50%;
-      border: 2.5px solid rgba(11,37,69,.3); border-top-color: var(--primary);
-      animation: spin .8s linear infinite; display: none;
-    }
-    .is-loading .spinner { display: inline-block; }
-    @keyframes spin { to { transform: rotate(360deg); } }
-
-    .form-status { display: none; border-radius: 10px; padding: 1rem 1.1rem; margin-top: 1rem; font-size: .95rem; }
-    .form-status.error { display: block; background: #FDECEA; color: var(--error); }
-
-    .success { display: none; text-align: center; padding: 1.5rem .5rem; }
-    .success.show { display: block; }
-    .success-icon {
-      width: 72px; height: 72px; border-radius: 50%; margin: 0 auto 1.25rem;
-      display: grid; place-items: center; background: rgba(19,165,121,.14); color: var(--accent-text);
-    }
+    .faq-list summary::-webkit-details-marker { display: none; }
+    .faq-list summary .plus { flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%; border: 2.5px solid var(--ink); background: var(--coral); display: grid; place-items: center; transition: transform .35s var(--bounce); }
+    .faq-list details[open] .plus { transform: rotate(135deg); }
+    .faq-list .answer { padding: 0 1.25rem 1.2rem; color: var(--text); }
+    .faq-list .answer p { margin: 0; }
 
     /* ===============================================================
-       9. FOOTER
+       15. FORMS
        =============================================================== */
-    .site-footer { background: var(--primary); color: #C3CEDC; padding: 4rem 0 2rem; font-size: .95rem; }
-    .site-footer a { color: #E6ECF4; text-decoration: none; }
-    .site-footer a:hover { color: var(--accent); text-decoration: underline; }
-    .footer-grid { display: grid; gap: 2.5rem; grid-template-columns: 1fr; }
+    .book-wrap-grid { display: grid; gap: 2.5rem; align-items: start; }
+    @media (min-width: 960px) { .book-wrap-grid { grid-template-columns: 5fr 7fr; gap: 3.5rem; } }
+    .book-intro .section-head { text-align: left; margin: 0 0 1.5rem; }
+    .form-grid { display: grid; gap: 1.1rem; grid-template-columns: 1fr; }
+    @media (min-width: 600px) { .form-grid.two { grid-template-columns: 1fr 1fr; } .full { grid-column: 1 / -1; } }
+    .field label, .field legend { display: block; font-weight: 800; font-size: .97rem; color: var(--ink); margin-bottom: .4rem; padding: 0; }
+    .field fieldset { border: 0; padding: 0; margin: 0; }
+    .req { color: var(--error); }
+    .optional { font-weight: 600; color: var(--muted); font-size: .85rem; }
+    .field input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), .field select, .field textarea {
+      width: 100%; min-height: 52px; padding: .8rem 1rem; font: inherit; font-size: 1rem; color: var(--text); background: #fff;
+      border: 2.5px solid var(--ink); border-radius: 14px; transition: box-shadow .2s, transform .2s;
+    }
+    .field textarea { min-height: 110px; resize: vertical; }
+    .field select { appearance: none; -webkit-appearance: none; padding-right: 2.75rem; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1.5 1.5l5.5 5.5 5.5-5.5' stroke='%2323263F' stroke-width='2.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 1.1rem center; }
+    .field input:focus, .field select:focus, .field textarea:focus { outline: none; box-shadow: 0 0 0 4px var(--sun); }
+    .field.invalid input:not([type="checkbox"]):not([type="radio"]), .field.invalid select, .field.invalid textarea { border-color: var(--error); background: #FFF5F5; }
+    .field.invalid { animation: shake .35s; }
+    @keyframes shake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+    .error-msg { display: none; color: var(--error); font-size: .88rem; font-weight: 700; margin: .35rem 0 0; }
+    .field.invalid .error-msg { display: block; }
+    .chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .consent { display: flex; gap: .75rem; align-items: flex-start; }
+    .consent input { width: 24px; height: 24px; margin-top: 2px; flex-shrink: 0; accent-color: var(--coral-text); }
+    .consent label { font-weight: 600 !important; color: var(--muted) !important; font-size: .9rem !important; margin: 0 !important; }
+    .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    .form-actions { margin-top: 1.4rem; }
+    .form-note { font-size: .88rem; color: var(--muted); text-align: center; margin: .85rem 0 0; font-weight: 700; }
+    .spinner { width: 18px; height: 18px; border-radius: 50%; border: 3px solid rgba(35,38,63,.25); border-top-color: var(--ink); animation: spin .8s linear infinite; display: none; }
+    .is-loading .spinner { display: inline-block; }
+    .form-status { display: none; border-radius: 12px; padding: .9rem 1rem; margin-top: 1rem; font-weight: 700; }
+    .form-status.error { display: block; background: #FDECEA; color: var(--error); }
+    .success { display: none; text-align: center; padding: 1rem .25rem; }
+    .success.show { display: block; animation: pop .5s var(--bounce); }
+    @keyframes pop { from { transform: scale(.8); opacity: 0; } }
+    .success-icon { width: 84px; height: 84px; margin: 0 auto 1rem; border-radius: 50%; display: grid; place-items: center; background: var(--mint); border: 3px solid var(--ink); font-size: 2.4rem; box-shadow: 0 5px 0 var(--ink); }
+    .checklist { list-style: none; padding: 0; margin: 0 0 1.5rem; display: grid; gap: .75rem; }
+    .checklist li { display: flex; align-items: center; gap: .75rem; font-weight: 700; color: var(--ink); }
+    .checklist span { width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center; border: 2px solid var(--ink); flex-shrink: 0; font-size: 1.1rem; }
+    .contact-cards { display: grid; gap: .75rem; }
+    .contact-card { display: flex; align-items: center; gap: .9rem; padding: 1rem 1.2rem; background: #fff; border: 2.5px solid var(--ink); border-radius: 18px; box-shadow: 0 4px 0 var(--ink); text-decoration: none; color: var(--ink); transition: transform .25s var(--bounce); }
+    .contact-card:hover { transform: translateY(-3px); }
+    .contact-card .ci { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; border: 2px solid var(--ink); flex-shrink: 0; }
+    .contact-card small { display: block; color: var(--muted); font-weight: 700; font-size: .85rem; }
+    .contact-card b { font-size: 1.05rem; }
+
+    /* ===============================================================
+       16. FOOTER
+       =============================================================== */
+    .wave-top { display: block; width: 100%; height: 60px; color: var(--ink); margin-bottom: -1px; }
+    .site-footer { background: var(--ink); color: #CBD0E6; padding: 3rem 0 2rem; font-size: .96rem; }
+    .site-footer a { color: #fff; text-decoration: none; }
+    .site-footer a:hover { color: var(--sun); text-decoration: underline; }
+    .footer-grid { display: grid; gap: 2.25rem; }
     @media (min-width: 640px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
     @media (min-width: 1000px) { .footer-grid { grid-template-columns: 1.6fr 1fr 1.4fr 1fr; } }
     .site-footer .brand { color: #fff; margin-bottom: 1rem; }
-    .site-footer h3 { font-family: var(--font-body); font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: #fff; margin-bottom: 1rem; }
+    .site-footer .brand small { color: #CBD0E6; }
+    .site-footer h3 { font-family: var(--font-body); font-size: .82rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--sun); margin-bottom: 1rem; }
     .footer-list { list-style: none; margin: 0; padding: 0; }
     .footer-list li { margin-bottom: .6rem; }
     .contact-list li { display: flex; gap: .6rem; overflow-wrap: anywhere; }
-    .contact-list svg { flex-shrink: 0; margin-top: 4px; color: var(--accent); }
+    .contact-list svg { flex-shrink: 0; margin-top: 5px; color: var(--sun); }
     .socials { display: flex; gap: .75rem; margin-top: 1.25rem; }
-    .socials a {
-      width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
-      background: rgba(255,255,255,.08); color: #fff; transition: background .2s, transform .2s;
-    }
-    .socials a:hover { background: var(--accent); color: var(--primary); transform: translateY(-2px); }
-    .disclaimer {
-      margin-top: 3rem; padding-top: 1.75rem; border-top: 1px solid rgba(255,255,255,.12);
-      font-size: .85rem; line-height: 1.6; color: #AEBBCC;
-    }
-    .footer-bottom {
-      display: flex; flex-direction: column; gap: .75rem; margin-top: 1.5rem; font-size: .85rem;
-    }
+    .socials a { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.1); transition: transform .25s var(--bounce), background .2s; }
+    .socials a:hover { background: var(--coral); color: var(--ink); transform: translateY(-3px) rotate(-8deg); }
+    .disclaimer { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,.15); font-size: .85rem; line-height: 1.6; color: #B3B9D4; }
+    .footer-bottom { display: flex; flex-direction: column; gap: .75rem; margin-top: 1.25rem; font-size: .85rem; }
     .footer-bottom ul { display: flex; gap: 1.25rem; list-style: none; padding: 0; margin: 0; }
     @media (min-width: 640px) { .footer-bottom { flex-direction: row; justify-content: space-between; } }
 
     /* ===============================================================
-       10. SCROLL-REVEAL ANIMATIONS (only when JS is available)
+       17. MOBILE STICKY CTA BAR + WHATSAPP BUBBLE
        =============================================================== */
-    .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
-    .js .reveal.visible { opacity: 1; transform: none; }
-    .js .reveal-delay-1 { transition-delay: .1s; }
-    .js .reveal-delay-2 { transition-delay: .2s; }
-    .js .reveal-delay-3 { transition-delay: .3s; }
+    .mobile-cta {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 90; display: flex; gap: .6rem;
+      padding: .7rem .9rem calc(.7rem + env(safe-area-inset-bottom)); background: rgba(255,249,242,.96);
+      border-top: 2.5px solid var(--ink); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      transform: translateY(110%); transition: transform .4s var(--bounce);
+    }
+    .mobile-cta.show { transform: none; }
+    .mobile-cta .btn { flex: 1; min-height: 50px; padding: .6rem .8rem; font-size: .95rem; box-shadow: 0 3px 0 var(--ink); }
+    .btn-wa { background: #25D366; }
+    @media (min-width: 860px) { .mobile-cta { display: none; } }
+    @media (max-width: 859px) { body { padding-bottom: 76px; } }
+    .wa-bubble {
+      position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 90; display: none; align-items: center; gap: .5rem;
+      background: #25D366; color: var(--ink); border: 2.5px solid var(--ink); border-radius: 999px; padding: .7rem 1.1rem .7rem .8rem;
+      box-shadow: 0 5px 0 var(--ink); font-weight: 800; text-decoration: none; transition: transform .25s var(--bounce);
+    }
+    .wa-bubble:hover { transform: translateY(-3px) scale(1.03); }
+    @media (min-width: 860px) { .wa-bubble { display: inline-flex; } }
 
-    /* Respect users who prefer reduced motion */
+    /* ===============================================================
+       18. EXIT-INTENT / TIMED POPUP (lead magnet #3)
+       =============================================================== */
+    dialog.magnet { width: min(460px, calc(100% - 2rem)); padding: 0; border: 3px solid var(--ink); border-radius: 28px; box-shadow: 0 10px 0 var(--ink); background: var(--bg); color: var(--text); overflow: visible; }
+    dialog.magnet[open] { animation: pop .45s var(--bounce); }
+    dialog.magnet::backdrop { background: rgba(35,38,63,.55); backdrop-filter: blur(3px); }
+    .magnet-inner { padding: 2rem 1.5rem 1.5rem; text-align: center; }
+    .magnet-emoji { font-size: 3.2rem; line-height: 1; display: inline-block; animation: wiggle 2.4s ease-in-out infinite; }
+    .magnet-close { position: absolute; top: -16px; right: -10px; width: 44px; height: 44px; border-radius: 50%; border: 2.5px solid var(--ink); background: #fff; cursor: pointer; display: grid; place-items: center; box-shadow: 0 3px 0 var(--ink); }
+    .magnet .field { text-align: left; }
+    .no-thanks { background: none; border: 0; color: var(--muted); font: inherit; font-size: .88rem; font-weight: 700; text-decoration: underline; cursor: pointer; margin-top: .75rem; min-height: 44px; }
+
+    /* Confetti pieces */
+    .confetti { position: fixed; top: -12px; width: 10px; height: 14px; z-index: 500; pointer-events: none; border-radius: 3px; }
+
+    /* ===============================================================
+       19. SCROLL REVEAL (bouncy)
+       =============================================================== */
+    .js .reveal { opacity: 0; transform: translateY(34px) scale(.97); transition: opacity .7s ease, transform .8s var(--bounce); }
+    .js .reveal.visible { opacity: 1; transform: none; }
+    .js .d-1 { transition-delay: .1s; } .js .d-2 { transition-delay: .2s; } .js .d-3 { transition-delay: .3s; }
+
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
+      *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
       .js .reveal { opacity: 1; transform: none; }
-      .btn:hover, .service:hover, .t-card:hover, .socials a:hover, .service-link:hover svg { transform: none; }
-      .js .plan .bar i { transform: none; }
+      .squiggle path { stroke-dashoffset: 0; }
     }
   </style>
 </head>
@@ -498,370 +663,629 @@
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
 
+  <!-- Announcement bar: promotes the free lead magnet on every visit -->
+  <div class="topbar">
+    <span class="wiggle" aria-hidden="true">🎁</span> New: the free <a href="#freebie">Family Money Checklist</a><span class="hide-sm"> — 10 things every Singapore family should have in place</span>
+  </div>
+
   <!-- ===================== NAVIGATION ===================== -->
-  <header class="site-header" id="top">
+  <header class="site-header">
     <nav class="container nav" aria-label="Main">
-      <a href="#hero" class="brand" aria-label="Albert Wealth Planning — back to top">
-        <!-- LOGO PLACEHOLDER: replace this SVG with <img src="logo.svg" alt="Albert Wealth Planning logo" width="36" height="36"> -->
+      <a href="#hero" class="brand" aria-label="Albert Lee Wealth Planning, back to top">
         <svg class="brand-logo" viewBox="0 0 64 64" aria-hidden="true">
-          <rect width="64" height="64" rx="14" fill="#0B2545"/>
-          <path d="M16 44 L28 32 L36 38 L48 22" stroke="#13A579" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="2" y="2" width="60" height="60" rx="18" fill="#FF6F61" stroke="#23263F" stroke-width="3"/>
+          <path d="M14 32 32 16l18 16v16a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4z" fill="#fff" stroke="#23263F" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M32 46s-9-5.4-9-11.2A4.8 4.8 0 0 1 32 32a4.8 4.8 0 0 1 9 2.8C41 40.6 32 46 32 46z" fill="#FF6F61"/>
         </svg>
-        <span data-config="firmName">Albert Wealth Planning</span>
+        <span>Albert Lee<small>WEALTH PLANNING</small></span>
       </a>
 
       <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-          <path class="icon-open" d="M4 7h16M4 12h16M4 17h16"/>
-        </svg>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
 
       <ul class="nav-menu" id="nav-menu">
-        <li><a href="#hero">Home</a></li>
-        <li><a href="#how-we-help">How We Help</a></li>
-        <li><a href="#testimonials">Testimonials</a></li>
-        <li><a href="#contact">Contact</a></li>
-        <li><a href="#enquiry" class="btn btn-primary">Free Consultation</a></li>
+        <li><a href="#how-we-help">Services</a></li>
+        <li><a href="#calculator">Calculator</a></li>
+        <li><a href="#freebie">Free Guide</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#testimonials">Reviews</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#enquiry" class="btn btn-primary">Free 30-min Chat</a></li>
       </ul>
     </nav>
   </header>
 
   <main id="main">
-    <!-- ===================== 1. HERO ===================== -->
+    <!-- ===================== HERO ===================== -->
     <section class="hero" id="hero" aria-labelledby="hero-title">
-      <!-- Decorative abstract shapes (no image download needed) -->
-      <svg class="hero-shapes" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <circle cx="1050" cy="120" r="180" fill="none" stroke="#13A579" stroke-opacity=".35" stroke-width="1.5"/>
-        <circle cx="1050" cy="120" r="260" fill="none" stroke="#13A579" stroke-opacity=".2" stroke-width="1.5"/>
-        <path d="M0 520 C 250 440, 450 560, 700 470 S 1050 360, 1200 400" fill="none" stroke="#ffffff" stroke-opacity=".12" stroke-width="2"/>
-        <path d="M0 560 C 260 500, 480 600, 720 520 S 1060 420, 1200 450" fill="none" stroke="#13A579" stroke-opacity=".25" stroke-width="2"/>
-      </svg>
-      <!-- IMAGE OPTION: to use a photo instead, add to .hero CSS:
-           background: linear-gradient(rgba(11,37,69,.85), rgba(11,37,69,.85)), url('hero.jpg') center/cover; -->
+      <div class="blob blob-1" aria-hidden="true"></div>
+      <div class="blob blob-2" aria-hidden="true"></div>
+      <div class="blob blob-3" aria-hidden="true"></div>
 
       <div class="container">
         <div class="hero-grid">
-        <div class="hero-content">
-          <span class="tagline reveal" data-config="tagline">Plan today. Prosper tomorrow.</span>
-          <h1 id="hero-title" class="reveal reveal-delay-1">Take control of your <em>financial future.</em></h1>
-          <p class="lead reveal reveal-delay-2">
-            Personalised, independent financial planning for busy professionals and growing families —
-            explained in plain English, built around the life you want.
-          </p>
-          <div class="hero-actions reveal reveal-delay-3">
-            <a href="#enquiry" class="btn btn-primary">Book a Free Consultation
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </a>
-            <a href="#how-we-help" class="btn btn-secondary">How We Help</a>
-          </div>
-        </div>
-
-        <!-- Hero illustration: an EXAMPLE plan (illustrative figures, not client data) -->
-        <figure class="plan reveal reveal-delay-2" role="img" aria-label="Illustration of an example financial plan, with retirement, education and emergency fund goals on track">
-          <div class="plan-card" aria-hidden="true">
-            <div class="plan-head">
-              <span class="plan-title">Your financial plan</span>
-              <span class="badge">On track</span>
+          <div>
+            <span class="eyebrow reveal">🏡 Financial planner in Singapore</span>
+            <h1 id="hero-title" class="reveal d-1">Friendly financial planning for
+              <span class="squiggle">growing families<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8 C 30 2, 50 12, 80 6 S 140 2, 198 7" fill="none" stroke="#FFC94D" stroke-width="5" stroke-linecap="round"/></svg></span>
+            </h1>
+            <p class="lead reveal d-2">
+              Hi, I'm Albert! I help Singapore families save for the kids, retire comfortably and protect the people they love,
+              explained in plain English and built around the life you want.
+            </p>
+            <div class="hero-actions reveal d-3">
+              <a href="#enquiry" class="btn btn-primary btn-shine" data-track="hero_book">Book my free chat
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+              <a href="#calculator" class="btn btn-ghost" data-track="hero_calc">🧮 Try the savings calculator</a>
             </div>
-            <p class="plan-sub">Example plan · projected growth</p>
-            <svg class="plan-chart" viewBox="0 0 400 150" preserveAspectRatio="none">
-              <defs>
-                <linearGradient id="growth" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stop-color="#13A579" stop-opacity=".35"/>
-                  <stop offset="1" stop-color="#13A579" stop-opacity="0"/>
-                </linearGradient>
-              </defs>
-              <g stroke="#E9EEF2" stroke-width="1"><path d="M0 37h400M0 75h400M0 112h400"/></g>
-              <path d="M0 132 C 60 126, 100 118, 150 104 S 240 70, 290 52 S 352 24, 390 14 V150 H0 Z" fill="url(#growth)"/>
-              <path d="M0 132 C 60 126, 100 118, 150 104 S 240 70, 290 52 S 352 24, 390 14" fill="none" stroke="#0D7A59" stroke-width="3" stroke-linecap="round"/>
-              <path d="M0 30 H400" stroke="#0B2545" stroke-width="1.5" stroke-dasharray="6 6" opacity=".45"/>
-              <circle cx="390" cy="14" r="6" fill="#13A579" stroke="#fff" stroke-width="3"/>
-            </svg>
-            <ul class="goals">
-              <li><div class="goal-row"><b>Retirement</b><span>72%</span></div><div class="bar"><i style="width:72%"></i></div></li>
-              <li><div class="goal-row"><b>Children's education</b><span>45%</span></div><div class="bar"><i style="width:45%"></i></div></li>
-              <li><div class="goal-row"><b>Emergency fund</b><span>100%</span></div><div class="bar"><i style="width:100%"></i></div></li>
+            <ul class="hero-perks reveal d-3">
+              <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>No cost, no obligation</li>
+              <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Zero jargon</li>
+              <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>In person or video call</li>
             </ul>
           </div>
-          <div class="plan-chip" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-            <div>Family protected<small>Insurance review complete</small></div>
+
+          <!-- Animated illustration: happy piggy bank, coins and a growing sprout -->
+          <div class="scene reveal d-2" role="img" aria-label="Illustration of a smiling piggy bank receiving coins next to a growing money plant">
+            <svg class="scene-svg" viewBox="0 0 420 390" aria-hidden="true">
+              <!-- sun -->
+              <g class="sun-rays" stroke="#FFC94D" stroke-width="5" stroke-linecap="round">
+                <path d="M360 14v-10M360 116v-10M306 60h-10M424 60h-10M322 22l-7-7M405 105l-7-7M322 98l-7 7M405 15l-7 7"/>
+              </g>
+              <circle cx="360" cy="60" r="32" fill="#FFC94D" stroke="#23263F" stroke-width="3"/>
+              <path d="M348 66q12 10 24 0" stroke="#23263F" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <circle cx="350" cy="54" r="3" fill="#23263F"/><circle cx="370" cy="54" r="3" fill="#23263F"/>
+
+              <!-- ground -->
+              <ellipse cx="210" cy="362" rx="190" ry="18" fill="#3CC9A3" opacity=".25"/>
+
+              <!-- money plant -->
+              <path d="M62 360 C 62 320, 56 290, 66 250" stroke="#17765C" stroke-width="5" fill="none" stroke-linecap="round"/>
+              <g class="leaf"><ellipse cx="48" cy="292" rx="18" ry="10" fill="#3CC9A3" stroke="#23263F" stroke-width="2.5" transform="rotate(-30 48 292)"/></g>
+              <g class="leaf" style="animation-delay:-1.2s"><ellipse cx="82" cy="272" rx="18" ry="10" fill="#3CC9A3" stroke="#23263F" stroke-width="2.5" transform="rotate(25 82 272)"/></g>
+              <g class="float-coin d2"><circle cx="66" cy="238" r="16" fill="#FFC94D" stroke="#23263F" stroke-width="3"/><text x="66" y="244" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="17" fill="#23263F">$</text></g>
+              <rect x="40" y="335" width="46" height="30" rx="6" fill="#FF6F61" stroke="#23263F" stroke-width="3"/>
+
+              <!-- piggy bank -->
+              <g class="piggy">
+                <!-- tail -->
+                <path d="M96 250 c -22 -6 -26 18 -10 18 c 12 0 6 -20 -10 -12" stroke="#23263F" stroke-width="3" fill="none" stroke-linecap="round"/>
+                <!-- legs -->
+                <rect x="138" y="300" width="30" height="46" rx="12" fill="#FF9EB1" stroke="#23263F" stroke-width="3"/>
+                <rect x="252" y="300" width="30" height="46" rx="12" fill="#FF9EB1" stroke="#23263F" stroke-width="3"/>
+                <!-- ear back -->
+                <path d="M250 168 l 22 -34 l 12 40 z" fill="#FF9EB1" stroke="#23263F" stroke-width="3" stroke-linejoin="round"/>
+                <!-- body -->
+                <ellipse cx="210" cy="252" rx="118" ry="92" fill="#FFB3C1" stroke="#23263F" stroke-width="3.5"/>
+                <!-- belly shine -->
+                <ellipse cx="170" cy="210" rx="34" ry="16" fill="#fff" opacity=".45" transform="rotate(-20 170 210)"/>
+                <!-- ear front -->
+                <path d="M222 166 l 14 -38 l 20 36 z" fill="#FFB3C1" stroke="#23263F" stroke-width="3" stroke-linejoin="round"/>
+                <!-- coin slot -->
+                <rect x="172" y="160" width="56" height="10" rx="5" fill="#23263F"/>
+                <!-- snout -->
+                <ellipse cx="320" cy="258" rx="28" ry="24" fill="#FF9EB1" stroke="#23263F" stroke-width="3"/>
+                <ellipse cx="312" cy="258" rx="4" ry="6" fill="#23263F"/><ellipse cx="328" cy="258" rx="4" ry="6" fill="#23263F"/>
+                <!-- eye + blush + smile -->
+                <g class="eye"><ellipse cx="276" cy="220" rx="7" ry="9" fill="#23263F"/><circle cx="278" cy="216" r="2.5" fill="#fff"/></g>
+                <ellipse cx="282" cy="250" rx="13" ry="7" fill="#FF6F61" opacity=".55"/>
+                <path d="M286 290 q 14 10 26 -2" stroke="#23263F" stroke-width="3" fill="none" stroke-linecap="round"/>
+                <!-- heart badge -->
+                <path d="M196 272s-16-9.6-16-20a8.5 8.5 0 0 1 16-5 8.5 8.5 0 0 1 16 5c0 10.4-16 20-16 20z" fill="#FF6F61" stroke="#23263F" stroke-width="2.5"/>
+              </g>
+
+              <!-- coin dropping into slot -->
+              <g class="coin-drop"><circle cx="200" cy="140" r="15" fill="#FFC94D" stroke="#23263F" stroke-width="3"/><text x="200" y="146" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="16" fill="#23263F">$</text></g>
+
+              <!-- floating coins & sparkles -->
+              <g class="float-coin d1"><circle cx="120" cy="110" r="13" fill="#FFC94D" stroke="#23263F" stroke-width="3"/></g>
+              <g class="float-coin d3"><circle cx="290" cy="96" r="10" fill="#FFC94D" stroke="#23263F" stroke-width="3"/></g>
+              <path class="sparkle" d="M150 60 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z" fill="#B79CFF"/>
+              <path class="sparkle d1" d="M380 170 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z" fill="#7CC6FE"/>
+              <path class="sparkle d2" d="M30 160 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z" fill="#FF6F61"/>
+            </svg>
+
+            <div class="chip chip-1" aria-hidden="true"><span class="chip-ico">🎓</span><div>Kids' education fund<div class="mini-bar"><i></i></div></div></div>
+            <div class="chip chip-3" aria-hidden="true"><span class="chip-ico">🛡️</span><div>Family protected<small>Insurance review ✓</small></div></div>
+            <div class="chip chip-2" aria-hidden="true"><span class="chip-ico">🌴</span><div>Retire at 60<small>On track!</small></div></div>
           </div>
-        </figure>
         </div>
 
-        <ul class="trust reveal" aria-label="Why clients trust us">
-          <li><strong>500<em>+</em></strong><span>families helped to plan with confidence</span></li>
-          <li><strong>15 <em>yrs</em></strong><span>of experience guiding clients through every market</span></li>
-          <li><strong>Independent</strong><span>advice, with no products to push, ever</span></li>
+        <ul class="stats reveal" aria-label="Why families trust Albert">
+          <li><strong><span data-count="500">500</span>+</strong><span>families helped</span></li>
+          <li><strong><span data-count="15">15</span> yrs</strong><span>planning experience</span></li>
+          <li><strong>30 min</strong><span>free first chat</span></li>
         </ul>
       </div>
     </section>
 
-    <!-- ===================== HOW WE HELP ===================== -->
-    <section class="section" id="how-we-help" aria-labelledby="help-title">
+    <!-- Life-goals ribbon (decorative, duplicated for seamless loop) -->
+    <div class="ribbon-wrap" aria-hidden="true"><div class="ribbon">
+      <div class="ribbon-track">
+        <ul><li>🏡 First home</li><li>🎓 Kids' education</li><li>🌴 Retirement</li><li>🛡️ Family protection</li><li>💍 Wedding</li><li>✈️ Family holidays</li><li>👵 Caring for parents</li><li>📈 Growing wealth</li></ul>
+        <ul><li>🏡 First home</li><li>🎓 Kids' education</li><li>🌴 Retirement</li><li>🛡️ Family protection</li><li>💍 Wedding</li><li>✈️ Family holidays</li><li>👵 Caring for parents</li><li>📈 Growing wealth</li></ul>
+      </div>
+    </div>
+    </div>
+
+    <!-- ===================== SERVICES ===================== -->
+    <section class="section" id="how-we-help" aria-labelledby="services-title">
       <div class="container">
         <div class="section-head reveal">
-          <span class="eyebrow">How we help</span>
-          <h2 id="help-title">Clear advice for every stage of life</h2>
-          <p>We take the time to understand your goals, then build a simple plan you can actually follow — and we stay with you as life changes.</p>
+          <span class="eyebrow">✨ How I help</span>
+          <h2 id="services-title">Financial planning for every stage of family life</h2>
+          <p>From your first baby to your first grandchild, I'll help you put a simple plan in place and stay with you as life changes.</p>
         </div>
         <div class="services">
           <article class="service reveal">
-            <div class="service-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
-            <h3>Retirement planning</h3>
-            <p>Know when you can retire and how much you'll need to live comfortably.</p>
-            <a href="#enquiry" class="service-link" data-goal="Retirement planning">Talk to us<span class="sr-only"> about retirement planning</span> <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <div class="service-icon bg-sun"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+            <h3>Retirement &amp; CPF planning</h3>
+            <p>Know when you can retire, how your CPF fits in, and how much you'll need to enjoy it.</p>
+            <a href="#enquiry" class="service-link" data-goal="Retirement">Plan my retirement<span class="sr-only"> with Albert</span> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </article>
-          <article class="service reveal reveal-delay-1">
-            <div class="service-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></div>
-            <h3>Investments</h3>
-            <p>A diversified portfolio matched to your goals and comfort with risk.</p>
-            <a href="#enquiry" class="service-link" data-goal="Investment">Talk to us<span class="sr-only"> about investments</span> <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <article class="service reveal d-1">
+            <div class="service-icon bg-sky"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></div>
+            <h3>Children's education</h3>
+            <p>Start early and save steadily for university, here or overseas, without the stress.</p>
+            <a href="#enquiry" class="service-link" data-goal="Education">Plan for my kids<span class="sr-only">' education</span> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </article>
-          <article class="service reveal reveal-delay-2">
-            <div class="service-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
-            <h3>Insurance</h3>
-            <p>The right cover for your family — without paying for what you don't need.</p>
-            <a href="#enquiry" class="service-link" data-goal="Insurance">Talk to us<span class="sr-only"> about insurance</span> <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <article class="service reveal d-2">
+            <div class="service-icon bg-coral"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
+            <h3>Insurance review</h3>
+            <p>The right protection for your family, without paying for cover you don't need.</p>
+            <a href="#enquiry" class="service-link" data-goal="Insurance">Review my insurance <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </article>
-          <article class="service reveal reveal-delay-3">
-            <div class="service-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
-            <h3>Wealth protection</h3>
-            <p>Protect what you've built and pass it on smoothly to the people you love.</p>
-            <a href="#enquiry" class="service-link" data-goal="Wealth protection">Talk to us<span class="sr-only"> about wealth protection</span> <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <article class="service reveal">
+            <div class="service-icon bg-mint"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></div>
+            <h3>Investing made simple</h3>
+            <p>A diversified, long-term portfolio matched to your goals and your comfort with risk.</p>
+            <a href="#enquiry" class="service-link" data-goal="Investment">Start investing<span class="sr-only"> with a plan</span> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </article>
+          <article class="service reveal d-1">
+            <div class="service-icon bg-lilac"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="14" rx="3"/><path d="M16 13h2"/><path d="M2 10h20"/></svg></div>
+            <h3>Budgeting &amp; cash flow</h3>
+            <p>Build an emergency fund and a budget that still leaves room for family fun.</p>
+            <a href="#enquiry" class="service-link" data-goal="Budgeting">Sort my budget <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </article>
+          <article class="service reveal d-2">
+            <div class="service-icon bg-pink"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21.2l8.8-8.8a5.5 5.5 0 0 0 0-7.8z"/></svg></div>
+            <h3>Legacy &amp; wealth protection</h3>
+            <p>Wills, nominations and estate planning, so what you've built passes on smoothly.</p>
+            <a href="#enquiry" class="service-link" data-goal="Legacy">Protect my legacy <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ===================== 2. TESTIMONIALS ===================== -->
-    <section class="section testimonials" id="testimonials" aria-labelledby="testimonials-title">
+    <!-- ===================== HOW IT WORKS ===================== -->
+    <section class="section how" id="how" aria-labelledby="how-title">
       <div class="container">
         <div class="section-head reveal">
-          <span class="eyebrow">Client stories</span>
-          <h2 id="testimonials-title">What our clients say</h2>
+          <span class="eyebrow">🪜 Easy as 1-2-3</span>
+          <h2 id="how-title">How working with Albert works</h2>
+        </div>
+        <div style="position:relative">
+          <svg class="steps-path" viewBox="0 0 600 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20 C 100 0, 200 40, 300 20 S 500 0, 600 20" fill="none" stroke="#23263F" stroke-width="3" stroke-linecap="round"/></svg>
+          <ol class="steps">
+          <li class="step reveal"><div class="step-num">1</div><h3>Free 30-minute chat</h3><p>We talk about your family, your goals and what keeps you up at night. No pressure, no jargon.</p></li>
+          <li class="step reveal d-1"><div class="step-num">2</div><h3>Your family plan</h3><p>I build a clear, personalised plan covering savings, CPF, protection and investments, on one page.</p></li>
+          <li class="step reveal d-2"><div class="step-num">3</div><h3>Grow together</h3><p>We review it regularly and adjust as life happens: new baby, new home, new job or retirement.</p></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CALCULATOR (lead magnet #1) ===================== -->
+    <section class="section" id="calculator" aria-labelledby="calc-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">🧮 Free tool</span>
+          <h2 id="calc-title">How much should my family save each month?</h2>
+          <p>Pick a goal, move the sliders and see your monthly savings target in seconds.</p>
         </div>
 
+        <div class="calc-wrap">
+          <div class="card reveal">
+            <form id="calc-form" onsubmit="return false">
+              <fieldset class="goal-tabs">
+                <legend>What are you saving for?</legend>
+                <label class="pill"><input type="radio" name="calc-goal" value="retirement" checked /><span>🌴 Retirement</span></label>
+                <label class="pill"><input type="radio" name="calc-goal" value="education" /><span>🎓 Kids' education</span></label>
+                <label class="pill"><input type="radio" name="calc-goal" value="home" /><span>🏡 Home</span></label>
+                <label class="pill"><input type="radio" name="calc-goal" value="emergency" /><span>🛟 Emergency fund</span></label>
+              </fieldset>
+
+              <div class="range-field">
+                <div class="range-top"><label for="c-target">Target amount</label><output id="o-target" for="c-target"></output></div>
+                <input type="range" id="c-target" min="10000" max="2000000" step="5000" value="800000" />
+              </div>
+              <div class="range-field">
+                <div class="range-top"><label for="c-years">Years to reach it</label><output id="o-years" for="c-years"></output></div>
+                <input type="range" id="c-years" min="1" max="40" step="1" value="25" />
+              </div>
+              <div class="range-field">
+                <div class="range-top"><label for="c-saved">Already saved</label><output id="o-saved" for="c-saved"></output></div>
+                <input type="range" id="c-saved" min="0" max="500000" step="1000" value="50000" />
+              </div>
+              <div class="range-field">
+                <div class="range-top"><label for="c-rate">Assumed yearly growth</label><output id="o-rate" for="c-rate"></output></div>
+                <input type="range" id="c-rate" min="0" max="8" step="0.5" value="4" />
+              </div>
+              <p class="fine">For illustration only. Growth is assumed, not guaranteed, and actual returns may be lower.</p>
+            </form>
+          </div>
+
+          <div class="card calc-result reveal d-1" aria-live="polite">
+            <div class="result-top">
+              <svg class="jar" viewBox="0 0 120 150" role="img" aria-labelledby="jar-title">
+                <title id="jar-title">Savings jar showing how much of your goal comes from your own savings versus growth</title>
+                <defs><clipPath id="jarClip"><path d="M22 40 h76 v4 c10 8 12 20 12 34 v50 a14 14 0 0 1-14 14 H24 a14 14 0 0 1-14-14 V78 c0-14 2-26 12-34z"/></clipPath></defs>
+                <g clip-path="url(#jarClip)">
+                  <rect x="0" y="0" width="120" height="150" fill="#fff"/>
+                  <rect class="fill-in" id="jar-in" x="0" y="150" width="120" height="0" fill="#FF6F61"/>
+                  <rect class="fill-grow" id="jar-grow" x="0" y="150" width="120" height="0" fill="#FFC94D"/>
+                </g>
+                <path d="M22 40 h76 v4 c10 8 12 20 12 34 v50 a14 14 0 0 1-14 14 H24 a14 14 0 0 1-14-14 V78 c0-14 2-26 12-34z" fill="none" stroke="#23263F" stroke-width="3.5"/>
+                <rect x="16" y="22" width="88" height="20" rx="6" fill="#3CC9A3" stroke="#23263F" stroke-width="3.5"/>
+                <path d="M28 70 v40" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".6"/>
+              </svg>
+              <div>
+                <p class="result-label">Save about</p>
+                <p class="result-big" id="r-monthly">S$0</p>
+                <p class="result-sub" id="r-sub">per month to reach your goal</p>
+              </div>
+            </div>
+            <ul class="legend">
+              <li><i style="background:#FF6F61"></i>You put in: <b id="r-in">S$0</b></li>
+              <li><i style="background:#FFC94D"></i>Growth: <b id="r-growth">S$0</b></li>
+            </ul>
+
+            <!-- Lead capture gate: personalised breakdown by email -->
+            <div class="calc-gate">
+              <form class="lead-form" id="calc-lead" data-form-type="calculator_report" novalidate>
+                <h3>📩 Want a personalised plan to hit this goal?</h3>
+                <div class="form-grid">
+                  <div class="field">
+                    <label for="cl-name">First name <span class="req" aria-hidden="true">*</span></label>
+                    <input id="cl-name" name="name" type="text" autocomplete="given-name" required aria-describedby="cl-name-err" />
+                    <p class="error-msg" id="cl-name-err">Please tell me your name.</p>
+                  </div>
+                  <div class="field">
+                    <label for="cl-email">Email <span class="req" aria-hidden="true">*</span></label>
+                    <input id="cl-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="cl-email-err" />
+                    <p class="error-msg" id="cl-email-err">Please enter a valid email, e.g. name@example.com.</p>
+                  </div>
+                  <div class="field">
+                    <div class="consent">
+                      <input id="cl-consent" name="consent" type="checkbox" value="yes" required aria-describedby="cl-consent-err" />
+                      <label for="cl-consent">Yes, email me my results and helpful family money tips. Unsubscribe any time.</label>
+                    </div>
+                    <p class="error-msg" id="cl-consent-err">Please tick this box so I can email you.</p>
+                  </div>
+                </div>
+                <input type="hidden" name="calc_summary" value="" />
+                <div class="hp-field" aria-hidden="true"><label>Leave empty<input name="_gotcha" type="text" tabindex="-1" autocomplete="off" /></label></div>
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary btn-block"><span class="spinner" aria-hidden="true"></span><span class="btn-label">Send me my plan</span></button>
+                  <div class="form-status" role="alert"></div>
+                </div>
+              </form>
+              <div class="success" tabindex="-1" role="status">
+                <div class="success-icon" aria-hidden="true">🎉</div>
+                <h3>It's on its way!</h3>
+                <p>Check your inbox for your savings breakdown. Want to go further? <a href="#enquiry">Book a free 30-minute chat</a>.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== FREEBIE (lead magnet #2) ===================== -->
+    <section class="section freebie" id="freebie" aria-labelledby="freebie-title">
+      <div class="container freebie-grid">
+        <div class="book-wrap reveal" aria-hidden="true">
+          <div class="book">
+            <span class="free-sticker">FREE</span>
+            <span class="book-tag">PDF CHECKLIST</span>
+            <p class="book-title">The Family Money Checklist</p>
+            <p class="book-sub">10 things every Singapore family should have in place</p>
+            <svg class="book-art" viewBox="0 0 120 70"><circle cx="30" cy="38" r="16" fill="#FFC94D" stroke="#23263F" stroke-width="3"/><circle cx="60" cy="30" r="20" fill="#fff" stroke="#23263F" stroke-width="3"/><circle cx="92" cy="40" r="13" fill="#3CC9A3" stroke="#23263F" stroke-width="3"/><path d="M52 32q8 6 16 0" stroke="#23263F" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="53" cy="25" r="2.5" fill="#23263F"/><circle cx="67" cy="25" r="2.5" fill="#23263F"/></svg>
+          </div>
+        </div>
+
+        <div class="reveal d-1">
+          <span class="eyebrow">🎁 Free download</span>
+          <h2 id="freebie-title">Get the Family Money Checklist, free</h2>
+          <p style="color:var(--muted);font-size:1.1rem">A simple, printable checklist to see where your family stands in 10 minutes. Inside you'll find:</p>
+          <ul class="ticks">
+            <li><span class="tick" aria-hidden="true">✓</span>How big your emergency fund should really be</li>
+            <li><span class="tick" aria-hidden="true">✓</span>The 4 insurance gaps most young families miss</li>
+            <li><span class="tick" aria-hidden="true">✓</span>A CPF and retirement quick-check</li>
+            <li><span class="tick" aria-hidden="true">✓</span>An education savings plan for each child</li>
+          </ul>
+          <div class="card">
+            <form class="lead-form" id="freebie-form" data-form-type="checklist_download" novalidate>
+              <div class="form-grid two">
+                <div class="field">
+                  <label for="fb-name">First name <span class="req" aria-hidden="true">*</span></label>
+                  <input id="fb-name" name="name" type="text" autocomplete="given-name" required aria-describedby="fb-name-err" />
+                  <p class="error-msg" id="fb-name-err">Please tell me your name.</p>
+                </div>
+                <div class="field">
+                  <label for="fb-email">Email <span class="req" aria-hidden="true">*</span></label>
+                  <input id="fb-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="fb-email-err" />
+                  <p class="error-msg" id="fb-email-err">Please enter a valid email.</p>
+                </div>
+                <div class="field full">
+                  <div class="consent">
+                    <input id="fb-consent" name="consent" type="checkbox" value="yes" required aria-describedby="fb-consent-err" />
+                    <label for="fb-consent">Send me the checklist and occasional family money tips. Unsubscribe any time.</label>
+                  </div>
+                  <p class="error-msg" id="fb-consent-err">Please tick this box so I can send it.</p>
+                </div>
+              </div>
+              <div class="hp-field" aria-hidden="true"><label>Leave empty<input name="_gotcha" type="text" tabindex="-1" autocomplete="off" /></label></div>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-sun btn-block btn-shine"><span class="spinner" aria-hidden="true"></span><span class="btn-label">Send me the free checklist</span></button>
+                <p class="form-note">🔒 No spam, ever. Your details stay private.</p>
+                <div class="form-status" role="alert"></div>
+              </div>
+            </form>
+            <div class="success" tabindex="-1" role="status">
+              <div class="success-icon" aria-hidden="true">📬</div>
+              <h3>Yay! Your checklist is ready</h3>
+              <p>I've also emailed you a copy.</p>
+              <a class="btn btn-primary" data-config-href="checklistUrl" href="#" target="_blank" rel="noopener">Download the checklist</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ABOUT ===================== -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="container about-grid">
+        <div class="portrait reveal">
+          <div class="portrait-frame">
+            <!-- EDIT: replace this illustration with your photo:
+                 <img src="albert-lee.jpg" alt="Albert Lee, financial planner in Singapore" width="600" height="600" loading="lazy"> -->
+            <svg viewBox="0 0 200 200" width="100%" height="100%" role="img" aria-label="Illustrated portrait of Albert Lee">
+              <rect width="200" height="200" fill="#EFE8FF"/>
+              <path d="M40 200 c 0 -46 26 -66 60 -66 s 60 20 60 66z" fill="#7CC6FE" stroke="#23263F" stroke-width="3.5"/>
+              <path d="M88 134 l12 22 12 -22" fill="#fff" stroke="#23263F" stroke-width="3" stroke-linejoin="round"/>
+              <circle cx="100" cy="92" r="40" fill="#FFD9B8" stroke="#23263F" stroke-width="3.5"/>
+              <path d="M60 88 c 0 -34 22 -44 42 -44 c 22 0 40 12 38 42 c -10 -14 -28 -18 -44 -20 c -12 6 -24 10 -36 22z" fill="#23263F"/>
+              <circle cx="86" cy="96" r="4.5" fill="#23263F"/><circle cx="114" cy="96" r="4.5" fill="#23263F"/>
+              <ellipse cx="78" cy="108" rx="7" ry="4" fill="#FF6F61" opacity=".45"/><ellipse cx="122" cy="108" rx="7" ry="4" fill="#FF6F61" opacity=".45"/>
+              <path d="M88 112 q12 12 24 0" stroke="#23263F" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="wave-hand" aria-hidden="true">👋</span>
+        </div>
+
+        <div class="reveal d-1">
+          <span class="eyebrow">👨‍👩‍👧 Meet your planner</span>
+          <h2 id="about-title">Hi, I'm Albert Lee</h2>
+          <p>For over 15 years I've helped Singapore families turn money worries into a clear, calm plan. I know how much families juggle at once: school fees, ageing parents, the mortgage and your own retirement.</p>
+          <p>My promise is simple: I listen first, explain everything in plain English, and only recommend what genuinely fits your family.</p>
+          <ul class="values">
+            <li><span aria-hidden="true">👂</span>I listen first</li>
+            <li><span aria-hidden="true">💬</span>Plain English</li>
+            <li><span aria-hidden="true">🤝</span>No hard selling</li>
+            <li><span aria-hidden="true">🔁</span>There for the long run</li>
+          </ul>
+          <!-- EDIT: credentials, e.g. "ChFC®/CFP® · MAS Representative No. XXXXXX · [Licensed FA firm name]" -->
+          <p class="credentials"><b>Credentials:</b> [Add your qualifications, MAS representative number and licensed firm here]</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TESTIMONIALS ===================== -->
+    <section class="section reviews" id="testimonials" aria-labelledby="reviews-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">💖 Happy families</span>
+          <h2 id="reviews-title">What families say</h2>
+        </div>
         <ul class="t-track" id="t-track" aria-label="Client testimonials" tabindex="0">
-          <!-- PLACEHOLDER TESTIMONIAL 1 — replace quote, name, role and avatar initials -->
+          <!-- PLACEHOLDER TESTIMONIAL 1: replace quote, name, role and initials -->
           <li class="t-card reveal">
-            <div class="stars" role="img" aria-label="Rated 5 out of 5 stars">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
-            </div>
-            <blockquote><p>[Placeholder] We'd put off planning for years. In two meetings they made retirement feel achievable, and for the first time we have a plan we actually understand.</p></blockquote>
-            <div class="t-person">
-              <span class="avatar" aria-hidden="true">SM</span>
-              <div><cite>Sarah M.</cite><span>Marketing Manager, [City]</span></div>
-            </div>
+            <div class="stars" role="img" aria-label="Rated 5 out of 5 stars">★★★★★</div>
+            <blockquote><p>[Placeholder] We'd put off planning for years. In two meetings Albert made retirement feel achievable, and for the first time we have a plan we actually understand.</p></blockquote>
+            <div class="t-person"><span class="avatar bg-sun" aria-hidden="true">SM</span><div><cite>Sarah M.</cite><span>Mum of one, Jurong</span></div></div>
           </li>
-
           <!-- PLACEHOLDER TESTIMONIAL 2 -->
-          <li class="t-card reveal reveal-delay-1">
-            <div class="stars" role="img" aria-label="Rated 5 out of 5 stars">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
-            </div>
-            <blockquote><p>[Placeholder] Patient, honest and never pushy. They reviewed our insurance and saved us money while giving our kids better protection. I recommend them to every friend.</p></blockquote>
-            <div class="t-person">
-              <span class="avatar" aria-hidden="true" style="background:#0D7A59">DT</span>
-              <div><cite>David &amp; Priya T.</cite><span>Parents of two, [City]</span></div>
-            </div>
+          <li class="t-card reveal d-1">
+            <div class="stars" role="img" aria-label="Rated 5 out of 5 stars">★★★★★</div>
+            <blockquote><p>[Placeholder] Patient, honest and never pushy. He reviewed our insurance, saved us money and gave our kids better protection. I recommend him to every friend.</p></blockquote>
+            <div class="t-person"><span class="avatar bg-mint" aria-hidden="true">DP</span><div><cite>David &amp; Priya T.</cite><span>Parents of two, Tampines</span></div></div>
           </li>
-
           <!-- PLACEHOLDER TESTIMONIAL 3 -->
-          <li class="t-card reveal reveal-delay-2">
-            <div class="stars" role="img" aria-label="Rated 5 out of 5 stars">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
-            </div>
-            <blockquote><p>[Placeholder] As a business owner my finances were a tangle. They brought everything together into one clear picture. I finally sleep well knowing my family is looked after.</p></blockquote>
-            <div class="t-person">
-              <span class="avatar" aria-hidden="true" style="background:#13315C">JL</span>
-              <div><cite>James L.</cite><span>Small Business Owner, [City]</span></div>
-            </div>
+          <li class="t-card reveal d-2">
+            <div class="stars" role="img" aria-label="Rated 5 out of 5 stars">★★★★★</div>
+            <blockquote><p>[Placeholder] As a business owner my finances were a tangle. Albert brought everything into one clear picture. I finally sleep well knowing my family is looked after.</p></blockquote>
+            <div class="t-person"><span class="avatar bg-sky" aria-hidden="true">JL</span><div><cite>James L.</cite><span>Small business owner, Bishan</span></div></div>
           </li>
         </ul>
-
-        <!-- Carousel dots (mobile only; generated by JS) -->
         <div class="t-dots" id="t-dots" aria-label="Choose testimonial"></div>
         <p class="placeholder-note">Testimonials shown are placeholders and will be replaced with genuine client feedback.</p>
       </div>
     </section>
 
-    <!-- ===================== 3. ENQUIRY FORM ===================== -->
-    <section class="section" id="enquiry" aria-labelledby="enquiry-title">
-      <div class="container contact-wrap">
-        <div class="contact-intro reveal">
+    <!-- ===================== FAQ (also powers FAQ rich results) ===================== -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">🙋 Good questions</span>
+          <h2 id="faq-title">Financial planning FAQs</h2>
+        </div>
+        <div class="faq-list">
+          <details class="reveal" open><summary>What happens in the free 30-minute chat?<span class="plus" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="#23263F" stroke-width="2.8" stroke-linecap="round"/></svg></span></summary>
+            <div class="answer"><p>We get to know your family, your goals and what's worrying you. You'll leave with two or three clear next steps, even if we never work together. There's no cost and no obligation.</p></div></details>
+          <details class="reveal"><summary>Do I need a lot of money to start financial planning?<span class="plus" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="#23263F" stroke-width="2.8" stroke-linecap="round"/></svg></span></summary>
+            <div class="answer"><p>Not at all. Many families start with a simple budget, an emergency fund and the right insurance. Small, regular steps started early often matter more than big amounts later.</p></div></details>
+          <details class="reveal"><summary>Can you help with CPF, retirement and my children's education?<span class="plus" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="#23263F" stroke-width="2.8" stroke-linecap="round"/></svg></span></summary>
+            <div class="answer"><p>Yes. We look at your CPF, savings, insurance and investments together, so your retirement, your children's education and your protection needs fit into one simple plan.</p></div></details>
+          <details class="reveal"><summary>How are you paid?<span class="plus" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="#23263F" stroke-width="2.8" stroke-linecap="round"/></svg></span></summary>
+            <div class="answer"><p>We explain clearly and upfront how we are paid before you commit to anything, so there are never any surprises.</p></div></details>
+          <details class="reveal"><summary>Do we meet in person or online?<span class="plus" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="#23263F" stroke-width="2.8" stroke-linecap="round"/></svg></span></summary>
+            <div class="answer"><p>Whichever suits your family best: at our office in Singapore, at a café near you, by phone or by video call.</p></div></details>
+          <details class="reveal"><summary>Is my personal information kept private?<span class="plus" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="#23263F" stroke-width="2.8" stroke-linecap="round"/></svg></span></summary>
+            <div class="answer"><p>Yes. Your details are handled in line with Singapore's Personal Data Protection Act (PDPA) and are never sold or shared for marketing.</p></div></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== BOOKING FORM ===================== -->
+    <section class="section how" id="enquiry" aria-labelledby="book-title">
+      <div class="container book-wrap-grid">
+        <div class="book-intro reveal">
           <div class="section-head">
-            <span class="eyebrow">Free, no-obligation</span>
-            <h2 id="enquiry-title">Book your free consultation</h2>
-            <p>A relaxed 30-minute conversation about where you are today and where you'd like to be. No jargon, no pressure.</p>
+            <span class="eyebrow">☕ Free, no obligation</span>
+            <h2 id="book-title">Book your free 30-minute chat</h2>
+            <p>A relaxed conversation about where your family is today and where you'd like to be.</p>
           </div>
           <ul class="checklist">
-            <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>We'll reply within one business day</li>
-            <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Meet in person, by phone or video call</li>
-            <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Your details are kept private and secure</li>
+            <li><span class="bg-sun" aria-hidden="true">⏱️</span>I'll reply within one business day</li>
+            <li><span class="bg-mint" aria-hidden="true">📍</span>Meet in person, by phone or video</li>
+            <li><span class="bg-coral" aria-hidden="true">🔒</span>Your details are private and secure</li>
           </ul>
-          <div class="call-card">
-            <span class="call-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
-            <p>Prefer to talk it through?<br><a href="tel:+10000000000" data-config="phone" data-config-href="phoneHref">+1 (000) 000-0000</a></p>
+          <div class="contact-cards">
+            <a class="contact-card" href="#" data-config-href="whatsappHref" target="_blank" rel="noopener" data-track="whatsapp_click">
+              <span class="ci" style="background:#25D366"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5.3-.5c.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zM12 0a12 12 0 0 0-10.3 18.1L0 24l6.1-1.6A12 12 0 1 0 12 0z"/></svg></span>
+              <span><small>Quickest reply</small><b>Chat on WhatsApp</b></span>
+            </a>
+            <a class="contact-card" href="#" data-config-href="phoneHref" data-track="phone_click">
+              <span class="ci bg-sun"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span>
+              <span><small>Prefer to talk?</small><b data-config="phone">+65 0000 0000</b></span>
+            </a>
           </div>
         </div>
 
-        <div class="form-card reveal reveal-delay-1">
-          <form id="enquiry-form" novalidate aria-describedby="form-required-note">
-            <p id="form-required-note" class="sr-only">Fields marked with an asterisk are required.</p>
-            <div class="form-grid">
+        <div class="card reveal d-1">
+          <form class="lead-form" id="book-form" data-form-type="consultation" novalidate>
+            <p class="sr-only">Fields marked with an asterisk are required.</p>
+            <div class="form-grid two">
               <div class="field full">
-                <label for="name">Full name <span class="req" aria-hidden="true">*</span></label>
-                <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error" />
-                <p class="error-msg" id="name-error" role="alert">Please tell us your name.</p>
+                <label for="b-name">Your name <span class="req" aria-hidden="true">*</span></label>
+                <input id="b-name" name="name" type="text" autocomplete="name" required aria-describedby="b-name-err" />
+                <p class="error-msg" id="b-name-err">Please tell me your name.</p>
               </div>
-
               <div class="field">
-                <label for="email">Email <span class="req" aria-hidden="true">*</span></label>
-                <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="email-error" />
-                <p class="error-msg" id="email-error" role="alert">Please enter a valid email, e.g. name@example.com.</p>
+                <label for="b-email">Email <span class="req" aria-hidden="true">*</span></label>
+                <input id="b-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="b-email-err" />
+                <p class="error-msg" id="b-email-err">Please enter a valid email.</p>
               </div>
-
               <div class="field">
-                <label for="phone">Phone <span class="req" aria-hidden="true">*</span></label>
-                <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="phone-error" />
-                <p class="error-msg" id="phone-error" role="alert">Please enter a phone number we can reach you on.</p>
+                <label for="b-phone">Mobile <span class="req" aria-hidden="true">*</span></label>
+                <input id="b-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="e.g. 9123 4567" required aria-describedby="b-phone-err" />
+                <p class="error-msg" id="b-phone-err">Please enter a number I can reach you on.</p>
               </div>
-
-              <div class="field">
-                <label for="goal">Main goal <span class="req" aria-hidden="true">*</span></label>
-                <select id="goal" name="goal" required aria-describedby="goal-error">
-                  <option value="">Please choose…</option>
-                  <option>Retirement planning</option>
-                  <option>Investment</option>
-                  <option>Insurance</option>
-                  <option>Education funding</option>
-                  <option>Wealth protection</option>
-                  <option>Other</option>
-                </select>
-                <p class="error-msg" id="goal-error" role="alert">Please choose your main goal.</p>
+              <div class="field full">
+                <fieldset aria-describedby="b-goal-err">
+                  <legend>What would you like help with? <span class="req" aria-hidden="true">*</span></legend>
+                  <div class="chips">
+                    <label class="pill"><input type="radio" name="goal" value="Retirement" required /><span>🌴 Retirement</span></label>
+                    <label class="pill"><input type="radio" name="goal" value="Education" /><span>🎓 Kids' education</span></label>
+                    <label class="pill"><input type="radio" name="goal" value="Insurance" /><span>🛡️ Insurance</span></label>
+                    <label class="pill"><input type="radio" name="goal" value="Investment" /><span>📈 Investing</span></label>
+                    <label class="pill"><input type="radio" name="goal" value="Budgeting" /><span>💰 Budgeting</span></label>
+                    <label class="pill"><input type="radio" name="goal" value="Legacy" /><span>💖 Legacy</span></label>
+                    <label class="pill"><input type="radio" name="goal" value="Not sure" /><span>🤔 Not sure yet</span></label>
+                  </div>
+                </fieldset>
+                <p class="error-msg" id="b-goal-err">Please pick one, or choose "Not sure yet".</p>
               </div>
-
               <div class="field">
-                <label for="contact-time">Preferred contact time <span class="optional">(optional)</span></label>
-                <select id="contact-time" name="contact_time">
-                  <option value="Any time">Any time</option>
+                <label for="b-time">Best time to reach you <span class="optional">(optional)</span></label>
+                <select id="b-time" name="contact_time">
+                  <option>Any time</option>
                   <option>Morning (9am–12pm)</option>
                   <option>Afternoon (12pm–5pm)</option>
-                  <option>Evening (5pm–7pm)</option>
+                  <option>Evening (5pm–8pm)</option>
                 </select>
               </div>
-
+              <div class="field">
+                <label for="b-mode">How shall we meet? <span class="optional">(optional)</span></label>
+                <select id="b-mode" name="meeting_mode">
+                  <option>No preference</option>
+                  <option>In person</option>
+                  <option>Video call</option>
+                  <option>Phone call</option>
+                </select>
+              </div>
               <div class="field full">
-                <label for="message">Message <span class="optional">(optional)</span></label>
-                <textarea id="message" name="message" rows="4" placeholder="Tell us a little about what you'd like help with."></textarea>
+                <label for="b-msg">Anything else? <span class="optional">(optional)</span></label>
+                <textarea id="b-msg" name="message" rows="3" placeholder="e.g. We have a new baby and want to start saving for school."></textarea>
               </div>
-
-              <!-- Honeypot anti-spam field: humans never see or fill this -->
-              <div class="hp-field" aria-hidden="true">
-                <label for="company-website">Leave this field empty</label>
-                <input id="company-website" name="_gotcha" type="text" tabindex="-1" autocomplete="off" />
-              </div>
-
               <div class="field full">
                 <div class="consent">
-                  <input id="consent" name="consent" type="checkbox" value="yes" required aria-describedby="consent-error" />
-                  <label for="consent">I agree to be contacted by <span data-config="firmName">Albert Wealth Planning</span> about my enquiry. We'll never share your details. <span class="req" aria-hidden="true">*</span></label>
+                  <input id="b-consent" name="consent" type="checkbox" value="yes" required aria-describedby="b-consent-err" />
+                  <label for="b-consent">I agree to be contacted by Albert Lee Wealth Planning about my enquiry, in line with the PDPA.</label>
                 </div>
-                <p class="error-msg" id="consent-error" role="alert">Please tick this box so we can contact you.</p>
+                <p class="error-msg" id="b-consent-err">Please tick this box so I can contact you.</p>
               </div>
             </div>
-
+            <div class="hp-field" aria-hidden="true"><label>Leave empty<input name="_gotcha" type="text" tabindex="-1" autocomplete="off" /></label></div>
             <div class="form-actions">
-              <button type="submit" class="btn btn-primary" id="submit-btn">
-                <span class="spinner" aria-hidden="true"></span>
-                <span class="btn-label">Request my free consultation</span>
-              </button>
-              <p class="form-note">No cost. No obligation. Just helpful advice.</p>
-              <div class="form-status" id="form-status" role="alert" aria-live="assertive"></div>
+              <button type="submit" class="btn btn-primary btn-block btn-shine"><span class="spinner" aria-hidden="true"></span><span class="btn-label">Book my free chat 🎉</span></button>
+              <p class="form-note">No cost. No obligation. Just friendly, helpful advice.</p>
+              <div class="form-status" role="alert"></div>
             </div>
           </form>
-
-          <!-- Success message -->
-          <div class="success" id="form-success" role="status" aria-live="polite" tabindex="-1">
-            <div class="success-icon"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div>
-            <h3>Thank you — we've received your request!</h3>
-            <p>One of our advisers will be in touch within one business day to arrange your free consultation.</p>
+          <div class="success" tabindex="-1" role="status">
+            <div class="success-icon" aria-hidden="true">🥳</div>
+            <h3>Thank you, I've got your request!</h3>
+            <p>I'll be in touch within one business day to arrange your free chat. Meanwhile, why not <a href="#freebie">grab the free Family Money Checklist</a>?</p>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- ===================== 4. FOOTER ===================== -->
+  <!-- ===================== FOOTER ===================== -->
+  <svg class="wave-top" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 C 240 70, 480 -10, 720 30 S 1200 70, 1440 30 V60 H0z" fill="currentColor"/></svg>
   <footer class="site-footer" id="contact" aria-labelledby="footer-title">
-    <h2 id="footer-title" class="sr-only">Contact and company information</h2>
+    <h2 id="footer-title" class="sr-only">Contact Albert Lee Wealth Planning</h2>
     <div class="container">
       <div class="footer-grid">
         <div>
           <a href="#hero" class="brand">
-            <!-- LOGO PLACEHOLDER -->
             <svg class="brand-logo" viewBox="0 0 64 64" aria-hidden="true">
-              <rect width="64" height="64" rx="14" fill="#13315C"/>
-              <path d="M16 44 L28 32 L36 38 L48 22" stroke="#13A579" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="2" y="2" width="60" height="60" rx="18" fill="#FF6F61" stroke="#fff" stroke-width="3"/>
+              <path d="M14 32 32 16l18 16v16a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4z" fill="#fff"/>
+              <path d="M32 46s-9-5.4-9-11.2A4.8 4.8 0 0 1 32 32a4.8 4.8 0 0 1 9 2.8C41 40.6 32 46 32 46z" fill="#FF6F61"/>
             </svg>
-            <span data-config="firmName">Albert Wealth Planning</span>
+            <span>Albert Lee<small>WEALTH PLANNING</small></span>
           </a>
-          <p>Independent financial planning for professionals and families. We help you plan today so you can prosper tomorrow.</p>
+          <p>Friendly, family-first financial planning in Singapore. Happy plans for happy families.</p>
           <div class="socials">
-            <a href="#" data-config-href="linkedin" aria-label="LinkedIn" target="_blank" rel="noopener">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
-            </a>
-            <a href="#" data-config-href="facebook" aria-label="Facebook" target="_blank" rel="noopener">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.26h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z"/></svg>
-            </a>
-            <a href="#" data-config-href="instagram" aria-label="Instagram" target="_blank" rel="noopener">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
-            </a>
+            <a href="#" data-config-href="linkedin" aria-label="Albert Lee Wealth Planning on LinkedIn" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
+            <a href="#" data-config-href="facebook" aria-label="Albert Lee Wealth Planning on Facebook" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.26h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z"/></svg></a>
+            <a href="#" data-config-href="instagram" aria-label="Albert Lee Wealth Planning on Instagram" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
           </div>
         </div>
-
         <nav aria-label="Footer">
-          <h3>Quick links</h3>
+          <h3>Explore</h3>
           <ul class="footer-list">
-            <li><a href="#hero">Home</a></li>
-            <li><a href="#how-we-help">How We Help</a></li>
-            <li><a href="#testimonials">Testimonials</a></li>
-            <li><a href="#enquiry">Book a Consultation</a></li>
+            <li><a href="#how-we-help">Services</a></li>
+            <li><a href="#calculator">Savings calculator</a></li>
+            <li><a href="#freebie">Free checklist</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#enquiry">Book a free chat</a></li>
           </ul>
         </nav>
-
         <div>
-          <h3>Contact us</h3>
+          <h3>Contact</h3>
           <ul class="footer-list contact-list">
-            <li>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              <address style="font-style:normal" data-config="address">337C Tah Ching Road #07-11 Singapore 613337</address>
-            </li>
-            <li>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-              <a href="tel:+10000000000" data-config="phone" data-config-href="phoneHref">+1 (000) 000-0000</a>
-            </li>
-            <li>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>
-              <a href="mailto:albertleeminghwee@gmail.com" data-config="email" data-config-href="emailHref">albertleeminghwee@gmail.com</a>
-            </li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><address style="font-style:normal" data-config="address">337C Tah Ching Road #07-11, Singapore 613337</address></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><a href="#" data-config="phone" data-config-href="phoneHref">+65 0000 0000</a></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg><a href="mailto:albertleeminghwee@gmail.com" data-config="email" data-config-href="emailHref">albertleeminghwee@gmail.com</a></li>
           </ul>
         </div>
-
         <div>
           <h3>Office hours</h3>
           <ul class="footer-list" data-config-list="hours">
@@ -871,86 +1295,123 @@
           </ul>
         </div>
       </div>
-
       <p class="disclaimer">
         <strong>Important information:</strong> This website is for general information only and does not constitute financial advice.
-        Past performance is not indicative of future results. Please speak to a licensed financial adviser before making any decisions.
+        Calculator results are illustrations based on assumed growth rates and are not guaranteed. Past performance is not indicative
+        of future results. Please speak to a licensed financial adviser representative before making any financial decisions.
       </p>
-
       <div class="footer-bottom">
-        <p style="margin:0">&copy; <span id="year">2026</span> <span data-config="firmName">Albert Wealth Planning</span>. All rights reserved.</p>
-        <ul>
-          <li><a href="/privacy-policy">Privacy Policy</a></li>
-          <li><a href="/terms">Terms</a></li>
-        </ul>
+        <p style="margin:0">&copy; <span id="year">2026</span> Albert Lee Wealth Planning. All rights reserved.</p>
+        <ul><li><a href="/privacy-policy">Privacy Policy</a></li><li><a href="/terms">Terms</a></li></ul>
       </div>
     </div>
   </footer>
 
+  <!-- Mobile sticky CTA bar -->
+  <div class="mobile-cta" id="mobile-cta">
+    <a class="btn btn-wa" href="#" data-config-href="whatsappHref" target="_blank" rel="noopener" data-track="whatsapp_click">💬 WhatsApp</a>
+    <a class="btn btn-primary" href="#enquiry" data-track="sticky_book">Free chat</a>
+  </div>
+
+  <!-- Desktop WhatsApp bubble -->
+  <a class="wa-bubble" href="#" data-config-href="whatsappHref" target="_blank" rel="noopener" data-track="whatsapp_click" aria-label="Chat with Albert on WhatsApp">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5.3-.5c.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zM12 0a12 12 0 0 0-10.3 18.1L0 24l6.1-1.6A12 12 0 1 0 12 0z"/></svg>
+    Chat with Albert
+  </a>
+
+  <!-- Exit-intent / timed popup (lead magnet #3) -->
+  <dialog class="magnet" id="magnet" aria-labelledby="magnet-title">
+    <button class="magnet-close" type="button" aria-label="Close" data-close-magnet>
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13" stroke="#23263F" stroke-width="2.8" stroke-linecap="round"/></svg>
+    </button>
+    <div class="magnet-inner">
+      <span class="magnet-emoji" aria-hidden="true">🎁</span>
+      <h2 id="magnet-title" style="font-size:1.7rem;margin:.5rem 0">Before you go…</h2>
+      <p style="color:var(--muted)">Grab the free <b>Family Money Checklist</b>: 10 things every Singapore family should have in place.</p>
+      <form class="lead-form" data-form-type="checklist_popup" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="m-email">Your email <span class="req" aria-hidden="true">*</span></label>
+            <input id="m-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="m-email-err" />
+            <p class="error-msg" id="m-email-err">Please enter a valid email.</p>
+          </div>
+          <div class="field">
+            <div class="consent">
+              <input id="m-consent" name="consent" type="checkbox" value="yes" required aria-describedby="m-consent-err" />
+              <label for="m-consent">Send me the checklist and occasional tips. Unsubscribe any time.</label>
+            </div>
+            <p class="error-msg" id="m-consent-err">Please tick this box so I can send it.</p>
+          </div>
+        </div>
+        <div class="hp-field" aria-hidden="true"><label>Leave empty<input name="_gotcha" type="text" tabindex="-1" autocomplete="off" /></label></div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary btn-block"><span class="spinner" aria-hidden="true"></span><span class="btn-label">Yes, send it to me!</span></button>
+          <div class="form-status" role="alert"></div>
+        </div>
+      </form>
+      <div class="success" tabindex="-1" role="status">
+        <div class="success-icon" aria-hidden="true">📬</div>
+        <h3>Check your inbox!</h3>
+        <a class="btn btn-sun" data-config-href="checklistUrl" href="#" target="_blank" rel="noopener">Download now</a>
+      </div>
+      <button type="button" class="no-thanks" data-close-magnet>No thanks, I'll figure it out myself</button>
+    </div>
+  </dialog>
+
   <script>
     /* =================================================================
        CONFIG — EDIT YOUR BUSINESS DETAILS HERE
-       These values are injected into every element marked data-config.
-       (Page <title> and meta tags in <head> must be edited directly for SEO.)
        ================================================================= */
     const CONFIG = {
-      firmName:  "Albert Wealth Planning",
-      tagline:   "Plan today. Prosper tomorrow.",
-      address:   "337C Tah Ching Road #07-11 Singapore 613337",
-      phone:     "+1 (000) 000-0000",
+      phone:     "+65 0000 0000",        // EDIT: your phone number
+      whatsapp:  "6500000000",           // EDIT: WhatsApp number, digits only with country code
+      whatsappText: "Hi Albert, I'd like to book a free financial planning chat.",
       email:     "albertleeminghwee@gmail.com",
-      hours: [
-        "Mon – Fri: 9:00am – 6:00pm",
-        "Saturday: By appointment",
-        "Sunday: Closed"
-      ],
+      address:   "337C Tah Ching Road #07-11, Singapore 613337",
+      checklistUrl: "/family-money-checklist.pdf", // EDIT: upload your checklist PDF
+      hours: ["Mon – Fri: 9:00am – 6:00pm", "Saturday: By appointment", "Sunday: Closed"],
       social: {
         linkedin:  "https://www.linkedin.com/company/your-firm",
         facebook:  "https://www.facebook.com/yourfirm",
         instagram: "https://www.instagram.com/yourfirm"
-      }
+      },
+      popupDelaySeconds: 40              // timed popup on mobile (exit-intent on desktop)
     };
 
-    /* -----------------------------------------------------------------
-       FORM ENDPOINT — EDIT HERE
-       Formspree: create a form at https://formspree.io, then paste your
-       endpoint, e.g. "https://formspree.io/f/abcdwxyz".
-       Any endpoint that accepts a POST of FormData and returns 2xx works.
-       While it still contains "YOUR_FORM_ID", the form runs in DEMO MODE
-       (simulates success, sends nothing).
-       ----------------------------------------------------------------- */
+    /* FORM ENDPOINT — EDIT HERE (e.g. Formspree "https://formspree.io/f/abcdwxyz").
+       Every form posts here with a "form_type" field so you can tell leads apart.
+       While it contains "YOUR_FORM_ID", forms run in DEMO MODE (nothing is sent). */
     const FORM_ACTION = "https://formspree.io/f/YOUR_FORM_ID";
 
     /* ================================================================= */
     (function () {
       "use strict";
       document.documentElement.classList.add("js");
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const LEAD_KEY = "alwp_lead";
 
-      /* ---- Inject CONFIG values ---- */
+      /* ---- Analytics hook (works with Google Tag Manager / GA4 if installed) ---- */
+      window.dataLayer = window.dataLayer || [];
+      const track = (event, params) => window.dataLayer.push(Object.assign({ event }, params || {}));
+      document.addEventListener("click", e => { const t = e.target.closest("[data-track]"); if (t) track("cta_click", { cta: t.dataset.track }); });
+
+      /* ---- Inject CONFIG ---- */
       const hrefs = {
         phoneHref: "tel:" + CONFIG.phone.replace(/[^\d+]/g, ""),
         emailHref: "mailto:" + CONFIG.email,
+        whatsappHref: "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(CONFIG.whatsappText),
+        checklistUrl: CONFIG.checklistUrl,
         ...CONFIG.social
       };
-      document.querySelectorAll("[data-config]").forEach(el => {
-        const val = CONFIG[el.dataset.config];
-        if (typeof val === "string") el.textContent = val;
-      });
-      document.querySelectorAll("[data-config-href]").forEach(el => {
-        const val = hrefs[el.dataset.configHref];
-        if (val) el.setAttribute("href", val);
-      });
-      document.querySelectorAll('[data-config-list="hours"]').forEach(ul => {
-        ul.innerHTML = "";
-        CONFIG.hours.forEach(h => { const li = document.createElement("li"); li.textContent = h; ul.appendChild(li); });
-      });
+      document.querySelectorAll("[data-config]").forEach(el => { const v = CONFIG[el.dataset.config]; if (typeof v === "string") el.textContent = v; });
+      document.querySelectorAll("[data-config-href]").forEach(el => { const v = hrefs[el.dataset.configHref]; if (v) el.setAttribute("href", v); });
+      document.querySelectorAll('[data-config-list="hours"]').forEach(ul => { ul.innerHTML = ""; CONFIG.hours.forEach(h => { const li = document.createElement("li"); li.textContent = h; ul.appendChild(li); }); });
       document.getElementById("year").textContent = new Date().getFullYear();
 
-      /* ---- Sticky header shadow ---- */
+      /* ---- Header shadow ---- */
       const header = document.querySelector(".site-header");
       const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 8);
-      window.addEventListener("scroll", onScroll, { passive: true });
-      onScroll();
+      window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
 
       /* ---- Mobile menu ---- */
       const toggle = document.querySelector(".nav-toggle");
@@ -966,155 +1427,225 @@
       menu.addEventListener("click", e => { if (e.target.closest("a")) setMenu(false); });
       document.addEventListener("keydown", e => { if (e.key === "Escape" && menu.classList.contains("open")) { setMenu(false); toggle.focus(); } });
 
-      /* ---- "Talk to us" service links pre-select the matching goal ---- */
-      document.querySelectorAll(".service-link[data-goal]").forEach(link => {
-        link.addEventListener("click", () => {
-          const goal = document.getElementById("goal");
-          goal.value = link.dataset.goal;
-          goal.dispatchEvent(new Event("change"));
-        });
-      });
+      /* ---- Service links pre-select the goal in the booking form ---- */
+      document.querySelectorAll(".service-link[data-goal]").forEach(link => link.addEventListener("click", () => {
+        const r = document.querySelector('#book-form input[name="goal"][value="' + link.dataset.goal + '"]');
+        if (r) r.checked = true;
+      }));
 
-      /* ---- Highlight the nav link for the section in view ---- */
-      const navLinks = Array.from(document.querySelectorAll('.nav-menu a:not(.btn)'));
-      const sections = navLinks.map(a => document.querySelector(a.getAttribute("href"))).filter(Boolean);
-      if ("IntersectionObserver" in window) {
-        const navObserver = new IntersectionObserver(entries => {
-          entries.forEach(entry => {
-            if (!entry.isIntersecting) return;
-            navLinks.forEach(a => a.setAttribute("aria-current", a.getAttribute("href") === "#" + entry.target.id ? "true" : "false"));
-          });
-        }, { rootMargin: "-45% 0px -50% 0px" });
-        sections.forEach(s => navObserver.observe(s));
+      /* ---- Active nav link ---- */
+      const navLinks = Array.from(document.querySelectorAll(".nav-menu a:not(.btn)"));
+      const io = "IntersectionObserver" in window;
+      if (io) {
+        const navObs = new IntersectionObserver(entries => entries.forEach(en => {
+          if (en.isIntersecting) navLinks.forEach(a => a.setAttribute("aria-current", a.getAttribute("href") === "#" + en.target.id ? "true" : "false"));
+        }), { rootMargin: "-45% 0px -50% 0px" });
+        navLinks.map(a => document.querySelector(a.getAttribute("href"))).filter(Boolean).forEach(s => navObs.observe(s));
       }
 
-      /* ---- Scroll-reveal (skipped if reduced motion is preferred) ---- */
-      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      /* ---- Scroll reveal ---- */
       const reveals = document.querySelectorAll(".reveal");
-      if (reduceMotion || !("IntersectionObserver" in window)) {
-        reveals.forEach(el => el.classList.add("visible"));
-      } else {
-        const io = new IntersectionObserver(entries => {
-          entries.forEach(entry => {
-            if (entry.isIntersecting) { entry.target.classList.add("visible"); io.unobserve(entry.target); }
-          });
-        }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
-        reveals.forEach(el => io.observe(el));
+      if (reduceMotion || !io) reveals.forEach(el => el.classList.add("visible"));
+      else {
+        const rObs = new IntersectionObserver(entries => entries.forEach(en => {
+          if (en.isIntersecting) { en.target.classList.add("visible"); rObs.unobserve(en.target); }
+        }), { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+        reveals.forEach(el => rObs.observe(el));
       }
 
-      /* ---- Testimonial carousel dots (mobile) ---- */
-      const track = document.getElementById("t-track");
-      const dotsWrap = document.getElementById("t-dots");
-      const cards = Array.from(track.children);
+      /* ---- Count-up stats ---- */
+      const counters = document.querySelectorAll("[data-count]");
+      function countUp(el) {
+        const end = +el.dataset.count, dur = 1400, start = performance.now();
+        const stepFn = now => { const p = Math.min((now - start) / dur, 1); el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(stepFn); };
+        requestAnimationFrame(stepFn);
+      }
+      if (!reduceMotion && io) {
+        const cObs = new IntersectionObserver(entries => entries.forEach(en => { if (en.isIntersecting) { countUp(en.target); cObs.unobserve(en.target); } }), { threshold: .6 });
+        counters.forEach(c => { c.textContent = "0"; cObs.observe(c); });
+      }
+
+      /* ---- Savings calculator ---- */
+      const SGD = new Intl.NumberFormat("en-SG", { style: "currency", currency: "SGD", maximumFractionDigits: 0 });
+      const money = n => SGD.format(Math.max(0, Math.round(n))).replace("SGD", "S$").replace(/^\$/, "S$");
+      const presets = {
+        retirement: { target: 800000, years: 25, saved: 50000 },
+        education:  { target: 150000, years: 15, saved: 5000 },
+        home:       { target: 120000, years: 6,  saved: 20000 },
+        emergency:  { target: 30000,  years: 2,  saved: 5000 }
+      };
+      const cT = document.getElementById("c-target"), cY = document.getElementById("c-years"),
+            cS = document.getElementById("c-saved"),  cR = document.getElementById("c-rate");
+      const jarIn = document.getElementById("jar-in"), jarGrow = document.getElementById("jar-grow");
+      const calcSummary = document.querySelector('#calc-lead input[name="calc_summary"]');
+
+      function paintRange(r) { r.style.setProperty("--fill", ((r.value - r.min) / (r.max - r.min) * 100) + "%"); }
+      function calc() {
+        [cT, cY, cS, cR].forEach(paintRange);
+        const target = +cT.value, years = +cY.value, saved = +cS.value, rate = +cR.value / 100;
+        document.getElementById("o-target").textContent = money(target);
+        document.getElementById("o-years").textContent = years + (years === 1 ? " year" : " years");
+        document.getElementById("o-saved").textContent = money(saved);
+        document.getElementById("o-rate").textContent = cR.value + "%";
+
+        const r = rate / 12, n = years * 12;
+        const fvSaved = saved * Math.pow(1 + r, n);
+        const gap = target - fvSaved;
+        let monthly = 0;
+        if (gap > 0) monthly = r === 0 ? gap / n : gap * r / (Math.pow(1 + r, n) - 1);
+        const putIn = saved + monthly * n;
+        const growth = Math.max(0, Math.max(target, fvSaved) - putIn);
+
+        const big = document.getElementById("r-monthly"), sub = document.getElementById("r-sub");
+        if (gap <= 0) { big.textContent = "S$0"; sub.textContent = "You're already on track for this goal! 🎉"; }
+        else { big.textContent = money(monthly); sub.textContent = "per month for " + years + (years === 1 ? " year" : " years") + " to reach " + money(target); }
+        document.getElementById("r-in").textContent = money(putIn);
+        document.getElementById("r-growth").textContent = money(growth);
+
+        // Jar: inside height ~102px (y 40→142). Red = what you put in, yellow = growth.
+        const total = Math.max(putIn + growth, 1), H = 102, bottom = 142;
+        const hIn = H * putIn / total, hGrow = H * growth / total;
+        jarIn.setAttribute("y", bottom - hIn); jarIn.setAttribute("height", hIn + 10);
+        jarGrow.setAttribute("y", bottom - hIn - hGrow); jarGrow.setAttribute("height", hGrow);
+
+        const goal = document.querySelector('input[name="calc-goal"]:checked').value;
+        calcSummary.value = goal + ": target " + money(target) + " in " + years + "y, saved " + money(saved) + ", growth " + cR.value + "% → " + money(monthly) + "/month";
+      }
+      [cT, cY, cS, cR].forEach(el => el.addEventListener("input", calc));
+      let calcTracked = false;
+      [cT, cY, cS, cR].forEach(el => el.addEventListener("change", () => { if (!calcTracked) { track("calculator_used"); calcTracked = true; } }));
+      document.querySelectorAll('input[name="calc-goal"]').forEach(radio => radio.addEventListener("change", () => {
+        const p = presets[radio.value]; cT.value = p.target; cY.value = p.years; cS.value = p.saved; calc();
+      }));
+      calc();
+
+      /* ---- Testimonial dots (mobile) ---- */
+      const tTrack = document.getElementById("t-track"), dotsWrap = document.getElementById("t-dots");
+      const cards = Array.from(tTrack.children);
       const dots = cards.map((card, i) => {
-        const b = document.createElement("button");
-        b.type = "button";
+        const b = document.createElement("button"); b.type = "button";
         b.setAttribute("aria-label", "Show testimonial " + (i + 1) + " of " + cards.length);
-        b.addEventListener("click", () => {
-          track.scrollTo({ left: card.offsetLeft - track.offsetLeft - (track.clientWidth - card.clientWidth) / 2, behavior: reduceMotion ? "auto" : "smooth" });
-        });
-        dotsWrap.appendChild(b);
-        return b;
+        b.addEventListener("click", () => tTrack.scrollTo({ left: card.offsetLeft - tTrack.offsetLeft - (tTrack.clientWidth - card.clientWidth) / 2, behavior: reduceMotion ? "auto" : "smooth" }));
+        dotsWrap.appendChild(b); return b;
       });
       function updateDots() {
-        const center = track.scrollLeft + track.clientWidth / 2;
-        let active = 0, best = Infinity;
-        cards.forEach((c, i) => {
-          const d = Math.abs(c.offsetLeft - track.offsetLeft + c.clientWidth / 2 - center);
-          if (d < best) { best = d; active = i; }
-        });
+        const center = tTrack.scrollLeft + tTrack.clientWidth / 2; let active = 0, best = Infinity;
+        cards.forEach((c, i) => { const d = Math.abs(c.offsetLeft - tTrack.offsetLeft + c.clientWidth / 2 - center); if (d < best) { best = d; active = i; } });
         dots.forEach((d, i) => d.setAttribute("aria-current", i === active ? "true" : "false"));
       }
-      track.addEventListener("scroll", () => requestAnimationFrame(updateDots), { passive: true });
-      updateDots();
+      tTrack.addEventListener("scroll", () => requestAnimationFrame(updateDots), { passive: true }); updateDots();
 
-      /* ---- Enquiry form: validation + submission ---- */
-      const form = document.getElementById("enquiry-form");
-      const submitBtn = document.getElementById("submit-btn");
-      const btnLabel = submitBtn.querySelector(".btn-label");
-      const statusBox = document.getElementById("form-status");
-      const success = document.getElementById("form-success");
+      /* ---- Confetti 🎉 ---- */
+      function confetti() {
+        if (reduceMotion) return;
+        const colors = ["#FF6F61", "#FFC94D", "#3CC9A3", "#7CC6FE", "#B79CFF", "#FFB3C1"];
+        for (let i = 0; i < 90; i++) {
+          const c = document.createElement("span"); c.className = "confetti";
+          c.style.left = Math.random() * 100 + "vw"; c.style.background = colors[i % colors.length];
+          document.body.appendChild(c);
+          const anim = c.animate([
+            { transform: "translate3d(0,0,0) rotate(0)", opacity: 1 },
+            { transform: "translate3d(" + (Math.random() * 200 - 100) + "px," + (window.innerHeight + 40) + "px,0) rotate(" + (Math.random() * 720) + "deg)", opacity: .9 }
+          ], { duration: 1800 + Math.random() * 1400, easing: "cubic-bezier(.25,.6,.4,1)", delay: Math.random() * 300 });
+          anim.onfinish = () => c.remove();
+        }
+      }
 
-      const validators = {
-        name:    v => v.trim().length >= 2,
-        email:   v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()),
-        phone:   v => v.replace(/\D/g, "").length >= 7,
-        goal:    v => v !== "",
-        consent: (_, el) => el.checked
-      };
-
-      function validateField(el) {
-        const check = validators[el.name];
-        if (!check) return true;
-        const ok = check(el.value, el);
-        const field = el.closest(".field");
+      /* ---- Lead forms: validation + submission (shared by all forms) ---- */
+      const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+      function validateEl(el) {
+        const field = el.closest(".field"); if (!field) return true;
+        let ok;
+        if (el.type === "checkbox") ok = el.checked;
+        else if (el.type === "radio") ok = !!el.form.querySelector('input[name="' + el.name + '"]:checked');
+        else if (el.type === "email") ok = EMAIL.test(el.value.trim());
+        else if (el.type === "tel") ok = el.value.replace(/\D/g, "").length >= 8;
+        else ok = el.value.trim().length >= 2;
         field.classList.toggle("invalid", !ok);
-        el.setAttribute("aria-invalid", String(!ok));
+        if (el.type !== "radio") el.setAttribute("aria-invalid", String(!ok));
         return ok;
       }
 
-      // Validate on blur; re-validate live once a field has shown an error
-      Object.keys(validators).forEach(name => {
-        const el = form.elements[name];
-        el.addEventListener("blur", () => { if (el.value || el.type === "checkbox") validateField(el); });
-        el.addEventListener(el.tagName === "SELECT" || el.type === "checkbox" ? "change" : "input", () => {
-          if (el.closest(".field").classList.contains("invalid")) validateField(el);
+      document.querySelectorAll("form.lead-form").forEach(form => {
+        const btn = form.querySelector('button[type="submit"]');
+        const label = btn.querySelector(".btn-label"), labelText = label.textContent;
+        const status = form.querySelector(".form-status");
+        const success = form.nextElementSibling;
+        const required = Array.from(form.querySelectorAll("[required]"));
+        let started = false;
+
+        form.addEventListener("focusin", () => { if (!started) { started = true; track("form_start", { form_type: form.dataset.formType }); } });
+        required.forEach(el => {
+          if (el.type !== "radio" && el.type !== "checkbox") el.addEventListener("blur", () => { if (el.value) validateEl(el); });
+          el.addEventListener(el.type === "radio" || el.type === "checkbox" ? "change" : "input", () => { if (el.closest(".field").classList.contains("invalid")) validateEl(el); });
         });
-      });
 
-      function setLoading(on) {
-        submitBtn.disabled = on;
-        submitBtn.classList.toggle("is-loading", on);
-        submitBtn.setAttribute("aria-busy", String(on));
-        btnLabel.textContent = on ? "Sending…" : "Request my free consultation";
-      }
+        form.addEventListener("submit", async e => {
+          e.preventDefault();
+          status.className = "form-status"; status.textContent = "";
+          let firstBad = null;
+          required.forEach(el => { if (!validateEl(el) && !firstBad) firstBad = el; });
+          if (firstBad) { firstBad.focus(); return; }
 
-      function showSuccess() {
-        form.hidden = true;
-        success.classList.add("show");
-        success.focus();
-      }
+          const done = () => {
+            form.hidden = true; success.classList.add("show"); success.focus();
+            confetti();
+            try { localStorage.setItem(LEAD_KEY, "1"); } catch (_) {}
+            track("generate_lead", { form_type: form.dataset.formType });
+          };
+          if (form.elements["_gotcha"] && form.elements["_gotcha"].value) { done(); return; }
 
-      form.addEventListener("submit", async e => {
-        e.preventDefault();
-        statusBox.className = "form-status";
-        statusBox.textContent = "";
-
-        // Validate all fields; focus the first invalid one
-        let firstInvalid = null;
-        Object.keys(validators).forEach(name => {
-          const el = form.elements[name];
-          if (!validateField(el) && !firstInvalid) firstInvalid = el;
-        });
-        if (firstInvalid) { firstInvalid.focus(); return; }
-
-        // Honeypot: if filled, silently pretend success (it's a bot)
-        if (form.elements["_gotcha"].value) { showSuccess(); return; }
-
-        setLoading(true);
-        try {
-          if (FORM_ACTION.includes("YOUR_FORM_ID")) {
-            // DEMO MODE — replace FORM_ACTION above to send real submissions
-            await new Promise(r => setTimeout(r, 1200));
-            console.info("[Demo mode] Form data:", Object.fromEntries(new FormData(form)));
-          } else {
-            const res = await fetch(FORM_ACTION, {
-              method: "POST",
-              body: new FormData(form),
-              headers: { Accept: "application/json" }
-            });
-            if (!res.ok) throw new Error("Request failed: " + res.status);
+          btn.disabled = true; btn.classList.add("is-loading"); label.textContent = "Sending…";
+          const data = new FormData(form);
+          data.append("form_type", form.dataset.formType);
+          data.append("page", location.href);
+          try {
+            if (FORM_ACTION.includes("YOUR_FORM_ID")) {
+              await new Promise(r => setTimeout(r, 1000));
+              console.info("[Demo mode] " + form.dataset.formType, Object.fromEntries(data));
+            } else {
+              const res = await fetch(FORM_ACTION, { method: "POST", body: data, headers: { Accept: "application/json" } });
+              if (!res.ok) throw new Error("Request failed: " + res.status);
+            }
+            form.reset(); done();
+          } catch (err) {
+            console.error(err);
+            status.className = "form-status error";
+            status.textContent = "Oops, something went wrong. Please try again, or WhatsApp me on " + CONFIG.phone + ".";
+          } finally {
+            btn.disabled = false; btn.classList.remove("is-loading"); label.textContent = labelText;
           }
-          form.reset();
-          showSuccess();
-        } catch (err) {
-          console.error(err);
-          statusBox.className = "form-status error";
-          statusBox.textContent = "Sorry, something went wrong sending your request. Please try again, or call us on " + CONFIG.phone + ".";
-        } finally {
-          setLoading(false);
-        }
+        });
       });
+
+      /* ---- Mobile sticky CTA: show after hero, hide while booking form is on screen ---- */
+      const mobileCta = document.getElementById("mobile-cta");
+      if (io) {
+        let pastHero = false, onBook = false;
+        const upd = () => mobileCta.classList.toggle("show", pastHero && !onBook);
+        new IntersectionObserver(([en]) => { pastHero = !en.isIntersecting; upd(); }).observe(document.getElementById("hero"));
+        new IntersectionObserver(([en]) => { onBook = en.isIntersecting; upd(); }, { threshold: .15 }).observe(document.getElementById("enquiry"));
+      }
+
+      /* ---- Exit-intent (desktop) / timed (mobile) checklist popup, once per session ---- */
+      const dlg = document.getElementById("magnet");
+      const POP_KEY = "alwp_popup_seen";
+      const canPop = () => {
+        try { if (localStorage.getItem(LEAD_KEY) || sessionStorage.getItem(POP_KEY)) return false; } catch (_) {}
+        return typeof dlg.showModal === "function" && !dlg.open && !document.querySelector("form.lead-form:focus-within");
+      };
+      function openPopup(reason) {
+        if (!canPop()) return;
+        try { sessionStorage.setItem(POP_KEY, "1"); } catch (_) {}
+        dlg.showModal(); track("popup_shown", { reason });
+      }
+      dlg.querySelectorAll("[data-close-magnet]").forEach(b => b.addEventListener("click", () => dlg.close()));
+      dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+      const armedAt = Date.now();
+      document.addEventListener("mouseout", e => {
+        if (!e.relatedTarget && e.clientY <= 0 && Date.now() - armedAt > 8000) openPopup("exit_intent");
+      });
+      if (window.matchMedia("(max-width: 859px)").matches) setTimeout(() => openPopup("timer"), CONFIG.popupDelaySeconds * 1000);
     })();
   </script>
 </body>

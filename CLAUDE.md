@@ -14,19 +14,24 @@ For headless checks, Playwright is available here (`require('playwright')`, `chr
 
 ## Where editable content lives (keep these grouped)
 
-Site-wide settings are split across three places on purpose, and the top-of-file comment documents this:
+Site-wide settings are split across three places on purpose, and the top-of-file comment documents this. Search for `EDIT:` to find every placeholder.
 
-1. **`<head>`**: title, meta description, Open Graph tags and favicon, all marked `EDIT:`. These are hard-coded so crawlers can read them without running JS.
-2. **`:root` CSS variables**: brand colours and fonts. `--accent` (#13A579) is too light for text on the off-white background, so emerald *text* uses `--accent-text` (#0D7A59), and primary buttons put navy text on the emerald fill. Keep text at WCAG AA contrast.
-3. **`CONFIG` and `FORM_ACTION` at the top of the `<script>`** (end of `<body>`): firm name, tagline, contact details, hours and social links.
+1. **`<head>`**: title, meta description, keywords, canonical URL, Open Graph/Twitter tags, favicon and the **JSON-LD structured data** (`FinancialService`, `Person`, `WebSite`, `FAQPage`). These are hard-coded so crawlers can read them without running JS. The `FAQPage` answers must match the visible FAQ text word for word.
+2. **`:root` CSS variables**: the cute, family-friendly palette (coral, sun, mint, sky, lilac on a warm cream background) and fonts (Fredoka headings, Nunito body). Coral and yellow are too light for text, so coloured *text* uses `--coral-text` / `--mint-text`, and buttons put dark `--ink` text on coloured fills. Keep text at WCAG AA contrast.
+3. **`CONFIG` and `FORM_ACTION` at the top of the `<script>`** (end of `<body>`): phone, WhatsApp number and message, email, address, checklist PDF URL, hours, social links and the popup delay.
+
+`robots.txt` and `sitemap.xml` sit next to `index.html` and are deployed with it; update the domain in both, and in the `<head>`, when the real domain is known.
 
 ## How the JS wires things together
 
-- **Content injection:** on load, elements with `data-config="key"` get `CONFIG[key]` as their text, elements with `data-config-href="key"` get an href (from `CONFIG.social`, plus the derived `phoneHref`/`emailHref`), and `data-config-list="hours"` is rebuilt from `CONFIG.hours`. To make new text configurable, add a key to `CONFIG` and tag the element. Don't hard-code the firm name in the body.
-- **Reveal animations:** the script adds a `js` class to `<html>`; `.js .reveal` starts hidden and an IntersectionObserver adds `.visible`. Without JS, or with `prefers-reduced-motion`, everything shows immediately.
-- **Testimonials:** a CSS scroll-snap carousel below 900px that becomes a 3-column grid at 900px and up. The dots are generated from `#t-track`'s children, so adding or removing a `<li class="t-card">` needs no JS change. Placeholder testimonials are marked `PLACEHOLDER TESTIMONIAL`.
-- **Enquiry form:** validation rules live in the `validators` object, keyed by each field's `name`. A field is validated only if it has an entry there, and it shows its error by toggling `.invalid` on its `.field` wrapper, which reveals the `.error-msg` already in the markup. The honeypot field is named `_gotcha` (Formspree's convention); if it is filled in, the form fakes a success. While `FORM_ACTION` contains `YOUR_FORM_ID` the form runs in **demo mode**: it simulates success and sends nothing. Otherwise it POSTs `FormData` with `Accept: application/json`.
-- **Section ids** the navigation relies on: `#hero`, `#how-we-help`, `#testimonials`, `#enquiry` (the form) and `#contact` (the footer). `scroll-padding-top` uses `--nav-h` so the sticky header doesn't cover section headings.
+- **Content injection:** elements with `data-config="key"` get `CONFIG[key]` as their text; elements with `data-config-href="key"` get an href from `CONFIG.social` plus the derived `phoneHref`, `emailHref`, `whatsappHref` and `checklistUrl`; `data-config-list="hours"` is rebuilt from `CONFIG.hours`.
+- **Reveal animations:** the script adds a `js` class to `<html>`; `.js .reveal` starts hidden and an IntersectionObserver adds `.visible`. Stats with `data-count` count up when seen. Without JS, or with `prefers-reduced-motion`, everything shows immediately and all CSS animations are switched off.
+- **Savings calculator** (`#calculator`): goal pills load presets, four range sliders feed a future-value calculation (monthly compounding), and the result updates the monthly figure, the "you put in / growth" legend and the jar SVG. A summary is written into the hidden `calc_summary` field of the calculator's email form.
+- **Lead forms:** every `form.lead-form` (calculator report, checklist download, checklist popup, consultation booking) shares one handler. Every `[required]` field is validated by its type (email, tel ≥ 8 digits, checkbox, radio group, or text ≥ 2 chars) and shows its error by toggling `.invalid` on its `.field` wrapper. Each form's `data-form-type` is sent as `form_type`. On success the form hides and its next sibling `.success` shows, with confetti. The honeypot field is `_gotcha`. While `FORM_ACTION` contains `YOUR_FORM_ID`, forms run in **demo mode**: they simulate success and send nothing.
+- **Lead capture extras:** a mobile sticky CTA bar (shown after the hero, hidden over the booking form), a desktop WhatsApp bubble, and a checklist `<dialog>` that opens on exit intent (desktop) or after `CONFIG.popupDelaySeconds` (mobile), at most once per session and never after a lead is captured (`localStorage` key `alwp_lead`).
+- **Analytics:** events (`cta_click`, `form_start`, `generate_lead`, `calculator_used`, `popup_shown`) are pushed to `window.dataLayer` for Google Tag Manager / GA4.
+- **Testimonials:** a scroll-snap carousel below 900px that becomes a 3-column grid at 900px and up; dots are generated from `#t-track`'s children. Placeholders are marked `PLACEHOLDER TESTIMONIAL`.
+- **Section ids:** `#hero`, `#how-we-help` (services), `#how`, `#calculator`, `#freebie`, `#about`, `#testimonials`, `#faq`, `#enquiry` (booking form) and `#contact` (footer). The validation hook requires `#hero`, `#how-we-help`, `#testimonials`, `#enquiry` and `#contact`. `scroll-padding-top` uses `--nav-h` so the sticky header doesn't cover headings.
 
 ## Hosted preview
 
