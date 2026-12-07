@@ -104,6 +104,21 @@
         "publisher": { "@id": "https://www.albertleewealthplanning.com/#business" }
       },
       {
+        "@type": "Event",
+        "@id": "https://www.albertleewealthplanning.com/#lunch-talk",
+        "name": "Free Lunch Talk with Dr X",
+        "description": "A free lunchtime talk on family financial planning hosted by Albert Lee Wealth Planning. Light refreshments provided.",
+        "startDate": "2026-12-16T13:00:00+08:00",
+        "endDate": "2026-12-16T14:00:00+08:00",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "isAccessibleForFree": true,
+        "location": { "@type": "Place", "name": "Beauty World", "address": { "@type": "PostalAddress", "addressLocality": "Singapore", "addressCountry": "SG" } },
+        "performer": { "@type": "Person", "name": "Dr X" },
+        "organizer": { "@id": "https://www.albertleewealthplanning.com/#business" },
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "SGD", "availability": "https://schema.org/InStock", "url": "https://www.albertleewealthplanning.com/" }
+      },
+      {
         "@type": "FAQPage",
         "mainEntity": [
           { "@type": "Question", "name": "What happens in the free 30-minute chat?",
@@ -639,6 +654,28 @@
     .magnet-emoji { font-size: 3.2rem; line-height: 1; display: inline-block; animation: wiggle 2.4s ease-in-out infinite; }
     .magnet-close { position: absolute; top: -16px; right: -10px; width: 44px; height: 44px; border-radius: 50%; border: 2.5px solid var(--ink); background: #fff; cursor: pointer; display: grid; place-items: center; box-shadow: 0 3px 0 var(--ink); }
     .magnet .field { text-align: left; }
+    /* Lunch-talk invitation popup */
+    dialog.event-pop { width: min(440px, calc(100% - 2rem)); max-height: calc(100dvh - 2rem); overflow-y: auto; }
+    .event-top { position: relative; background: var(--sun-soft); border-bottom: 3px solid var(--ink); border-radius: 25px 25px 0 0; padding: 1.25rem 1rem .5rem; text-align: center; }
+    .event-top svg { width: 150px; margin: 0 auto; }
+    .steam { animation: steam 2.2s ease-in-out infinite; opacity: 0; }
+    .steam.s2 { animation-delay: .7s; } .steam.s3 { animation-delay: 1.4s; }
+    @keyframes steam { 0% { transform: translateY(6px); opacity: 0; } 40% { opacity: .9; } 100% { transform: translateY(-12px); opacity: 0; } }
+    .event-free { position: absolute; top: 14px; left: 14px; background: var(--coral); border: 2.5px solid var(--ink); border-radius: 999px; padding: .2rem .7rem; font-family: var(--font-heading); font-weight: 700; transform: rotate(-8deg); animation: stickerPop 2s ease-in-out infinite; }
+    @keyframes stickerPop { 0%, 100% { transform: rotate(-8deg) scale(1); } 50% { transform: rotate(-8deg) scale(1.12); } }
+    .event-pop .magnet-close { top: 10px; right: 10px; z-index: 2; }
+    @media (max-width: 600px) {
+      .event-top { padding: .9rem 1rem .3rem; } .event-top svg { width: 112px; }
+      .event-body h2 { font-size: 1.35rem; } .event-intro { font-size: .95rem; margin-bottom: .8rem; }
+      .event-facts { gap: .35rem; } .event-facts li { padding: .35rem .65rem; font-size: .95rem; }
+    }
+    .event-body { padding: 1.1rem 1.4rem 1.4rem; text-align: center; }
+    .event-body h2 { font-size: 1.55rem; margin: 0 0 .35rem; }
+    .event-intro { color: var(--muted); margin: 0 0 1rem; }
+    .event-facts { list-style: none; padding: 0; margin: 0 0 1.1rem; display: grid; gap: .45rem; text-align: left; }
+    .event-facts li { display: flex; gap: .65rem; align-items: center; background: #fff; border: 2px solid var(--ink); border-radius: 14px; padding: .5rem .75rem; font-weight: 700; color: var(--ink); }
+    .event-facts span[aria-hidden] { font-size: 1.25rem; width: 1.6rem; text-align: center; flex-shrink: 0; }
+    .event-pop .field { text-align: left; }
     .no-thanks { background: none; border: 0; color: var(--muted); font: inherit; font-size: .88rem; font-weight: 700; text-decoration: underline; cursor: pointer; margin-top: .75rem; min-height: 44px; }
 
     /* Confetti pieces */
@@ -1358,6 +1395,77 @@
     </div>
   </dialog>
 
+  <!-- Lunch-talk invitation: opens after CONFIG.event.popupDelaySeconds; text comes from CONFIG.event -->
+  <dialog class="magnet event-pop" id="event-pop" aria-labelledby="event-title">
+    <button class="magnet-close" type="button" aria-label="Close" data-close-event>
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13" stroke="#23263F" stroke-width="2.8" stroke-linecap="round"/></svg>
+    </button>
+    <div class="event-top">
+      <span class="event-free">FREE</span>
+      <svg viewBox="0 0 160 110" aria-hidden="true">
+        <path class="steam" d="M62 30 q-6 -8 0 -16 q6 -8 0 -16" stroke="#23263F" stroke-width="3" fill="none" stroke-linecap="round" transform="translate(0 22)"/>
+        <path class="steam s2" d="M80 30 q-6 -8 0 -16 q6 -8 0 -16" stroke="#23263F" stroke-width="3" fill="none" stroke-linecap="round" transform="translate(0 20)"/>
+        <path class="steam s3" d="M98 30 q-6 -8 0 -16 q6 -8 0 -16" stroke="#23263F" stroke-width="3" fill="none" stroke-linecap="round" transform="translate(0 22)"/>
+        <rect x="18" y="46" width="124" height="56" rx="16" fill="#FF6F61" stroke="#23263F" stroke-width="3.5"/>
+        <rect x="28" y="54" width="104" height="40" rx="10" fill="#fff" stroke="#23263F" stroke-width="3"/>
+        <path d="M80 54v40" stroke="#23263F" stroke-width="3"/>
+        <path d="M54 59 Q59 59 69 80 Q73 89 64 89 H44 Q35 89 39 80 Q49 59 54 59Z" fill="#fff" stroke="#23263F" stroke-width="3" stroke-linejoin="round"/>
+        <rect x="47" y="80" width="14" height="9" rx="2" fill="#23263F"/>
+        <circle cx="50" cy="72" r="1.8" fill="#23263F"/><circle cx="58" cy="72" r="1.8" fill="#23263F"/>
+        <path d="M52 75.5 q2 2 4 0" stroke="#23263F" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+        <ellipse cx="47" cy="75" rx="2.6" ry="1.6" fill="#FF6F61" opacity=".6"/><ellipse cx="61" cy="75" rx="2.6" ry="1.6" fill="#FF6F61" opacity=".6"/>
+        <ellipse cx="98" cy="74" rx="12" ry="9" fill="#fff" stroke="#23263F" stroke-width="2.5"/><circle cx="98" cy="74" r="5" fill="#FFC94D"/>
+        <circle cx="118" cy="68" r="6" fill="#3CC9A3" stroke="#23263F" stroke-width="2.5"/><circle cx="122" cy="78" r="6" fill="#3CC9A3" stroke="#23263F" stroke-width="2.5"/>
+        <path class="sparkle" d="M20 22 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z" fill="#B79CFF"/>
+        <path class="sparkle d1" d="M140 18 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z" fill="#7CC6FE"/>
+      </svg>
+    </div>
+    <div class="event-body">
+      <h2 id="event-title">You're invited to a <span data-event="title">Free Lunch Talk</span>!</h2>
+      <p class="event-intro">Join us for a relaxed lunchtime talk on planning your family's finances. Bring a friend!</p>
+      <ul class="event-facts">
+        <li><span aria-hidden="true">🗓️</span><span data-event="dateText">Wednesday, 16 Dec 2026</span></li>
+        <li><span aria-hidden="true">⏰</span><span data-event="timeText">1:00pm – 2:00pm</span></li>
+        <li><span aria-hidden="true">📍</span><span data-event="venue">Beauty World</span></li>
+        <li><span aria-hidden="true">🎤</span><span>Speaker: <span data-event="speaker">Dr X</span></span></li>
+        <li><span aria-hidden="true">🥪</span><span data-event="perks">Light refreshments provided</span></li>
+      </ul>
+      <form class="lead-form" data-form-type="event_rsvp" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="ev-name">Your name <span class="req" aria-hidden="true">*</span></label>
+            <input id="ev-name" name="name" type="text" autocomplete="name" required aria-describedby="ev-name-err" />
+            <p class="error-msg" id="ev-name-err">Please tell me your name.</p>
+          </div>
+          <div class="field">
+            <label for="ev-phone">Mobile <span class="req" aria-hidden="true">*</span></label>
+            <input id="ev-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="e.g. 9123 4567" required aria-describedby="ev-phone-err" />
+            <p class="error-msg" id="ev-phone-err">Please enter a number I can send the reminder to.</p>
+          </div>
+          <div class="field">
+            <div class="consent">
+              <input id="ev-consent" name="consent" type="checkbox" value="yes" required aria-describedby="ev-consent-err" />
+              <label for="ev-consent">Save my seat and send me a reminder about this talk.</label>
+            </div>
+            <p class="error-msg" id="ev-consent-err">Please tick this box so I can confirm your seat.</p>
+          </div>
+        </div>
+        <input type="hidden" name="event" value="" />
+        <div class="hp-field" aria-hidden="true"><label>Leave empty<input name="_gotcha" type="text" tabindex="-1" autocomplete="off" /></label></div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary btn-block btn-shine"><span class="spinner" aria-hidden="true"></span><span class="btn-label">Save my free seat 🍱</span></button>
+          <div class="form-status" role="alert"></div>
+        </div>
+      </form>
+      <div class="success" tabindex="-1" role="status">
+        <div class="success-icon" aria-hidden="true">🎉</div>
+        <h3>Yay, your seat is saved!</h3>
+        <p>I'll send you a reminder before the talk. See you there!</p>
+      </div>
+      <button type="button" class="no-thanks" data-close-event>Maybe next time</button>
+    </div>
+  </dialog>
+
   <script>
     /* =================================================================
        CONFIG — EDIT YOUR BUSINESS DETAILS HERE
@@ -1375,7 +1483,22 @@
         facebook:  "https://www.facebook.com/yourfirm",
         instagram: "https://www.instagram.com/yourfirm"
       },
-      popupDelaySeconds: 40              // timed popup on mobile (exit-intent on desktop)
+      popupDelaySeconds: 40,             // timed popup on mobile (exit-intent on desktop)
+
+      // EDIT: lunch-talk invitation popup. It opens after the visitor has been on the
+      // page for popupDelaySeconds, once per visit, and stops showing after the talk ends.
+      // Keep the "Event" structured data in <head> in step with these values.
+      event: {
+        enabled: true,
+        title: "Free Lunch Talk",
+        speaker: "Dr X",                       // EDIT: speaker's name
+        date: "2026-12-16",                    // EDIT: YYYY-MM-DD (Singapore time)
+        start: "13:00",
+        end: "14:00",
+        venue: "Beauty World",                 // EDIT: exact venue / room / address
+        perks: "Light refreshments provided",
+        popupDelaySeconds: 10
+      }
     };
 
     /* FORM ENDPOINT — EDIT HERE (e.g. Formspree "https://formspree.io/f/abcdwxyz").
@@ -1590,7 +1713,7 @@
           const done = () => {
             form.hidden = true; success.classList.add("show"); success.focus();
             confetti();
-            try { localStorage.setItem(LEAD_KEY, "1"); } catch (_) {}
+            try { localStorage.setItem(LEAD_KEY, "1"); localStorage.setItem("alwp_" + form.dataset.formType, "1"); } catch (_) {}
             track("generate_lead", { form_type: form.dataset.formType });
           };
           if (form.elements["_gotcha"] && form.elements["_gotcha"].value) { done(); return; }
@@ -1632,7 +1755,7 @@
       const POP_KEY = "alwp_popup_seen";
       const canPop = () => {
         try { if (localStorage.getItem(LEAD_KEY) || sessionStorage.getItem(POP_KEY)) return false; } catch (_) {}
-        return typeof dlg.showModal === "function" && !dlg.open && !document.querySelector("form.lead-form:focus-within");
+        return typeof dlg.showModal === "function" && !document.querySelector("dialog[open]") && !document.querySelector("form.lead-form:focus-within");
       };
       function openPopup(reason) {
         if (!canPop()) return;
@@ -1646,6 +1769,34 @@
         if (!e.relatedTarget && e.clientY <= 0 && Date.now() - armedAt > 8000) openPopup("exit_intent");
       });
       if (window.matchMedia("(max-width: 859px)").matches) setTimeout(() => openPopup("timer"), CONFIG.popupDelaySeconds * 1000);
+
+      /* ---- Lunch-talk invitation: after N seconds on the page, once per visit, until the talk ends ---- */
+      const ev = CONFIG.event, evDlg = document.getElementById("event-pop");
+      if (ev && ev.enabled && typeof evDlg.showModal === "function") {
+        const startAt = new Date(ev.date + "T" + ev.start + ":00+08:00");
+        const endAt = new Date(ev.date + "T" + ev.end + ":00+08:00");
+        const sgDate = { timeZone: "Asia/Singapore" };
+        const fmtTime = d => d.toLocaleTimeString("en-SG", Object.assign({ hour: "numeric", minute: "2-digit", hour12: true }, sgDate)).replace(/\s/g, "").toLowerCase();
+        const text = Object.assign({}, ev, {
+          dateText: startAt.toLocaleDateString("en-SG", Object.assign({ weekday: "long", day: "numeric", month: "short", year: "numeric" }, sgDate)),
+          timeText: fmtTime(startAt) + " – " + fmtTime(endAt)
+        });
+        evDlg.querySelectorAll("[data-event]").forEach(el => { const v = text[el.dataset.event]; if (typeof v === "string") el.textContent = v; });
+        evDlg.querySelector('input[name="event"]').value = ev.title + " · " + text.dateText + " " + text.timeText + " · " + ev.venue;
+        evDlg.querySelectorAll("[data-close-event]").forEach(b => b.addEventListener("click", () => evDlg.close()));
+        evDlg.addEventListener("click", e => { if (e.target === evDlg) evDlg.close(); });
+
+        const EV_SEEN = "alwp_event_seen";
+        const seen = () => { try { return sessionStorage.getItem(EV_SEEN) || localStorage.getItem("alwp_event_rsvp"); } catch (_) { return false; } };
+        function openEvent() {
+          if (Date.now() > endAt.getTime() || seen()) return;
+          // Don't interrupt: wait while another popup is open, the visitor is typing, or the tab is hidden
+          if (document.hidden || document.querySelector("dialog[open]") || document.querySelector("form:focus-within")) { setTimeout(openEvent, 4000); return; }
+          try { sessionStorage.setItem(EV_SEEN, "1"); } catch (_) {}
+          evDlg.showModal(); track("popup_shown", { reason: "event_invite" });
+        }
+        if (Date.now() < endAt.getTime() && !seen()) setTimeout(openEvent, (ev.popupDelaySeconds || 10) * 1000);
+      }
     })();
   </script>
 </body>
