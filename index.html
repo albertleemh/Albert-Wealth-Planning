@@ -637,7 +637,7 @@
     @media (min-width: 860px) { .mobile-cta { display: none; } }
     @media (max-width: 859px) { body { padding-bottom: 76px; } }
     .wa-bubble {
-      position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 90; display: none; align-items: center; gap: .5rem;
+      position: fixed; left: 1.25rem; bottom: 1.25rem; z-index: 90; display: none; align-items: center; gap: .5rem;
       background: #25D366; color: var(--ink); border: 2.5px solid var(--ink); border-radius: 999px; padding: .7rem 1.1rem .7rem .8rem;
       box-shadow: 0 5px 0 var(--ink); font-weight: 800; text-decoration: none; transition: transform .25s var(--bounce);
     }
@@ -677,6 +677,61 @@
     .event-facts span[aria-hidden] { font-size: 1.25rem; width: 1.6rem; text-align: center; flex-shrink: 0; }
     .event-pop .field { text-align: left; }
     .no-thanks { background: none; border: 0; color: var(--muted); font: inherit; font-size: .88rem; font-weight: 700; text-decoration: underline; cursor: pointer; margin-top: .75rem; min-height: 44px; }
+
+    /* ===============================================================
+       20. AI CHAT WIDGET (bottom-right) + VOICE GREETING
+       =============================================================== */
+    .chat-launch {
+      position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 121; width: 68px; height: 68px; border-radius: 50%;
+      background: var(--coral); border: 3px solid var(--ink); box-shadow: 0 5px 0 var(--ink); cursor: pointer;
+      display: grid; place-items: center; transition: transform .3s var(--bounce); animation: floaty 4s ease-in-out infinite;
+    }
+    .chat-launch:hover { transform: translateY(-3px) rotate(-6deg) scale(1.05); }
+    .chat-launch .ai-badge { position: absolute; top: -8px; right: -6px; background: var(--sun); border: 2px solid var(--ink); border-radius: 99px; font: 800 .7rem/1 var(--font-body); padding: .25rem .4rem; color: var(--ink); }
+    .chat-launch[aria-expanded="true"] { animation: none; }
+    @media (max-width: 859px) { .chat-launch { right: .9rem; bottom: calc(86px + env(safe-area-inset-bottom)); width: 60px; height: 60px; } }
+
+    .chat-tip {
+      position: fixed; right: 1.25rem; bottom: 102px; z-index: 95; max-width: 280px; background: #fff; color: var(--ink);
+      border: 2.5px solid var(--ink); border-radius: 18px 18px 4px 18px; box-shadow: 0 4px 0 var(--ink); padding: .7rem .9rem;
+      font-weight: 700; font-size: .92rem; line-height: 1.4; display: none;
+    }
+    .chat-tip.show { display: block; animation: pop .4s var(--bounce); }
+    .chat-tip .tip-close { float: right; margin: -.3rem -.4rem 0 .4rem; background: none; border: 0; font-size: 1.1rem; cursor: pointer; color: var(--muted); min-width: 32px; min-height: 32px; }
+    @media (max-width: 859px) { .chat-tip { right: .9rem; bottom: calc(158px + env(safe-area-inset-bottom)); max-width: calc(100% - 1.8rem); } }
+
+    .chat-panel {
+      position: fixed; right: 1.25rem; bottom: 100px; z-index: 120; width: 380px; height: min(600px, calc(100dvh - 130px));
+      display: none; flex-direction: column; background: var(--bg); border: 3px solid var(--ink); border-radius: 26px;
+      box-shadow: 0 8px 0 var(--ink); overflow: hidden;
+    }
+    .chat-panel.open { display: flex; animation: pop .35s var(--bounce); }
+    @media (max-width: 859px) { .chat-panel { left: .6rem; right: .6rem; top: max(.6rem, env(safe-area-inset-top)); width: auto; height: auto; bottom: calc(156px + env(safe-area-inset-bottom)); } }
+    .chat-head { display: flex; align-items: center; gap: .65rem; padding: .75rem .9rem; background: var(--coral); border-bottom: 3px solid var(--ink); color: var(--ink); }
+    .chat-head .bot-face { width: 42px; height: 42px; flex-shrink: 0; }
+    .chat-head b { font-family: var(--font-heading); font-size: 1.1rem; display: block; line-height: 1.1; }
+    .chat-head small { font-weight: 700; font-size: .78rem; }
+    .chat-head .online { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #1FA36B; margin-right: .3rem; border: 1.5px solid var(--ink); }
+    .chat-icon-btn { margin-left: auto; width: 40px; height: 40px; border-radius: 50%; border: 2.5px solid var(--ink); background: #fff; cursor: pointer; display: grid; place-items: center; font-size: 1.05rem; }
+    .chat-icon-btn + .chat-icon-btn { margin-left: .35rem; }
+    .chat-log { flex: 1; overflow-y: auto; padding: 1rem .9rem; display: flex; flex-direction: column; gap: .6rem; scroll-behavior: smooth; }
+    .msg { max-width: 86%; padding: .65rem .85rem; border-radius: 18px; border: 2px solid var(--ink); font-size: .95rem; line-height: 1.5; white-space: pre-line; overflow-wrap: anywhere; }
+    .msg.bot { align-self: flex-start; background: #fff; border-bottom-left-radius: 5px; }
+    .msg.user { align-self: flex-end; background: var(--sun); border-bottom-right-radius: 5px; font-weight: 700; }
+    .msg .src { display: block; margin-top: .45rem; font-size: .76rem; color: var(--muted); font-weight: 700; }
+    .msg .msg-cta { display: inline-block; margin-top: .5rem; font-weight: 800; color: var(--coral-text); }
+    .typing { display: inline-flex; gap: 4px; padding: .8rem .9rem; }
+    .typing i { width: 8px; height: 8px; border-radius: 50%; background: var(--ink); animation: hop 1s infinite; }
+    .typing i:nth-child(2) { animation-delay: .15s; } .typing i:nth-child(3) { animation-delay: .3s; }
+    @keyframes hop { 0%, 60%, 100% { transform: translateY(0); opacity: .4; } 30% { transform: translateY(-5px); opacity: 1; } }
+    .chat-chips { display: flex; flex-wrap: wrap; gap: .4rem; padding: 0 .9rem .6rem; }
+    .chat-chips button { border: 2px solid var(--ink); background: var(--mint-soft); border-radius: 99px; padding: .4rem .75rem; font: 700 .82rem/1.2 var(--font-body); color: var(--ink); cursor: pointer; min-height: 36px; text-align: left; }
+    .chat-chips button:hover { background: var(--mint); }
+    .chat-form { display: flex; gap: .5rem; padding: .7rem .8rem; border-top: 2.5px solid var(--ink); background: #fff; }
+    .chat-form input { flex: 1; min-width: 0; min-height: 46px; border: 2.5px solid var(--ink); border-radius: 14px; padding: .6rem .8rem; font: inherit; font-size: 1rem; }
+    .chat-form input:focus { outline: none; box-shadow: 0 0 0 4px var(--sun); }
+    .chat-form button { width: 48px; height: 48px; flex-shrink: 0; border-radius: 50%; border: 2.5px solid var(--ink); background: var(--coral); cursor: pointer; display: grid; place-items: center; box-shadow: 0 3px 0 var(--ink); }
+    .chat-note { font-size: .72rem; color: var(--muted); text-align: center; padding: 0 .8rem .55rem; background: #fff; margin: 0; }
 
     /* Confetti pieces */
     .confetti { position: fixed; top: -12px; width: 10px; height: 14px; z-index: 500; pointer-events: none; border-radius: 3px; }
@@ -1395,6 +1450,32 @@
     </div>
   </dialog>
 
+  <!-- AI finance chat widget (bottom-right). Answers come from the CHAT_KB knowledge base in the script. -->
+  <div class="chat-tip" id="chat-tip" role="status" aria-live="polite">
+    <button class="tip-close" type="button" aria-label="Dismiss">×</button>
+    <span id="chat-tip-text"></span>
+  </div>
+  <button class="chat-launch" id="chat-launch" type="button" aria-controls="chat-panel" aria-expanded="false" aria-label="Chat with the AI finance assistant">
+    <span class="ai-badge" aria-hidden="true">AI</span>
+    <svg width="40" height="40" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="12" width="36" height="28" rx="12" fill="#fff" stroke="#23263F" stroke-width="3"/><path d="M24 12V6" stroke="#23263F" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="5" r="3" fill="#FFC94D" stroke="#23263F" stroke-width="2"/><circle cx="17" cy="25" r="3" fill="#23263F"/><circle cx="31" cy="25" r="3" fill="#23263F"/><path d="M19 32q5 4 10 0" stroke="#23263F" stroke-width="2.5" fill="none" stroke-linecap="round"/><ellipse cx="13" cy="30" rx="2.5" ry="1.6" fill="#FF6F61" opacity=".6"/><ellipse cx="35" cy="30" rx="2.5" ry="1.6" fill="#FF6F61" opacity=".6"/></svg>
+  </button>
+  <section class="chat-panel" id="chat-panel" role="dialog" aria-label="AI finance assistant chat" aria-modal="false">
+    <div class="chat-head">
+      <svg class="bot-face" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="12" width="36" height="28" rx="12" fill="#fff" stroke="#23263F" stroke-width="3"/><path d="M24 12V6" stroke="#23263F" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="5" r="3" fill="#FFC94D" stroke="#23263F" stroke-width="2"/><circle cx="17" cy="25" r="3" fill="#23263F"/><circle cx="31" cy="25" r="3" fill="#23263F"/><path d="M19 32q5 4 10 0" stroke="#23263F" stroke-width="2.5" fill="none" stroke-linecap="round"/><ellipse cx="13" cy="30" rx="2.5" ry="1.6" fill="#FF6F61" opacity=".6"/><ellipse cx="35" cy="30" rx="2.5" ry="1.6" fill="#FF6F61" opacity=".6"/></svg>
+      <div><b>AI Finance Pro</b><small><span class="online" aria-hidden="true"></span>Albert's AI assistant</small></div>
+      <button class="chat-icon-btn" id="chat-voice" type="button" aria-pressed="true" aria-label="Voice greeting on. Turn off">🔊</button>
+      <button class="chat-icon-btn" id="chat-close" type="button" aria-label="Close chat">✕</button>
+    </div>
+    <div class="chat-log" id="chat-log" aria-live="polite"></div>
+    <div class="chat-chips" id="chat-chips"></div>
+    <form class="chat-form" id="chat-form" autocomplete="off">
+      <label for="chat-input" class="sr-only">Type your question</label>
+      <input id="chat-input" type="text" maxlength="300" placeholder="Ask about retirement, insurance, CPF…" />
+      <button type="submit" aria-label="Send"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#23263F" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </form>
+    <p class="chat-note">General information only, not financial advice.</p>
+  </section>
+
   <!-- Lunch-talk invitation: opens after CONFIG.event.popupDelaySeconds; text comes from CONFIG.event -->
   <dialog class="magnet event-pop" id="event-pop" aria-labelledby="event-title">
     <button class="magnet-close" type="button" aria-label="Close" data-close-event>
@@ -1498,6 +1579,16 @@
         venue: "Beauty World",                 // EDIT: exact venue / room / address
         perks: "Light refreshments provided",
         popupDelaySeconds: 10
+      },
+
+      // AI chat widget + voice greeting
+      chat: {
+        greeting: "Hi, I am your AI finance pro agent. I can help you with financial planning. Let me know your requests.",
+        voiceOnFirstClick: true,             // speak the greeting on the visitor's first click (once per visit)
+        // Optional: an HTTPS endpoint (e.g. a serverless function calling an LLM) that receives
+        // {question, context, history} and returns {answer}. Leave "" to answer from CHAT_KB only.
+        // Never put an AI API key in this page: keep it on the server behind the endpoint.
+        endpoint: ""
       }
     };
 
@@ -1796,6 +1887,164 @@
           evDlg.showModal(); track("popup_shown", { reason: "event_invite" });
         }
         if (Date.now() < endAt.getTime() && !seen()) setTimeout(openEvent, (ev.popupDelaySeconds || 10) * 1000);
+      }
+
+      /* ================= AI chat widget: retrieval-augmented answers =================
+         CHAT_KB is the knowledge base. A question is tokenised, matched against every
+         entry with BM25 ranking, and the best entry's text is the answer (with its source).
+         If CONFIG.chat.endpoint is set, the top entries are sent there as context so an LLM
+         can write the reply; on any error it falls back to the local answer. */
+      const C = CONFIG.chat || {};
+      const evc = CONFIG.event || {};
+      const CHAT_KB = [
+        { t: "Free 30-minute chat", q: "What happens in the free chat?", k: "appointment consultation free cost first meeting book start how work", a: "Your first 30-minute chat with Albert is free and there's no obligation. We talk about your family, your goals and what's worrying you, and you leave with two or three clear next steps, even if we never work together.", cta: ["Book my free chat", "#enquiry"] },
+        { t: "Fees", q: "How are you paid?", k: "cost fee charge commission price paid how much expensive", a: "Albert explains clearly and upfront how he is paid before you commit to anything, so there are never any surprises. The first 30-minute chat is free.", cta: ["Book my free chat", "#enquiry"] },
+        { t: "Meeting options", q: "Can we meet online?", k: "appointment meet online video zoom in person cafe phone call where", a: "Whichever suits your family best: at the office in Singapore, at a café near you, by phone or by video call." },
+        { t: "Office location", q: "Where is your office?", k: "location address office where visit jurong tah ching", a: () => "The office is at " + CONFIG.address + ". Meetings by video call or at a café near you are also fine." },
+        { t: "Contact details", q: "How do I contact Albert?", k: "contact phone call whatsapp email reach talk human person albert", a: () => "You can WhatsApp or call Albert on " + CONFIG.phone + ", email " + CONFIG.email + ", or use the booking form on this page. He replies within one business day.", cta: ["Go to the booking form", "#enquiry"] },
+        { t: "Office hours", q: "What are your office hours?", k: "open hours time when weekend saturday sunday", a: () => "Office hours: " + CONFIG.hours.join("; ") + "." },
+        { t: "About Albert", q: "Who is Albert Lee?", k: "albert about who experience planner adviser background qualification credential", a: "Albert Lee has helped Singapore families with financial planning for over 15 years. He listens first, explains everything in plain English and only recommends what genuinely fits your family." },
+        { t: "Services", q: "What can Albert help with?", k: "service help offer what do plan planning", a: "Albert helps families with retirement and CPF planning, children's education savings, insurance reviews, simple long-term investing, budgeting and emergency funds, and legacy planning such as wills and nominations.", cta: ["See all services", "#how-we-help"] },
+        { t: "Lunch talk", q: "Tell me about the lunch talk", k: "seminar lunch talk event free workshop beauty world dr speaker refreshment", a: () => {
+          const st = new Date(evc.date + "T" + evc.start + ":00+08:00"), en = new Date(evc.date + "T" + evc.end + ":00+08:00");
+          if (!evc.enabled || isNaN(st) || Date.now() > en.getTime()) return "There's no talk scheduled right now. Follow Albert on social media or WhatsApp him to hear about the next one.";
+          const o = { timeZone: "Asia/Singapore" }, tm = d => d.toLocaleTimeString("en-SG", Object.assign({ hour: "numeric", minute: "2-digit", hour12: true }, o)).replace(/\s/g, "").toLowerCase();
+          return evc.title + " with " + evc.speaker + ": " + st.toLocaleDateString("en-SG", Object.assign({ weekday: "long", day: "numeric", month: "long" }, o)) + ", " + tm(st) + "–" + tm(en) + " at " + evc.venue + ". " + evc.perks + ". Seats are free; reserve yours through the invitation on this page or by WhatsApp.";
+        } },
+        { t: "Savings calculator", q: "How much should I save each month?", k: "calculator how much save month monthly target goal savings", a: "Try the free savings calculator on this page: pick a goal (retirement, kids' education, home or emergency fund), set the amount and years, and it shows how much to save each month.", cta: ["Open the calculator", "#calculator"] },
+        { t: "Family Money Checklist", q: "What is in the free checklist?", k: "checklist free guide download pdf ebook", a: "The free Family Money Checklist covers 10 things every Singapore family should have in place: emergency fund size, the insurance gaps young families often miss, a CPF and retirement quick-check and an education savings plan for each child.", cta: ["Get the checklist", "#freebie"] },
+        { t: "Getting started", q: "Do I need a lot of money to start?", k: "start begin little money small young first beginner savings need lot", a: "Not at all. Many families start with a simple budget, an emergency fund and the right insurance. Small, regular steps started early often matter more than big amounts later." },
+        { t: "Emergency fund", q: "How big should my emergency fund be?", k: "emergency fund size big rainy day savings cash buffer job loss months", a: "A common guideline is 3 to 6 months of essential expenses kept in cash or a high-interest savings account. Aim for the higher end, or more, if your income is irregular, you're self-employed or your family relies on one income." },
+        { t: "Budgeting", q: "How should I budget?", k: "budget spending expenses cash flow 50 30 20 save money monthly", a: "A simple starting point is the 50/30/20 rule: about 50% of take-home pay for needs, 30% for wants and 20% for savings and debt repayment. Paying yourself first, with an automatic transfer on payday, makes it much easier to stick to.", cta: ["Plan my budget with Albert", "#enquiry"] },
+        { t: "Retirement planning", q: "How much do I need to retire?", k: "retirement retire pension old age how much need enough income", a: "Many planners aim to replace roughly two-thirds of your pre-retirement income, but it depends on your lifestyle, housing and health. Start by estimating your monthly spending in retirement, subtract expected CPF LIFE payouts, and plan savings and investments for the gap. The calculator on this page gives a quick monthly target.", cta: ["Open the calculator", "#calculator"] },
+        { t: "CPF basics", q: "How does CPF work?", k: "cpf ordinary special medisave account oa sa ma retirement life payout 55 65", a: "CPF has an Ordinary Account (housing, education and approved investments), a Special Account (retirement) and MediSave (healthcare). At 55 a Retirement Account is created, and CPF LIFE pays a monthly income for life from age 65. Retirement sums change each year, so check cpf.gov.sg or ask Albert to look at your statement with you." },
+        { t: "Insurance needs", q: "How much insurance do I need?", k: "insurance cover protection life death disability tpd critical illness how much need term whole", a: "A common guideline in Singapore is life cover (death and total permanent disability) of around 9 times your annual income, and critical illness cover of around 4 times. Your real needs depend on your debts, dependants and savings. Term insurance is usually the most affordable way to get high cover.", cta: ["Review my insurance", "#enquiry"] },
+        { t: "Health insurance", q: "Do I need an Integrated Shield Plan?", k: "health hospital medical medishield integrated shield plan ward bill", a: "MediShield Life covers all Singapore Citizens and PRs for large hospital bills. An Integrated Shield Plan adds cover from a private insurer, for higher-class wards or private hospitals. Whether it's worth it depends on the ward type you want and your budget." },
+        { t: "Children's education", q: "How do I save for my child's education?", k: "child education university school kids baby savings cda fees overseas", a: "Start early and save a fixed amount every month. For young children, the Child Development Account (CDA) gives government co-matching on savings for approved childcare and healthcare costs. For university, many families combine regular savings with long-term investments, especially if the goal is 10 or more years away.", cta: ["Plan for my kids", "#enquiry"] },
+        { t: "Investing basics", q: "How should I start investing?", k: "investment invest stocks shares etf unit trust portfolio risk return beginner", a: "Keep it simple: build your emergency fund first, then invest regularly (dollar-cost averaging) in a diversified, low-cost portfolio that matches your time horizon and comfort with risk. Money you need within about 3 years is usually better kept in savings rather than shares.", cta: ["Talk to Albert about investing", "#enquiry"] },
+        { t: "Wills and nominations", q: "Do I need a will?", k: "legacy will estate inheritance nomination lpa lasting power attorney death pass on", a: "Yes, a will makes sure your assets go to the right people. Note that CPF savings are not covered by a will: they need a separate CPF nomination. A Lasting Power of Attorney (LPA) lets someone you trust make decisions for you if you lose mental capacity.", cta: ["Protect my legacy", "#enquiry"] },
+        { t: "Privacy", q: "Is my data safe?", k: "privacy data pdpa personal information safe secure share", a: "Your details are handled in line with Singapore's Personal Data Protection Act (PDPA) and are never sold or shared for marketing. This chat runs in your browser and does not store your questions." }
+      ];
+      const STOP = new Set("a an the is are am i me my we our you your to of for and or in on at it be do does can could how what when where which who why with should would this that there their have has about please tell want need get much many best good buy know like make way today now also just im ok any some".split(" "));
+      const SYN = { kids: "child", kid: "child", children: "child", son: "child", daughter: "child", baby: "child", retire: "retirement", retiring: "retirement", pension: "retirement", insure: "insurance", coverage: "insurance", protect: "insurance", protection: "insurance", invest: "investment", investing: "investment", stock: "investment", stocks: "investment", shares: "investment", etf: "investment", fees: "cost", fee: "cost", charge: "cost", price: "cost", commission: "cost", paid: "cost", pay: "cost", university: "education", school: "education", uni: "education", college: "education", saving: "savings", save: "savings", address: "location", office: "location", whatsapp: "contact", phone: "contact", email: "contact", call: "contact", book: "appointment", booking: "appointment", meet: "appointment", meeting: "appointment", consultation: "appointment", estate: "legacy", inheritance: "legacy", hospital: "health", medical: "health", medishield: "health", spending: "budget", expenses: "budget", rainy: "emergency", seminar: "talk", event: "talk", workshop: "talk", lunch: "talk" };
+      const stem = w => w.length > 4 ? w.replace(/(ing|ed|es|s)$/, "") : w;
+      const tokens = str => String(str).toLowerCase().replace(/[^a-z0-9\s]/g, " ").split(/\s+/).filter(w => w.length > 1 && !STOP.has(w)).map(w => stem(SYN[w] || w));
+      const kbText = e => typeof e.a === "function" ? e.a() : e.a;
+      const docs = CHAT_KB.map(e => { const tk = [].concat(tokens(e.t), tokens(e.t), tokens(e.t), tokens(e.q), tokens(e.k), tokens(e.k), tokens(kbText(e))); return { e, tk, tf: tk.reduce((m, w) => (m[w] = (m[w] || 0) + 1, m), {}) }; });
+      const avgLen = docs.reduce((n, d) => n + d.tk.length, 0) / docs.length;
+      const df = {}; docs.forEach(d => Object.keys(d.tf).forEach(w => df[w] = (df[w] || 0) + 1));
+      function retrieve(question, k) {
+        const q = [...new Set(tokens(question))];
+        return docs.map(d => {
+          let score = 0;
+          q.forEach(w => { const f = d.tf[w]; if (!f) return; const idf = Math.log(1 + (docs.length - df[w] + .5) / (df[w] + .5)); score += idf * (f * 2.2) / (f + 1.2 * (.25 + .75 * d.tk.length / avgLen)); });
+          return { e: d.e, score };
+        }).filter(r => r.score > 0).sort((a, b) => b.score - a.score).slice(0, k || 3);
+      }
+
+      const launch = document.getElementById("chat-launch"), panel = document.getElementById("chat-panel");
+      const log = document.getElementById("chat-log"), chips = document.getElementById("chat-chips");
+      const chatForm = document.getElementById("chat-form"), input = document.getElementById("chat-input");
+      const history = [];
+      let greeted = false;
+
+      function addMsg(who, text, source, cta) {
+        const m = document.createElement("div"); m.className = "msg " + who; m.textContent = text;
+        if (cta) { const a = document.createElement("a"); a.className = "msg-cta"; a.href = cta[1]; a.textContent = cta[0] + " →"; a.addEventListener("click", () => setChat(false)); m.appendChild(document.createElement("br")); m.appendChild(a); }
+        if (source) { const s = document.createElement("span"); s.className = "src"; s.textContent = "Source: " + source; m.appendChild(s); }
+        log.appendChild(m); log.scrollTop = log.scrollHeight; return m;
+      }
+      function setChips(list) {
+        chips.textContent = "";
+        list.forEach(q => { const b = document.createElement("button"); b.type = "button"; b.textContent = q; b.addEventListener("click", () => ask(q)); chips.appendChild(b); });
+      }
+      function setChat(open) {
+        panel.classList.toggle("open", open); launch.setAttribute("aria-expanded", String(open));
+        if (open) {
+          hideTip();
+          if (!greeted) { greeted = true; addMsg("bot", "Hi! 👋 I'm Albert's AI Finance Pro assistant. Ask me about retirement, CPF, insurance, saving for the kids, or how Albert can help."); setChips(["How much do I need to retire?", "How much insurance do I need?", "Is the first chat free?", "Tell me about the lunch talk"]); }
+          track("chat_open"); setTimeout(() => input.focus(), 50);
+        }
+      }
+      launch.addEventListener("click", () => setChat(!panel.classList.contains("open")));
+      document.getElementById("chat-close").addEventListener("click", () => { setChat(false); launch.focus(); });
+      panel.addEventListener("keydown", e => { if (e.key === "Escape") { setChat(false); launch.focus(); } });
+
+      const SMALL = [
+        [/^(hi|hello|hey|good (morning|afternoon|evening))\b/i, "Hello! 😊 What would you like to know about planning your family's finances?"],
+        [/\b(thank|thanks|thx)\b/i, "You're welcome! Anything else I can help with?"],
+        [/\b(who|what) are you\b|\bare you (a )?(bot|human|ai)\b/i, "I'm an AI assistant that answers from Albert Lee Wealth Planning's own information. For advice on your situation, Albert himself is happy to help in a free 30-minute chat."]
+      ];
+      async function ask(raw) {
+        const q = String(raw).trim().slice(0, 300); if (!q) return;
+        addMsg("user", q); chips.textContent = ""; input.value = "";
+        history.push({ role: "user", content: q }); track("chat_question");
+        const typing = document.createElement("div"); typing.className = "msg bot typing"; typing.setAttribute("aria-label", "Typing");
+        typing.innerHTML = "<i></i><i></i><i></i>"; log.appendChild(typing); log.scrollTop = log.scrollHeight;
+        await new Promise(r => setTimeout(r, reduceMotion ? 50 : 650));
+
+        let answer, source = null, cta = null, followUps = [];
+        const small = SMALL.find(([re]) => re.test(q));
+        const hits = retrieve(q, 3);
+        if (small) answer = small[1];
+        else if (hits.length && hits[0].score >= 1.5) {
+          const top = hits[0].e; answer = kbText(top); source = top.t; cta = top.cta || null;
+          followUps = hits.slice(1).filter(h => h.score >= 1).map(h => h.e.q);
+          if (C.endpoint && /^https:\/\//.test(C.endpoint)) {
+            try {
+              const res = await fetch(C.endpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question: q, context: hits.map(h => ({ title: h.e.t, text: kbText(h.e) })), history: history.slice(-6) }) });
+              const data = res.ok ? await res.json() : null;
+              if (data && typeof data.answer === "string" && data.answer.trim()) answer = data.answer.trim().slice(0, 1500);
+            } catch (_) { /* keep the local answer */ }
+          }
+        } else {
+          answer = "I'm not sure about that one, but Albert can help! You can book a free 30-minute chat or WhatsApp him on " + CONFIG.phone + ".";
+          cta = ["Book my free chat", "#enquiry"];
+        }
+        typing.remove();
+        addMsg("bot", answer, source, cta);
+        history.push({ role: "assistant", content: answer });
+        setChips(followUps.length ? followUps : ["Book a free chat with Albert", "How does CPF work?", "How big should my emergency fund be?"]);
+      }
+      chatForm.addEventListener("submit", e => { e.preventDefault(); ask(input.value); });
+
+      /* ================= Voice greeting on the visitor's first click =================
+         Browsers only allow speech after a user gesture, so it plays on the first click
+         or tap anywhere, once per visit. The words also appear in a bubble for anyone
+         with sound off. The 🔊 button in the chat turns it off (remembered). */
+      const tip = document.getElementById("chat-tip"), tipText = document.getElementById("chat-tip-text");
+      const voiceBtn = document.getElementById("chat-voice");
+      let tipTimer;
+      function hideTip() { tip.classList.remove("show"); clearTimeout(tipTimer); }
+      tip.querySelector(".tip-close").addEventListener("click", hideTip);
+      const voiceOff = () => { try { return localStorage.getItem("alwp_voice_off") === "1"; } catch (_) { return false; } };
+      function paintVoiceBtn() { const off = voiceOff(); voiceBtn.textContent = off ? "🔇" : "🔊"; voiceBtn.setAttribute("aria-pressed", String(!off)); voiceBtn.setAttribute("aria-label", off ? "Voice greeting off. Turn on" : "Voice greeting on. Turn off"); }
+      voiceBtn.addEventListener("click", () => { try { localStorage.setItem("alwp_voice_off", voiceOff() ? "0" : "1"); } catch (_) {} if (voiceOff() && "speechSynthesis" in window) speechSynthesis.cancel(); paintVoiceBtn(); });
+      paintVoiceBtn();
+
+      function speakGreeting() {
+        if ("speechSynthesis" in window && !voiceOff()) {
+          const u = new SpeechSynthesisUtterance(C.greeting);
+          const voices = speechSynthesis.getVoices();
+          const pick = ["en-SG", "en-GB", "en-AU", "en-US"].map(l => voices.find(v => v.lang === l || v.lang.replace("_", "-") === l)).find(Boolean) || voices.find(v => /^en/i.test(v.lang));
+          if (pick) u.voice = pick;
+          u.lang = (pick && pick.lang) || "en-SG"; u.rate = 1; u.pitch = 1.1;
+          speechSynthesis.cancel(); speechSynthesis.speak(u);
+          track("voice_greeting");
+        }
+        if (!panel.classList.contains("open")) {
+          tipText.textContent = "🔊 " + C.greeting; tip.classList.add("show");
+          clearTimeout(tipTimer); tipTimer = setTimeout(hideTip, 9000);
+        }
+      }
+      if (C.voiceOnFirstClick !== false) {
+        const onFirst = e => {
+          if (e.target.closest("#chat-voice")) return; // let the mute button work without speaking first
+          document.removeEventListener("click", onFirst, true);
+          try { if (sessionStorage.getItem("alwp_voice_done")) return; sessionStorage.setItem("alwp_voice_done", "1"); } catch (_) {}
+          speakGreeting();
+        };
+        document.addEventListener("click", onFirst, true);
       }
     })();
   </script>
