@@ -1,0 +1,206 @@
+{
+  "target": "albert-wealth-planning",
+  "scan_date": "2026-12-07",
+  "files_scanned": 28,
+  "findings": [
+    {
+      "title": "No Content Security Policy",
+      "severity": "Medium",
+      "category": "Security headers",
+      "location": "index.html <head>",
+      "evidence": "No Content-Security-Policy meta tag; GitHub Pages cannot send custom HTTP headers.",
+      "impact": "If an attacker ever injects script (for example through a compromised dependency or a future feature), the browser has no policy to block it or stop data being sent elsewhere.",
+      "recommendation": "Add <meta http-equiv=\"Content-Security-Policy\"> allowing only 'self', fonts.googleapis.com, fonts.gstatic.com and the form endpoint (connect-src / form-action), or put the site behind a CDN such as Cloudflare that can set real security headers.",
+      "source": "automated",
+      "id": "SEC-01"
+    },
+    {
+      "title": "Privacy Policy and Terms links point to pages that do not exist",
+      "severity": "Medium",
+      "category": "Privacy (PDPA)",
+      "location": "index.html footer",
+      "evidence": "/privacy-policy and /terms are linked but no such pages are deployed (the workflow publishes only index.html, robots.txt and sitemap.xml).",
+      "impact": "The site collects names, emails and phone numbers; under the PDPA visitors must be told how their data is used, and a broken link undermines trust.",
+      "recommendation": "Publish a real privacy policy page (purposes, retention, third parties such as Formspree and Google Fonts, Data Protection Officer contact) and link to it from every form.",
+      "source": "automated",
+      "id": "SEC-02"
+    },
+    {
+      "title": "Google Fonts shares visitor IP addresses with Google",
+      "severity": "Low",
+      "category": "Privacy (PDPA)",
+      "location": "index.html",
+      "evidence": "fonts.googleapis.com / fonts.gstatic.com",
+      "impact": "Each visit sends the visitor's IP address and browser details to Google, which should be covered by the privacy policy.",
+      "recommendation": "Mention Google Fonts in the privacy policy, or self-host the Fredoka and Nunito font files to remove the third-party request.",
+      "source": "automated",
+      "id": "SEC-03"
+    },
+    {
+      "title": "Security headers cannot be set on GitHub Pages",
+      "severity": "Low",
+      "category": "Security headers",
+      "location": "Hosting (GitHub Pages)",
+      "evidence": "No X-Frame-Options / frame-ancestors, Referrer-Policy, Permissions-Policy or HSTS preload control.",
+      "impact": "Another site could frame the page (clickjacking) to trick visitors into submitting the booking form.",
+      "recommendation": "Use a CDN or host (Cloudflare Pages, Netlify) that supports custom headers: frame-ancestors 'none', Referrer-Policy strict-origin-when-cross-origin, Permissions-Policy, Strict-Transport-Security.",
+      "source": "automated",
+      "id": "SEC-04"
+    },
+    {
+      "title": "Forms rely only on a honeypot for bot protection",
+      "severity": "Low",
+      "category": "Forms / abuse",
+      "location": "index.html",
+      "evidence": "No CAPTCHA, rate limiting or server-side validation visible in the page.",
+      "impact": "Determined bots can flood the inbox with spam or fake leads.",
+      "recommendation": "Turn on the form provider's reCAPTCHA/Turnstile and rate limiting, and validate inputs server-side at the provider.",
+      "source": "automated",
+      "id": "SEC-05"
+    },
+    {
+      "title": "Inline event handler attributes",
+      "severity": "Low",
+      "category": "Security headers",
+      "location": "index.html",
+      "evidence": "1 inline handler(s), e.g. onsubmit=",
+      "impact": "Inline handlers prevent a strict Content Security Policy without 'unsafe-inline'.",
+      "recommendation": "Move handlers into the main script with addEventListener.",
+      "source": "automated",
+      "id": "SEC-06"
+    },
+    {
+      "title": "Personal email address published on the website",
+      "severity": "Low",
+      "category": "Privacy / phishing exposure",
+      "location": "index.html",
+      "evidence": "albertleeminghwee@gmail.com",
+      "impact": "Addresses in page source are harvested by spam bots and make the owner a target for phishing and impersonation.",
+      "recommendation": "Use a business address on your own domain (e.g. hello@yourdomain), and rely on the contact form rather than a visible mailto link.",
+      "source": "automated",
+      "id": "SEC-07"
+    },
+    {
+      "title": "GitHub Actions pinned to version tags, not commit SHAs",
+      "severity": "Low",
+      "category": "Supply chain (CI/CD)",
+      "location": ".github/workflows/deploy-pages.yml",
+      "evidence": "actions/checkout@v4, actions/configure-pages@v5, actions/deploy-pages@v4, actions/upload-pages-artifact@v3",
+      "impact": "A moved or compromised tag could run altered code with permission to deploy the website.",
+      "recommendation": "Pin each action to a full commit SHA (with the version in a comment) and let Dependabot keep them updated.",
+      "source": "automated",
+      "id": "SEC-08"
+    },
+    {
+      "title": "No .gitignore file",
+      "severity": "Info",
+      "category": "Repository hygiene",
+      "location": "repository root",
+      "evidence": ".gitignore is missing",
+      "impact": "Without one, local files such as .env or .claude/settings.local.json are easier to commit by accident.",
+      "recommendation": "Add a .gitignore listing .env*, *.pem, *.key, .claude/settings.local.json, node_modules/ and OS files such as .DS_Store.",
+      "source": "automated",
+      "id": "SEC-09"
+    },
+    {
+      "title": "Forms are in demo mode",
+      "severity": "Info",
+      "category": "Forms",
+      "location": "index.html:1384",
+      "evidence": "https://formspree.io/f/YOUR_FORM_ID",
+      "impact": "Visitors see a success message but no enquiry is delivered, so leads are lost.",
+      "recommendation": "Create a Formspree (or similar) form, paste its https endpoint into FORM_ACTION, and enable the provider's spam filtering and email notifications. Note: the public site is currently in demo mode, so enquiries submitted on it are not delivered.",
+      "source": "automated",
+      "id": "SEC-10"
+    },
+    {
+      "title": "HTML injection point reviewed: safe",
+      "severity": "Info",
+      "category": "Cross-site scripting",
+      "location": "index.html",
+      "evidence": "One use at index.html:1408 (ul.innerHTML = \"\") clears the opening-hours list, which is then rebuilt with textContent from the fixed CONFIG.hours values. No visitor-supplied or fetched value reaches it.",
+      "impact": "None at present. It would only become a cross-site scripting risk if a future change passed visitor input or fetched data into innerHTML.",
+      "recommendation": "No action needed. Keep using textContent for any dynamic value, as the rest of the page does.",
+      "source": "manual",
+      "id": "SEC-11"
+    },
+    {
+      "title": "Outdated Pages upload action",
+      "severity": "Info",
+      "category": "CI/CD reliability",
+      "location": ".github/workflows/deploy-pages.yml",
+      "evidence": "actions/upload-pages-artifact@v3",
+      "impact": "Older action versions stop receiving fixes; deploy failures were observed on this workflow.",
+      "recommendation": "Upgrade to the current major version of upload-pages-artifact and deploy-pages, and test a deploy.",
+      "source": "automated",
+      "id": "SEC-12"
+    },
+    {
+      "title": "Demo mode prints form entries to the browser console",
+      "severity": "Info",
+      "category": "Privacy (PDPA)",
+      "location": "index.html:1605",
+      "evidence": "While FORM_ACTION is the YOUR_FORM_ID placeholder, the submit handler runs console.info with the full form data (name, email, phone). In live mode this line does not run.",
+      "impact": "The data stays in the visitor's own browser, so the exposure is minimal, but on a shared computer the entries remain visible in the developer console until the tab is closed.",
+      "recommendation": "Remove the console.info line, or log only the form type, before or when the real form endpoint is configured.",
+      "source": "manual",
+      "id": "SEC-13"
+    }
+  ],
+  "passed": [
+    {
+      "check": "No secrets in tracked files",
+      "detail": "28 tracked files checked against 8 credential patterns."
+    },
+    {
+      "check": "No sensitive files tracked",
+      "detail": "No .env, key, certificate or local settings files are tracked."
+    },
+    {
+      "check": "No third-party JavaScript",
+      "detail": "All JavaScript is inline in index.html."
+    },
+    {
+      "check": "No mixed content",
+      "detail": "No http:// resources or links found."
+    },
+    {
+      "check": "New-tab links use noopener",
+      "detail": "Every target=\"_blank\" link has rel=\"noopener\"."
+    },
+    {
+      "check": "Spam honeypot present",
+      "detail": "Forms include the hidden _gotcha field."
+    },
+    {
+      "check": "No eval / new Function / document.write",
+      "detail": "None of the high-risk script functions are used."
+    },
+    {
+      "check": "Browser storage holds no personal data",
+      "detail": "localStorage.setItem(LEAD_KEY, \"1\"); sessionStorage.setItem(POP_KEY, \"1\")"
+    },
+    {
+      "check": "Consent checkboxes on forms",
+      "detail": "Forms ask for consent before collecting contact details (PDPA)."
+    },
+    {
+      "check": "Workflow permissions limited (.github/workflows/deploy-pages.yml)",
+      "detail": "Top-level permissions block present."
+    },
+    {
+      "check": "Claude Code hooks reviewed",
+      "detail": "Hooks run local commands: PostToolUse: python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/validate_site.py\". They only read index.html and report results."
+    },
+    {
+      "check": "Contact links cannot be hijacked (no open redirect)",
+      "detail": "WhatsApp, phone and email links are built only from fixed CONFIG values (WhatsApp text is URL-encoded). Nothing reads the page URL, query string or hash. (Manual review)"
+    },
+    {
+      "check": "Form data sent only in the encrypted request body",
+      "detail": "Forms POST FormData to the HTTPS endpoint with fetch; no personal data goes into URLs; the honeypot is checked before sending; errors are logged without form contents. (Manual review)"
+    }
+  ],
+  "prepared_by": "security-scanner agent (Claude Code, Haiku) with automated scan_site.py",
+  "executive_summary": "Overall, the Albert Lee Wealth Planning website is in good shape from a security point of view. It is a simple, self-contained page: it loads no third-party JavaScript, contains no passwords or API keys, sends all form data over an encrypted (HTTPS) connection, asks visitors for consent before collecting their details, and its contact links cannot be hijacked. No critical or high-risk issues were found, and the overall risk rating is Medium.\n\nThe two most important fixes are about trust and compliance rather than hacking. First, the Privacy Policy and Terms links in the footer lead to pages that do not exist yet; because the site collects names, emails and phone numbers, Singapore's PDPA expects a clear privacy notice. Second, the page has no Content Security Policy, an extra browser safeguard that limits the damage if malicious code were ever injected; it can be added with one line in the page header.\n\nThe remaining items are smaller improvements: use a business email address instead of a personal Gmail address, mention Google Fonts in the privacy policy, switch on the form provider's CAPTCHA once forms go live, and tighten the deploy pipeline. Note that the forms are still in demo mode, so enquiries made on the public site are not currently delivered."
+}

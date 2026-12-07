@@ -33,6 +33,10 @@ Site-wide settings are split across three places on purpose, and the top-of-file
 - **Testimonials:** a scroll-snap carousel below 900px that becomes a 3-column grid at 900px and up; dots are generated from `#t-track`'s children. Placeholders are marked `PLACEHOLDER TESTIMONIAL`.
 - **Section ids:** `#hero`, `#how-we-help` (services), `#how`, `#calculator`, `#freebie`, `#about`, `#testimonials`, `#faq`, `#enquiry` (booking form) and `#contact` (footer). The validation hook requires `#hero`, `#how-we-help`, `#testimonials`, `#enquiry` and `#contact`. `scroll-padding-top` uses `--nav-h` so the sticky header doesn't cover headings.
 
+## Security scanning
+
+The project sub-agent `security-scanner` (`.claude/agents/security-scanner.md`, runs on Haiku) follows the `cyber-security` skill: `scripts/scan_site.py` scans the page, workflow, Claude config and tracked files into `security/findings-<date>.json`, the agent adds its manual review, and `scripts/build_report.py` writes `security/Security-Assessment-Report-<date>.docx` (needs `python-docx`). It only writes inside `security/`. Ask for "a security scan" or invoke the agent by name.
+
 ## Hosted preview
 
 A private preview copy is published as a claude.ai artifact (slug `3d72c06b-ea5a-4daa-a6ff-70f7ee345446`). It doesn't update by itself: after you change `index.html`, republish it with `publish_files` to keep the preview current. Network requests are blocked inside the artifact, so only demo mode works there.
