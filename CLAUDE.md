@@ -31,3 +31,7 @@ Site-wide settings are split across three places on purpose, and the top-of-file
 ## Hosted preview
 
 A private preview copy is published as a claude.ai artifact (slug `3d72c06b-ea5a-4daa-a6ff-70f7ee345446`). It doesn't update by itself: after you change `index.html`, republish it with `publish_files` to keep the preview current. Network requests are blocked inside the artifact, so only demo mode works there.
+
+## Security scanning
+
+`.claude/agents/security-scanner.md` is a Haiku subagent that follows the project skill `.claude/skills/cyber-security/` (checklist + `scripts/build_report.py`, which needs `python-docx`) and saves a Word report as `security/Security_Assessment_Report_<date>.docx`. It is read-only on the rest of the repo.
